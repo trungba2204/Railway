@@ -1,0 +1,133 @@
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
+import { AuthProvider, useAuth } from '@/context/AuthContext'
+import LoginPage from '@/pages/LoginPage'
+import { Dashboard } from '@/pages/Dashboard'
+import { NhiemVuListPage } from '@/pages/NhiemVu/ListPage'
+import { NhiemVuDetailPage } from '@/pages/NhiemVu/DetailPage'
+import { NhiemVuCreatePage } from '@/pages/NhiemVu/CreatePage'
+import { HoiDongListPage } from '@/pages/HoiDong/ListPage'
+import { HoiDongDetailPage } from '@/pages/HoiDong/DetailPage'
+import { HoiDongCreatePage } from '@/pages/HoiDong/CreatePage'
+import { ChamDiemPage } from '@/pages/HoiDong/ChamDiemPage'
+import { BaoCaoListPage } from '@/pages/BaoCao/ListPage'
+import { BaoCaoDetailPage } from '@/pages/BaoCao/DetailPage'
+import { BaoCaoCreatePage } from '@/pages/BaoCao/CreatePage'
+
+import { Layout } from '@/components/Layout'
+
+const queryClient = new QueryClient()
+
+function PrivateRoute({ children }: { children: React.ReactNode }) {
+  const { isLoggedIn } = useAuth()
+  return isLoggedIn ? <Layout>{children}</Layout> : <Navigate to="/login" />
+}
+
+function AppRoutes() {
+  return (
+    <Routes>
+      <Route path="/login" element={<LoginPage />} />
+      <Route
+        path="/dashboard"
+        element={
+          <PrivateRoute>
+            <Dashboard />
+          </PrivateRoute>
+        }
+      />
+      <Route
+        path="/nhiem-vu"
+        element={
+          <PrivateRoute>
+            <NhiemVuListPage />
+          </PrivateRoute>
+        }
+      />
+      <Route
+        path="/nhiem-vu/create"
+        element={
+          <PrivateRoute>
+            <NhiemVuCreatePage />
+          </PrivateRoute>
+        }
+      />
+      <Route
+        path="/nhiem-vu/:id"
+        element={
+          <PrivateRoute>
+            <NhiemVuDetailPage />
+          </PrivateRoute>
+        }
+      />
+      <Route
+        path="/hoi-dong"
+        element={
+          <PrivateRoute>
+            <HoiDongListPage />
+          </PrivateRoute>
+        }
+      />
+      <Route
+        path="/hoi-dong/create"
+        element={
+          <PrivateRoute>
+            <HoiDongCreatePage />
+          </PrivateRoute>
+        }
+      />
+      <Route
+        path="/hoi-dong/:id"
+        element={
+          <PrivateRoute>
+            <HoiDongDetailPage />
+          </PrivateRoute>
+        }
+      />
+      <Route
+        path="/hoi-dong/:id/cham-diem"
+        element={
+          <PrivateRoute>
+            <ChamDiemPage />
+          </PrivateRoute>
+        }
+      />
+      <Route
+        path="/nhiem-vu/:nhiemVuId/bao-cao"
+        element={
+          <PrivateRoute>
+            <BaoCaoListPage />
+          </PrivateRoute>
+        }
+      />
+      <Route
+        path="/nhiem-vu/:nhiemVuId/bao-cao/create"
+        element={
+          <PrivateRoute>
+            <BaoCaoCreatePage />
+          </PrivateRoute>
+        }
+      />
+      <Route
+        path="/bao-cao/:id"
+        element={
+          <PrivateRoute>
+            <BaoCaoDetailPage />
+          </PrivateRoute>
+        }
+      />
+      <Route path="/" element={<Navigate to="/dashboard" />} />
+    </Routes>
+  )
+}
+
+export default function App() {
+  return (
+    <QueryClientProvider client={queryClient}>
+      <BrowserRouter>
+        <AuthProvider>
+          <AppRoutes />
+        </AuthProvider>
+      </BrowserRouter>
+    </QueryClientProvider>
+  )
+}

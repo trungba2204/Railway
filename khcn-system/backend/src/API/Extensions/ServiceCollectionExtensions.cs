@@ -1,0 +1,26 @@
+using KHCN.Application.Common;
+using KHCN.Application.Services.Interfaces;
+using KHCN.Api.Services;
+using KHCN.Infrastructure.Services;
+
+namespace KHCN.Api.Extensions;
+
+public static class ServiceCollectionExtensions
+{
+    public static IServiceCollection AddApplicationServices(this IServiceCollection services)
+    {
+        services.AddHttpContextAccessor();
+        services.AddScoped<ICurrentUserService, CurrentUserService>();
+
+        services.AddScoped<IAuthService, AuthService>();
+        services.AddScoped<INhiemVuService, NhiemVuService>();
+        services.AddScoped<IHoiDongService, HoiDongService>();
+        services.AddScoped<IPhieuChamDiemService, PhieuChamDiemService>();
+        services.AddScoped<IBaoCaoService, BaoCaoService>();
+        services.AddScoped<ICaNhanService, CaNhanService>();
+        services.AddScoped<IFileAttachmentService, FileAttachmentService>();
+        services.AddScoped<IAuditLogService, AuditLogService>();
+
+        return services;
+    }
+}

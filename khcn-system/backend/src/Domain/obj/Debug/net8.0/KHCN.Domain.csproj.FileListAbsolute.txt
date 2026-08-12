@@ -1,0 +1,11 @@
+/Users/quanden/Downloads/Railway/khcn-system/backend/src/Domain/bin/Debug/net8.0/KHCN.Domain.deps.json
+/Users/quanden/Downloads/Railway/khcn-system/backend/src/Domain/bin/Debug/net8.0/KHCN.Domain.dll
+/Users/quanden/Downloads/Railway/khcn-system/backend/src/Domain/bin/Debug/net8.0/KHCN.Domain.pdb
+/Users/quanden/Downloads/Railway/khcn-system/backend/src/Domain/obj/Debug/net8.0/KHCN.Domain.GeneratedMSBuildEditorConfig.editorconfig
+/Users/quanden/Downloads/Railway/khcn-system/backend/src/Domain/obj/Debug/net8.0/KHCN.Domain.AssemblyInfoInputs.cache
+/Users/quanden/Downloads/Railway/khcn-system/backend/src/Domain/obj/Debug/net8.0/KHCN.Domain.AssemblyInfo.cs
+/Users/quanden/Downloads/Railway/khcn-system/backend/src/Domain/obj/Debug/net8.0/KHCN.Domain.csproj.CoreCompileInputs.cache
+/Users/quanden/Downloads/Railway/khcn-system/backend/src/Domain/obj/Debug/net8.0/KHCN.Domain.dll
+/Users/quanden/Downloads/Railway/khcn-system/backend/src/Domain/obj/Debug/net8.0/refint/KHCN.Domain.dll
+/Users/quanden/Downloads/Railway/khcn-system/backend/src/Domain/obj/Debug/net8.0/KHCN.Domain.pdb
+/Users/quanden/Downloads/Railway/khcn-system/backend/src/Domain/obj/Debug/net8.0/ref/KHCN.Domain.dll

@@ -1,0 +1,50 @@
+export interface NhiemVuListDto {
+  id: number
+  maNhiemVu: string | null
+  tenNhiemVu: string
+  namKeHoach: number
+  trangThai: string
+  donViChuTriId: number | null
+  chuNhiemId: number | null
+}
+
+export interface NhiemVuDto extends NhiemVuListDto {
+  loaiNhiemVuId: number
+  linhVucId: number
+  mucTieu: string | null
+  noiDungChinh: string | null
+  thoiGianThang: number | null
+  tongKinhPhi: number | null
+  ngayBatDau: string | null
+  ngayKetThuc: string | null
+  xepLoaiNghiemThu: string | null
+  createdAt: string
+  updatedAt: string
+}
+
+export interface NhiemVuCreateRequest {
+  tenNhiemVu: string
+  loaiNhiemVuId: number
+  linhVucId: number
+  namKeHoach: number
+  mucTieu?: string
+  noiDungChinh?: string
+  thoiGianThang?: number
+  tongKinhPhi?: number
+}
+
+export interface LoginRequest {
+  username: string
+  password: string
+}
+
+export interface LoginResponse {
+  token: string
+  expiresIn: number
+}
+
+export interface ApiResponse<T> {
+  data?: T
+  message?: string
+  errors?: string[]
+}

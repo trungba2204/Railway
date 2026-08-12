@@ -1,0 +1,135 @@
+import axios, { AxiosInstance, AxiosError } from 'axios'
+import type { LoginRequest, LoginResponse } from '@/types/api'
+
+const API_BASE_URL = 'http://localhost:5000/api'
+
+const api: AxiosInstance = axios.create({
+  baseURL: API_BASE_URL,
+  headers: {
+    'Content-Type': 'application/json',
+  },
+})
+
+api.interceptors.request.use((config) => {
+  const token = localStorage.getItem('token')
+  if (token) {
+    config.headers.Authorization = `Bearer ${token}`
+  }
+  return config
+})
+
+api.interceptors.response.use(
+  (response) => response,
+  (error: AxiosError) => {
+    if (error.response?.status === 401) {
+      localStorage.removeItem('token')
+      window.location.href = '/login'
+    }
+    return Promise.reject(error)
+  },
+)
+
+export const authService = {
+  login: (data: LoginRequest) => api.post<LoginResponse>('/auth/login', data),
+}
+
+export const nhiemVuService = {
+  getAll: (year?: number, status?: string) =>
+    api.get('/nhiem-vu', { params: { year, status } }),
+  getById: (id: number) => api.get(`/nhiem-vu/${id}`),
+  create: (data: Record<string, unknown>) => api.post('/nhiem-vu', data),
+  update: (id: number, data: Record<string, unknown>) => api.put(`/nhiem-vu/${id}`, data),
+  changeStatus: (id: number, data: Record<string, unknown>) =>
+    api.post(`/nhiem-vu/${id}/change-status`, data),
+}
+
+export const hoiDongService = {
+  getAll: (loaiHoiDongId?: string, nam?: string) =>
+    api.get('/hoidong', { params: { loaiHoiDongId, nam } }),
+  getById: (id: number) => api.get(`/hoidong/${id}`),
+  create: (data: Record<string, unknown>) => api.post('/hoidong', data),
+  addMember: (id: number, data: Record<string, unknown>) =>
+    api.post(`/hoidong/${id}/add-member`, data),
+  removeMember: (id: number, memberId: number) =>
+    api.delete(`/hoidong/${id}/remove-member/${memberId}`),
+  conclude: (id: number, data: Record<string, unknown>) =>
+    api.put(`/hoidong/${id}/conclude`, data),
+  getVaiTroList: () => api.get('/hoidong/vai-tro'),
+  getLoaiList: () => api.get('/hoidong/loai'),
+}
+
+export const baoCaoService = {
+  getByNhiemVu: (nhiemVuId: number) =>
+    api.get(`/baocao/nhiem-vu/${nhiemVuId}`),
+  getById: (id: number) => api.get(`/baocao/${id}`),
+  create: (data: Record<string, unknown>) => api.post('/baocao', data),
+  update: (id: number, data: Record<string, unknown>) => api.put(`/baocao/${id}`, data),
+  submit: (id: number) => api.put(`/baocao/${id}/submit`),
+  approve: (id: number) => api.put(`/baocao/${id}/approve`),
+  delete: (id: number) => api.delete(`/baocao/${id}`),
+}
+
+export const caNhanService = {
+  getAll: (hoTen?: string) =>
+    api.get('/canhan', { params: { hoTen } }),
+  getById: (id: number) => api.get(`/canhan/${id}`),
+}
+
+export const phieuChamDiemService = {
+  getByHoiDong: (hoiDongId: number) =>
+    api.get(`/phieuchamdiem/hoi-dong/${hoiDongId}`),
+  getById: (id: number) => api.get(`/phieuchamdiem/${id}`),
+  create: (data: Record<string, unknown>) => api.post('/phieuchamdiem', data),
+  update: (id: number, data: Record<string, unknown>) => api.put(`/phieuchamdiem/${id}`, data),
+  delete: (id: number) => api.delete(`/phieuchamdiem/${id}`),
+}
+
+export const fileService = {
+  getByEntity: (entityType: string, entityId: number) =>
+    api.get('/files', { params: { entityType, entityId } }),
+  upload: (entityType: string, entityId: number, file: File, onProgress?: (percent: number) => void) => {
+    const formData = new FormData();
+    formData.append('entityType', entityType);
+    formData.append('entityId', String(entityId));
+    formData.append('file', file);
+    return api.post('/files/upload', formData, {
+      headers: { 'Content-Type': 'multipart/form-data' },
+      onUploadProgress: (evt) => {
+        if (onProgress && evt.total) {
+          onProgress(Math.round((evt.loaded * 100) / evt.total));
+        }
+      },
+    });
+  },
+  download: async (id: number, fileName: string) => {
+    const res = await api.get(`/files/${id}/download`, { responseType: 'blob' });
+    const url = window.URL.createObjectURL(new Blob([res.data]));
+    const link = document.createElement('a');
+    link.href = url;
+    link.setAttribute('download', fileName);
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    window.URL.revokeObjectURL(url);
+  },
+  delete: (id: number) => api.delete(`/files/${id}`),
+}
+
+export const auditLogService = {
+  getByEntity: (entityType: string, entityId: number) =>
+    api.get('/audit-log', { params: { entityType, entityId } }),
+}
+
+export function getErrorMessage(err: unknown, fallback: string): string {
+  if (axios.isAxiosError(err)) {
+    const data = err.response?.data
+    if (typeof data === 'string') return data
+    if (data?.title) return data.title as string
+    if (data?.message) return data.message as string
+  }
+  return fallback
+}
+
+export const apiClient = api
+
+export default api

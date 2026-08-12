@@ -1,0 +1,27 @@
+# Backend
+backend/bin/
+backend/obj/
+backend/.vs/
+backend/.vscode/
+backend/*.user
+backend/*.csproj.user
+backend/.DS_Store
+backend/src/API/Storage/
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.env.local
+frontend/.env.*.local
+frontend/.DS_Store
+
+# General
+.DS_Store
+.env
+.env.local
+*.log
+*.swp
+*.swo
+*~
+.idea/
+.vscode/
