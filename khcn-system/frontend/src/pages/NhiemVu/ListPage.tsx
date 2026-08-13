@@ -1,10 +1,10 @@
 import { useQuery } from '@tanstack/react-query'
 import { useNavigate } from 'react-router-dom'
-import { Plus, ChevronRight } from 'lucide-react'
+import { Plus } from 'lucide-react'
 import { nhiemVuService } from '@/services/api'
 import type { NhiemVuListDto } from '@/types/api'
 import { useState } from 'react'
-import { PageHeader, StatusBadge, EmptyState, LoadingState, ErrorState } from '@/components/ui'
+import { PageHeader, StatusBadge, EmptyState, ErrorState, Table, Button } from '@/components/ui'
 import type { BadgeTone } from '@/components/ui'
 
 const statusMeta: Record<string, { label: string; tone: BadgeTone }> = {
@@ -34,10 +34,10 @@ export function NhiemVuListPage() {
         title="Nhiệm vụ khoa học & công nghệ"
         description="Danh sách nhiệm vụ KHCN theo năm kế hoạch và trạng thái thực hiện"
         action={
-          <button onClick={() => navigate('/nhiem-vu/create')} className="btn-primary btn-md">
+          <Button onClick={() => navigate('/nhiem-vu/create')}>
             <Plus size={15} />
             Tạo nhiệm vụ
-          </button>
+          </Button>
         }
       />
 
@@ -64,60 +64,45 @@ export function NhiemVuListPage() {
         </div>
       </div>
 
-      <div className="card overflow-hidden">
-        {isLoading ? (
-          <LoadingState />
-        ) : isError ? (
-          <ErrorState />
-        ) : !nhiemVus || nhiemVus.length === 0 ? (
-          <EmptyState
-            title="Chưa có nhiệm vụ nào"
-            description="Không tìm thấy nhiệm vụ phù hợp với bộ lọc hiện tại. Hãy thử thay đổi năm hoặc trạng thái."
-            action={
-              <button onClick={() => navigate('/nhiem-vu/create')} className="btn-primary btn-sm">
-                <Plus size={14} />
-                Tạo nhiệm vụ mới
-              </button>
-            }
-          />
-        ) : (
-          <table className="w-full text-left">
-            <thead>
-              <tr className="border-b border-border">
-                <th className="px-5 py-3 text-label text-text-muted">Mã nhiệm vụ</th>
-                <th className="px-5 py-3 text-label text-text-muted">Tên nhiệm vụ</th>
-                <th className="px-5 py-3 text-label text-text-muted">Năm</th>
-                <th className="px-5 py-3 text-label text-text-muted">Trạng thái</th>
-                <th className="px-5 py-3" />
-              </tr>
-            </thead>
-            <tbody>
-              {nhiemVus.map((nv) => {
+      {isError ? (
+        <ErrorState />
+      ) : (
+        <Table
+          columns={[
+            { key: 'ma', header: 'Mã nhiệm vụ', render: (nv: NhiemVuListDto) => nv.maNhiemVu || '—' },
+            { key: 'ten', header: 'Tên nhiệm vụ', render: (nv: NhiemVuListDto) => nv.tenNhiemVu },
+            { key: 'nam', header: 'Năm', render: (nv: NhiemVuListDto) => nv.namKeHoach },
+            {
+              key: 'status',
+              header: 'Trạng thái',
+              render: (nv: NhiemVuListDto) => {
                 const meta = statusMeta[nv.trangThai] ?? { label: nv.trangThai, tone: 'neutral' as BadgeTone }
-                return (
-                  <tr
-                    key={nv.id}
-                    onClick={() => navigate(`/nhiem-vu/${nv.id}`)}
-                    className="cursor-pointer border-b border-border last:border-0 hover:bg-background"
-                  >
-                    <td className="px-5 py-3.5 text-body-sm text-text-secondary">
-                      {nv.maNhiemVu || '—'}
-                    </td>
-                    <td className="px-5 py-3.5 text-body text-text-primary">{nv.tenNhiemVu}</td>
-                    <td className="px-5 py-3.5 text-body-sm text-text-secondary">{nv.namKeHoach}</td>
-                    <td className="px-5 py-3.5">
-                      <StatusBadge label={meta.label} tone={meta.tone} />
-                    </td>
-                    <td className="px-5 py-3.5 text-right">
-                      <ChevronRight size={16} className="inline text-text-muted" />
-                    </td>
-                  </tr>
-                )
-              })}
-            </tbody>
-          </table>
-        )}
-      </div>
+                return <StatusBadge label={meta.label} tone={meta.tone} />
+              },
+            },
+          ]}
+          rows={nhiemVus ?? []}
+          rowKey={(nv) => nv.id}
+          onRowClick={(nv) => navigate(`/nhiem-vu/${nv.id}`)}
+          page={1}
+          pageSize={Math.max(nhiemVus?.length ?? 1, 1)}
+          totalCount={nhiemVus?.length ?? 0}
+          onPageChange={() => {}}
+          loading={isLoading}
+          empty={
+            <EmptyState
+              title="Chưa có nhiệm vụ nào"
+              description="Không tìm thấy nhiệm vụ phù hợp với bộ lọc hiện tại. Hãy thử thay đổi năm hoặc trạng thái."
+              action={
+                <Button size="sm" onClick={() => navigate('/nhiem-vu/create')}>
+                  <Plus size={14} />
+                  Tạo nhiệm vụ mới
+                </Button>
+              }
+            />
+          }
+        />
+      )}
     </div>
   )
 }
