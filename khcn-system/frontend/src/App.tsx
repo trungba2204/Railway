@@ -16,6 +16,9 @@ import { BaoCaoCreatePage } from '@/pages/BaoCao/CreatePage'
 import { NewsListPage } from '@/pages/News/ListPage'
 import { NewsDetailPage } from '@/pages/News/DetailPage'
 import { NewsCreatePage } from '@/pages/News/CreatePage'
+import { DocumentsListPage } from '@/pages/Documents/ListPage'
+import { DocumentsDetailPage } from '@/pages/Documents/DetailPage'
+import { DocumentsCreatePage } from '@/pages/Documents/CreatePage'
 
 import { Layout } from '@/components/Layout'
 
@@ -139,6 +142,30 @@ function AppRoutes() {
         element={
           <PrivateRoute>
             <NewsDetailPage />
+          </PrivateRoute>
+        }
+      />
+      <Route
+        path="/van-ban"
+        element={
+          <PrivateRoute>
+            <DocumentsListPage />
+          </PrivateRoute>
+        }
+      />
+      <Route
+        path="/van-ban/tao-moi"
+        element={
+          <PrivateRoute>
+            <DocumentsCreatePage />
+          </PrivateRoute>
+        }
+      />
+      <Route
+        path="/van-ban/:id"
+        element={
+          <PrivateRoute>
+            <DocumentsDetailPage />
           </PrivateRoute>
         }
       />

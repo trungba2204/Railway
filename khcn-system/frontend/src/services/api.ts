@@ -1,5 +1,5 @@
 import axios, { AxiosInstance, AxiosError } from 'axios'
-import type { LoginRequest, LoginResponse, BaiVietListDto, BaiVietDto, BaiVietCreateRequest, DanhMucBaiVietDto } from '@/types/api'
+import type { LoginRequest, LoginResponse, BaiVietListDto, BaiVietDto, BaiVietCreateRequest, DanhMucBaiVietDto, VanBanListDto, VanBanDto, VanBanCreateRequest } from '@/types/api'
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:5000/api'
 
@@ -130,6 +130,16 @@ export const baiVietService = {
   submit: (id: number) => api.post(`/bai-viet/${id}/submit`),
   approve: (id: number) => api.post(`/bai-viet/${id}/approve`),
   reject: (id: number, lyDo: string) => api.post(`/bai-viet/${id}/reject`, { lyDo }),
+}
+
+export const vanBanService = {
+  getAll: (nam?: number, status?: string) => api.get<VanBanListDto[]>('/van-ban', { params: { nam, status } }),
+  getById: (id: number) => api.get<VanBanDto>(`/van-ban/${id}`),
+  create: (data: VanBanCreateRequest) => api.post<VanBanDto>('/van-ban', data),
+  update: (id: number, data: VanBanCreateRequest) => api.put(`/van-ban/${id}`, data),
+  submit: (id: number) => api.post(`/van-ban/${id}/submit`),
+  approve: (id: number) => api.post(`/van-ban/${id}/approve`),
+  reject: (id: number, lyDo: string) => api.post(`/van-ban/${id}/reject`, { lyDo }),
 }
 
 export function getErrorMessage(err: unknown, fallback: string): string {

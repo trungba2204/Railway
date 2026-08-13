@@ -18,7 +18,7 @@ interface AuditEntry {
 }
 
 interface AuditHistoryProps {
-  entityType: 'NhiemVu' | 'HoiDong' | 'HoiDongThanhVien' | 'PhieuChamDiem' | 'BaoCao' | 'HopDongKhcn' | 'DeXuatNhiemVu';
+  entityType: 'NhiemVu' | 'HoiDong' | 'HoiDongThanhVien' | 'PhieuChamDiem' | 'BaoCao' | 'HopDongKhcn' | 'DeXuatNhiemVu' | 'VanBan' | 'BaiViet';
   entityId: number;
 }
 

@@ -21,7 +21,7 @@ interface FileAttachment {
 }
 
 interface FileAttachmentsProps {
-  entityType: 'NhiemVu' | 'BaoCao' | 'HoiDong';
+  entityType: 'NhiemVu' | 'BaoCao' | 'HoiDong' | 'VanBan';
   entityId: number;
 }
 

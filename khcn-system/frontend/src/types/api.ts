@@ -80,3 +80,29 @@ export interface DanhMucBaiVietDto {
   ten: string
   slug: string
 }
+
+export interface VanBanListDto {
+  id: number
+  nam: number
+  soHieuVanBan: string
+  trichYeuVanBan: string
+  nguoiKy: string
+  ngayBanHanh: string
+  trangThai: string
+}
+
+export interface VanBanDto extends VanBanListDto {
+  nguoiDuyetHoTen: string | null
+  ngayDuyet: string | null
+  lyDoTuChoi: string | null
+  createdAt: string
+  updatedAt: string
+}
+
+export interface VanBanCreateRequest {
+  nam: number
+  soHieuVanBan: string
+  trichYeuVanBan: string
+  nguoiKy: string
+  ngayBanHanh: string
+}
