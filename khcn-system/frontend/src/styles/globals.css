@@ -16,12 +16,12 @@ body {
     'Helvetica Neue', Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  color: #20201f;
+  color: #1c1c1b;
   background-color: #f7f6f5;
 }
 
 ::selection {
-  background-color: #f3d6d9;
+  background-color: #cbd8e6;
 }
 
 @layer components {
@@ -55,6 +55,12 @@ body {
 
   .btn-danger {
     @apply btn bg-danger text-white hover:opacity-90;
+  }
+
+  /* Reserved for the single primary call-to-action on a screen — not a
+     second "brand color" to sprinkle around. */
+  .btn-accent {
+    @apply btn bg-accent text-white hover:bg-accent-hover;
   }
 
   .btn-ghost {
