@@ -6,3 +6,6 @@ export { EmptyState } from './EmptyState';
 export { LoadingState } from './LoadingState';
 export { ErrorState } from './ErrorState';
 export { SectionCard, Field, FieldGrid } from './SectionCard';
+export { Button } from './Button';
+export { Table } from './Table';
+export { Pagination } from './Pagination';
