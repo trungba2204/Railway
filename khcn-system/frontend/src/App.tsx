@@ -19,6 +19,7 @@ import { NewsCreatePage } from '@/pages/News/CreatePage'
 import { DocumentsListPage } from '@/pages/Documents/ListPage'
 import { DocumentsDetailPage } from '@/pages/Documents/DetailPage'
 import { DocumentsCreatePage } from '@/pages/Documents/CreatePage'
+import { CalendarPage } from '@/pages/Calendar/CalendarPage'
 
 import { Layout } from '@/components/Layout'
 
@@ -166,6 +167,14 @@ function AppRoutes() {
         element={
           <PrivateRoute>
             <DocumentsDetailPage />
+          </PrivateRoute>
+        }
+      />
+      <Route
+        path="/lich-cong-tac"
+        element={
+          <PrivateRoute>
+            <CalendarPage />
           </PrivateRoute>
         }
       />

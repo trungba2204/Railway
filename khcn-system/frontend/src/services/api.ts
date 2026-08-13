@@ -1,5 +1,5 @@
 import axios, { AxiosInstance, AxiosError } from 'axios'
-import type { LoginRequest, LoginResponse, BaiVietListDto, BaiVietDto, BaiVietCreateRequest, DanhMucBaiVietDto, VanBanListDto, VanBanDto, VanBanCreateRequest } from '@/types/api'
+import type { LoginRequest, LoginResponse, BaiVietListDto, BaiVietDto, BaiVietCreateRequest, DanhMucBaiVietDto, VanBanListDto, VanBanDto, VanBanCreateRequest, SuKienDto, SuKienCreateRequest } from '@/types/api'
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:5000/api'
 
@@ -140,6 +140,15 @@ export const vanBanService = {
   submit: (id: number) => api.post(`/van-ban/${id}/submit`),
   approve: (id: number) => api.post(`/van-ban/${id}/approve`),
   reject: (id: number, lyDo: string) => api.post(`/van-ban/${id}/reject`, { lyDo }),
+}
+
+export const suKienService = {
+  getEvents: (from: string, to: string, phongBanId?: number) =>
+    api.get<SuKienDto[]>('/su-kien', { params: { from, to, phongBanId } }),
+  getById: (id: number) => api.get<SuKienDto>(`/su-kien/${id}`),
+  create: (data: SuKienCreateRequest) => api.post<SuKienDto>('/su-kien', data),
+  update: (id: number, data: SuKienCreateRequest) => api.put(`/su-kien/${id}`, data),
+  delete: (id: number) => api.delete(`/su-kien/${id}`),
 }
 
 export function getErrorMessage(err: unknown, fallback: string): string {

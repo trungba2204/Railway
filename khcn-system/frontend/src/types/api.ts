@@ -106,3 +106,27 @@ export interface VanBanCreateRequest {
   nguoiKy: string
   ngayBanHanh: string
 }
+
+export interface SuKienDto {
+  id: number
+  tieuDe: string
+  moTa: string | null
+  thoiGianBatDau: string
+  thoiGianKetThuc: string
+  caNgay: boolean
+  diaDiem: string | null
+  phongBanId: number | null
+  phongBanTen: string | null
+  nguoiTaoId: number
+  nguoiTaoHoTen: string | null
+}
+
+export interface SuKienCreateRequest {
+  tieuDe: string
+  moTa?: string
+  thoiGianBatDau: string
+  thoiGianKetThuc: string
+  caNgay: boolean
+  diaDiem?: string
+  phongBanId?: number
+}
