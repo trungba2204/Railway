@@ -1,5 +1,5 @@
 import axios, { AxiosInstance, AxiosError } from 'axios'
-import type { LoginRequest, LoginResponse } from '@/types/api'
+import type { LoginRequest, LoginResponse, BaiVietListDto, BaiVietDto, BaiVietCreateRequest, DanhMucBaiVietDto } from '@/types/api'
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:5000/api'
 
@@ -118,6 +118,18 @@ export const fileService = {
 export const auditLogService = {
   getByEntity: (entityType: string, entityId: number) =>
     api.get('/audit-log', { params: { entityType, entityId } }),
+}
+
+export const baiVietService = {
+  getAll: (danhMucId?: number, status?: string) =>
+    api.get<BaiVietListDto[]>('/bai-viet', { params: { danhMucId, status } }),
+  getById: (id: number) => api.get<BaiVietDto>(`/bai-viet/${id}`),
+  getCategories: () => api.get<DanhMucBaiVietDto[]>('/bai-viet/danh-muc'),
+  create: (data: BaiVietCreateRequest) => api.post<BaiVietDto>('/bai-viet', data),
+  update: (id: number, data: BaiVietCreateRequest) => api.put(`/bai-viet/${id}`, data),
+  submit: (id: number) => api.post(`/bai-viet/${id}/submit`),
+  approve: (id: number) => api.post(`/bai-viet/${id}/approve`),
+  reject: (id: number, lyDo: string) => api.post(`/bai-viet/${id}/reject`, { lyDo }),
 }
 
 export function getErrorMessage(err: unknown, fallback: string): string {

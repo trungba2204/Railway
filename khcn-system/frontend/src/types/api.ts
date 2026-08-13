@@ -48,3 +48,35 @@ export interface ApiResponse<T> {
   message?: string
   errors?: string[]
 }
+
+export interface BaiVietListDto {
+  id: number
+  tieuDe: string
+  tomTat: string
+  danhMucTen: string | null
+  trangThai: string
+  ngayDang: string | null
+}
+
+export interface BaiVietDto extends BaiVietListDto {
+  noiDung: string
+  danhMucId: number
+  tacGiaId: number
+  tacGiaHoTen: string | null
+  lyDoTuChoi: string | null
+  createdAt: string
+  updatedAt: string
+}
+
+export interface BaiVietCreateRequest {
+  tieuDe: string
+  danhMucId: number
+  tomTat: string
+  noiDung: string
+}
+
+export interface DanhMucBaiVietDto {
+  id: number
+  ten: string
+  slug: string
+}

@@ -13,6 +13,9 @@ import { ChamDiemPage } from '@/pages/HoiDong/ChamDiemPage'
 import { BaoCaoListPage } from '@/pages/BaoCao/ListPage'
 import { BaoCaoDetailPage } from '@/pages/BaoCao/DetailPage'
 import { BaoCaoCreatePage } from '@/pages/BaoCao/CreatePage'
+import { NewsListPage } from '@/pages/News/ListPage'
+import { NewsDetailPage } from '@/pages/News/DetailPage'
+import { NewsCreatePage } from '@/pages/News/CreatePage'
 
 import { Layout } from '@/components/Layout'
 
@@ -112,6 +115,30 @@ function AppRoutes() {
         element={
           <PrivateRoute>
             <BaoCaoDetailPage />
+          </PrivateRoute>
+        }
+      />
+      <Route
+        path="/tin-tuc"
+        element={
+          <PrivateRoute>
+            <NewsListPage />
+          </PrivateRoute>
+        }
+      />
+      <Route
+        path="/tin-tuc/tao-moi"
+        element={
+          <PrivateRoute>
+            <NewsCreatePage />
+          </PrivateRoute>
+        }
+      />
+      <Route
+        path="/tin-tuc/:id"
+        element={
+          <PrivateRoute>
+            <NewsDetailPage />
           </PrivateRoute>
         }
       />
