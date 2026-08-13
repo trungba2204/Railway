@@ -10,6 +10,7 @@ import {
   StatusBadge,
   EmptyState,
   LoadingState,
+  Button,
 } from '@/components/ui';
 import type { BadgeTone } from '@/components/ui';
 
@@ -49,13 +50,10 @@ export function BaoCaoListPage() {
         title="Báo cáo nhiệm vụ"
         description={`Danh sách báo cáo của nhiệm vụ #${nhiemVuId}`}
         action={
-          <button
-            onClick={() => navigate(`/nhiem-vu/${nhiemVuId}/bao-cao/create`)}
-            className="btn-primary btn-md"
-          >
+          <Button onClick={() => navigate(`/nhiem-vu/${nhiemVuId}/bao-cao/create`)}>
             <Plus size={15} />
             Tạo báo cáo
-          </button>
+          </Button>
         }
       />
 
@@ -70,13 +68,10 @@ export function BaoCaoListPage() {
             title="Chưa có báo cáo nào"
             description="Nhiệm vụ này chưa có báo cáo nào được tạo."
             action={
-              <button
-                onClick={() => navigate(`/nhiem-vu/${nhiemVuId}/bao-cao/create`)}
-                className="btn-primary btn-sm"
-              >
+              <Button size="sm" onClick={() => navigate(`/nhiem-vu/${nhiemVuId}/bao-cao/create`)}>
                 <Plus size={14} />
                 Tạo báo cáo mới
-              </button>
+              </Button>
             }
           />
         </div>
