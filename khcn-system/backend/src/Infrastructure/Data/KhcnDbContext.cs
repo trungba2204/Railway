@@ -79,6 +79,7 @@ public class KhcnDbContext : DbContext
     public DbSet<AuditLog> AuditLog => Set<AuditLog>();
     public DbSet<BaiViet> BaiViet => Set<BaiViet>();
     public DbSet<DanhMucBaiViet> DanhMucBaiViet => Set<DanhMucBaiViet>();
+    public DbSet<SuKien> SuKien => Set<SuKien>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
