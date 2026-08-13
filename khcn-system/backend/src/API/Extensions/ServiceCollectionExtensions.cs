@@ -20,6 +20,7 @@ public static class ServiceCollectionExtensions
         services.AddScoped<ICaNhanService, CaNhanService>();
         services.AddScoped<IFileAttachmentService, FileAttachmentService>();
         services.AddScoped<IAuditLogService, AuditLogService>();
+        services.AddScoped<IBaiVietService, BaiVietService>();
 
         return services;
     }
