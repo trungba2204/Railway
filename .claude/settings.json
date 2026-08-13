@@ -1,0 +1,26 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mysql -uroot -p1234567890 khcn_system -e \"DROP TABLE IF EXISTS danh_muc_bai_viet;\")",
+      "Bash(mysql -uroot -p1234567890 khcn_system -e \"DESCRIBE bai_viet; SELECT * FROM danh_muc_bai_viet;\")",
+      "Bash(mysql --default-character-set=utf8mb4 -uroot -p1234567890 khcn_system -e \"SELECT id, so_hieu_van_ban, trang_thai, ngay_duyet FROM van_ban;\")",
+      "Bash(pkill -f \"dotnet.*KHCN.Api\")",
+      "Bash(nohup dotnet run --project src/API/KHCN.Api.csproj)",
+      "Bash(mysql --default-character-set=utf8mb4 -uroot -p1234567890 khcn_system -e \"SELECT id, entity_type, entity_id, file_name FROM tai_lieu_dinh_kem WHERE entity_type='VanBan'; SELECT id, so_hieu_van_ban, trang_thai, ngay_duyet, nguoi_duyet_id FROM van_ban;\")",
+      "Bash(mysql -uroot -p1234567890 khcn_system -e \"DESCRIBE phong_ban;\")",
+      "Bash(mysql -uroot -p1234567890 khcn_system -e \"DESCRIBE su_kien;\")",
+      "Bash(pkill -f \"dotnet.*KHCN.Api\" 2>/dev/null; sleep 2 *)",
+      "Bash(dotnet test *)",
+      "Bash(mysql -uroot -p1234567890 khcn_system -e \"SHOW TABLES LIKE '%chinh_sach%';\")",
+      "Bash(mysql -uroot -p1234567890 khcn_system -e \"DESCRIBE cau_hoi_chinh_sach; DESCRIBE cau_tra_loi_chinh_sach;\")",
+      "Bash(lsof -ti:5173)",
+      "Bash(lsof -ti:5174)"
+    ],
+    "additionalDirectories": [
+      "/private/tmp"
+    ]
+  },
+  "enabledPlugins": {
+    "superpowers@claude-plugins-official": true
+  }
+}

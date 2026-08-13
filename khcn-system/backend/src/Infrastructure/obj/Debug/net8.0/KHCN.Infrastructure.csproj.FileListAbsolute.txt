@@ -17,3 +17,4 @@
 /Users/quanden/Downloads/Railway/khcn-system/backend/src/Infrastructure/obj/Debug/net8.0/KHCN.Infrastructure.pdb
 /Users/quanden/Downloads/Railway/khcn-system/backend/src/Infrastructure/obj/Debug/net8.0/KHCN.Infrastructure.genruntimeconfig.cache
 /Users/quanden/Downloads/Railway/khcn-system/backend/src/Infrastructure/obj/Debug/net8.0/ref/KHCN.Infrastructure.dll
+/Users/quanden/Downloads/Railway/khcn-system/backend/src/Infrastructure/obj/Debug/net8.0/KHCN.Infrastructure.sourcelink.json

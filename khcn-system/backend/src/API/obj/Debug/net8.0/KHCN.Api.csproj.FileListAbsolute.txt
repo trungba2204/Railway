@@ -118,3 +118,4 @@
 /Users/quanden/Downloads/Railway/khcn-system/backend/src/API/obj/Debug/net8.0/KHCN.Api.pdb
 /Users/quanden/Downloads/Railway/khcn-system/backend/src/API/obj/Debug/net8.0/KHCN.Api.genruntimeconfig.cache
 /Users/quanden/Downloads/Railway/khcn-system/backend/src/API/obj/Debug/net8.0/ref/KHCN.Api.dll
+/Users/quanden/Downloads/Railway/khcn-system/backend/src/API/obj/Debug/net8.0/KHCN.Api.sourcelink.json

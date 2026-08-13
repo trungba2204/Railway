@@ -9,3 +9,4 @@
 /Users/quanden/Downloads/Railway/khcn-system/backend/src/Domain/obj/Debug/net8.0/refint/KHCN.Domain.dll
 /Users/quanden/Downloads/Railway/khcn-system/backend/src/Domain/obj/Debug/net8.0/KHCN.Domain.pdb
 /Users/quanden/Downloads/Railway/khcn-system/backend/src/Domain/obj/Debug/net8.0/ref/KHCN.Domain.dll
+/Users/quanden/Downloads/Railway/khcn-system/backend/src/Domain/obj/Debug/net8.0/KHCN.Domain.sourcelink.json

@@ -13,3 +13,4 @@
 /Users/quanden/Downloads/Railway/khcn-system/backend/src/Application/obj/Debug/net8.0/refint/KHCN.Application.dll
 /Users/quanden/Downloads/Railway/khcn-system/backend/src/Application/obj/Debug/net8.0/KHCN.Application.pdb
 /Users/quanden/Downloads/Railway/khcn-system/backend/src/Application/obj/Debug/net8.0/ref/KHCN.Application.dll
+/Users/quanden/Downloads/Railway/khcn-system/backend/src/Application/obj/Debug/net8.0/KHCN.Application.sourcelink.json
