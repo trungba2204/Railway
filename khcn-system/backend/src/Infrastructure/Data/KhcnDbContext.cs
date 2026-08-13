@@ -80,6 +80,8 @@ public class KhcnDbContext : DbContext
     public DbSet<BaiViet> BaiViet => Set<BaiViet>();
     public DbSet<DanhMucBaiViet> DanhMucBaiViet => Set<DanhMucBaiViet>();
     public DbSet<SuKien> SuKien => Set<SuKien>();
+    public DbSet<CauHoiChinhSach> CauHoiChinhSach => Set<CauHoiChinhSach>();
+    public DbSet<CauTraLoiChinhSach> CauTraLoiChinhSach => Set<CauTraLoiChinhSach>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

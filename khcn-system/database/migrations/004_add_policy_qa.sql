@@ -1,0 +1,31 @@
+USE khcn_system;
+SET NAMES utf8mb4;
+
+CREATE TABLE cau_hoi_chinh_sach (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  tieu_de VARCHAR(300) NOT NULL,
+  noi_dung VARCHAR(2000) NOT NULL,
+  nguoi_hoi_id BIGINT UNSIGNED NOT NULL,
+  trang_thai VARCHAR(20) NOT NULL DEFAULT 'MO',
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  created_by BIGINT UNSIGNED NULL,
+  updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_by BIGINT UNSIGNED NULL,
+  is_deleted TINYINT(1) NOT NULL DEFAULT 0,
+  CONSTRAINT fk_cau_hoi_nguoi_hoi FOREIGN KEY (nguoi_hoi_id) REFERENCES users(id) ON DELETE RESTRICT,
+  INDEX idx_cau_hoi_trang_thai (trang_thai)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE cau_tra_loi_chinh_sach (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  cau_hoi_id BIGINT UNSIGNED NOT NULL,
+  noi_dung VARCHAR(2000) NOT NULL,
+  nguoi_tra_loi_id BIGINT UNSIGNED NOT NULL,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  created_by BIGINT UNSIGNED NULL,
+  updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_by BIGINT UNSIGNED NULL,
+  is_deleted TINYINT(1) NOT NULL DEFAULT 0,
+  CONSTRAINT fk_cau_tra_loi_cau_hoi FOREIGN KEY (cau_hoi_id) REFERENCES cau_hoi_chinh_sach(id) ON DELETE CASCADE,
+  CONSTRAINT fk_cau_tra_loi_nguoi FOREIGN KEY (nguoi_tra_loi_id) REFERENCES users(id) ON DELETE RESTRICT
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
