@@ -10,7 +10,7 @@ public class FileAttachmentService : IFileAttachmentService
 {
     private static readonly HashSet<string> AllowedEntityTypes = new(StringComparer.OrdinalIgnoreCase)
     {
-        "NhiemVu", "BaoCao", "HoiDong"
+        "NhiemVu", "BaoCao", "HoiDong", "VanBan"
     };
 
     private static readonly HashSet<string> AllowedExtensions = new(StringComparer.OrdinalIgnoreCase)

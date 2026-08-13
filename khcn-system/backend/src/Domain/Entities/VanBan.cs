@@ -7,7 +7,12 @@ public class VanBan : BaseEntity
     public string TrichYeuVanBan { get; set; } = string.Empty;
     public string NguoiKy { get; set; } = string.Empty;
     public DateTime NgayBanHanh { get; set; }
+    public string TrangThai { get; set; } = "NHAP"; // NHAP | CHO_DUYET | DA_DUYET | TU_CHOI
+    public long? NguoiDuyetId { get; set; }
+    public DateTime? NgayDuyet { get; set; }
+    public string? LyDoTuChoi { get; set; }
 
+    public User? NguoiDuyet { get; set; }
     public ICollection<VanBanDinhKem> DinhKem { get; set; } = new List<VanBanDinhKem>();
     public ICollection<NhiemVuVanBan> NhiemVuVanBan { get; set; } = new List<NhiemVuVanBan>();
     public ICollection<HoiDong> HoiDong { get; set; } = new List<HoiDong>();

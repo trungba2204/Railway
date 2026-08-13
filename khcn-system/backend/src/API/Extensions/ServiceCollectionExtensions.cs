@@ -21,6 +21,7 @@ public static class ServiceCollectionExtensions
         services.AddScoped<IFileAttachmentService, FileAttachmentService>();
         services.AddScoped<IAuditLogService, AuditLogService>();
         services.AddScoped<IBaiVietService, BaiVietService>();
+        services.AddScoped<IVanBanService, VanBanService>();
 
         return services;
     }
