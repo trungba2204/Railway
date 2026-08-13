@@ -1,5 +1,5 @@
 import axios, { AxiosInstance, AxiosError } from 'axios'
-import type { LoginRequest, LoginResponse, BaiVietListDto, BaiVietDto, BaiVietCreateRequest, DanhMucBaiVietDto, VanBanListDto, VanBanDto, VanBanCreateRequest, SuKienDto, SuKienCreateRequest } from '@/types/api'
+import type { LoginRequest, LoginResponse, BaiVietListDto, BaiVietDto, BaiVietCreateRequest, DanhMucBaiVietDto, VanBanListDto, VanBanDto, VanBanCreateRequest, SuKienDto, SuKienCreateRequest, CauHoiListDto, CauHoiDto, CauHoiCreateRequest, CauTraLoiDto } from '@/types/api'
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:5000/api'
 
@@ -149,6 +149,14 @@ export const suKienService = {
   create: (data: SuKienCreateRequest) => api.post<SuKienDto>('/su-kien', data),
   update: (id: number, data: SuKienCreateRequest) => api.put(`/su-kien/${id}`, data),
   delete: (id: number) => api.delete(`/su-kien/${id}`),
+}
+
+export const cauHoiChinhSachService = {
+  getAll: (status?: string) => api.get<CauHoiListDto[]>('/cau-hoi-chinh-sach', { params: { status } }),
+  getById: (id: number) => api.get<CauHoiDto>(`/cau-hoi-chinh-sach/${id}`),
+  create: (data: CauHoiCreateRequest) => api.post<CauHoiDto>('/cau-hoi-chinh-sach', data),
+  addAnswer: (id: number, noiDung: string) => api.post<CauTraLoiDto>(`/cau-hoi-chinh-sach/${id}/cau-tra-loi`, { noiDung }),
+  delete: (id: number) => api.delete(`/cau-hoi-chinh-sach/${id}`),
 }
 
 export function getErrorMessage(err: unknown, fallback: string): string {

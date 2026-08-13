@@ -130,3 +130,31 @@ export interface SuKienCreateRequest {
   diaDiem?: string
   phongBanId?: number
 }
+
+export interface CauTraLoiDto {
+  id: number
+  noiDung: string
+  nguoiTraLoiId: number
+  nguoiTraLoiHoTen: string | null
+  createdAt: string
+}
+
+export interface CauHoiListDto {
+  id: number
+  tieuDe: string
+  trangThai: string
+  nguoiHoiHoTen: string | null
+  createdAt: string
+  soCauTraLoi: number
+}
+
+export interface CauHoiDto extends CauHoiListDto {
+  noiDung: string
+  nguoiHoiId: number
+  cauTraLoi: CauTraLoiDto[]
+}
+
+export interface CauHoiCreateRequest {
+  tieuDe: string
+  noiDung: string
+}
