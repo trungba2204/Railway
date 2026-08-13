@@ -1,6 +1,12 @@
 # Backend
+# (backend/bin/ + backend/obj/ only match the top-level dirs; the
+# already-tracked src/*/bin,obj/ predate this session and are left
+# alone, but **/bin,obj/ stops any *new* project -- like tests/ -- from
+# accidentally committing its build output the way this one almost did.)
 backend/bin/
 backend/obj/
+backend/**/bin/
+backend/**/obj/
 backend/.vs/
 backend/.vscode/
 backend/*.user
@@ -14,6 +20,12 @@ frontend/dist/
 frontend/.env.local
 frontend/.env.*.local
 frontend/.DS_Store
+# tsc emits transpiled .js siblings for every .tsx/.ts source when a
+# non-CLI TypeScript process (e.g. an editor's language server) builds
+# without honoring tsconfig's noEmit; the .tsx/.ts files are the only
+# real source, these are always disposable build byproducts.
+frontend/src/**/*.js
+frontend/src/**/*.js.map
 
 # General
 .DS_Store
