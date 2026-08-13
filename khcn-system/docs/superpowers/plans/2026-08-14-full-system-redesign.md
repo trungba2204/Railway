@@ -23,6 +23,25 @@
 
 ---
 
+## Breaking Changes & Compatibility Register
+
+Reviewed against: (1) preserve existing functionality, (2) preserve API compatibility, (3) preserve database data, (4) refactor safely, (5) improve architecture, (6) improve UI — in that priority order. Every entry below is a place the original draft either changed observable behavior or needed a specific safeguard to avoid doing so. Items marked **REQUIRES SIGN-OFF** must be confirmed before their task is implemented — the task text has been updated to stop and wait rather than proceed on an assumption.
+
+| # | Change | Where | Risk if wrong | Resolution in this revision |
+|---|---|---|---|---|
+| BC-1 | Adding `[Authorize(Roles=...)]` to `NhiemVu.Create/Update`, `HoiDong` writes, `BaoCao.Create/Update`, `FileUpload.Upload/Delete` narrows "any authenticated user" down to `STAFF,MANAGER,ADMIN`. Seed data (`database/seed.sql:31`) has a live `USER`-role account (`donvi.chutri` — "đơn vị chủ trì", the host organization) whose actual current business role may include submitting on its own unit's behalf. | Task 3.4 | If `donvi.chutri`-class accounts are meant to create/update records themselves, this silently locks them out — a real business-rule break, not a bug fix. | **REQUIRES SIGN-OFF.** Task 3.4 now verifies actual role usage against seed data first and defaults to the *non-breaking* posture (no new restriction on Create/Update) until confirmed. Only the one unambiguous gap — `BaoCao.Approve` having **zero** role check, letting any authenticated user self-approve any report — is treated as a bug fix, not a business-rule change, and is applied without waiting (see BC-1a). |
+| BC-1a | `BaoCao.Approve` currently has no role restriction at all. | Task 3.4 | Low — this is presence of an approval action with no gate, not an intentional open workflow; no plausible legitimate business rule requires *any* authenticated user to approve *any* report. | Applied without sign-off, framed explicitly as a security-gap fix, not a scope-narrowing. |
+| BC-2 | Original plan restricted the **entire** `AuditLogController` (its only action, `GetByEntity`) to `MANAGER,ADMIN`. | Task 3.4 (original) | **Confirmed break.** `AuditHistory.tsx` calls exactly this endpoint and is embedded in `NhiemVu/DetailPage.tsx`, `HoiDong/DetailPage.tsx`, `BaoCao/DetailPage.tsx` — pages STAFF/USER already view today. Restricting it removes an existing, working feature for those roles. | **Fixed in this revision.** `GetByEntity` stays at the bare class-level `[Authorize]` (all authenticated, and it's already scoped to one entity — not a bulk browse). A **new, separate** endpoint (`GET /api/audit-log/all`, paginated, `MANAGER,ADMIN`) is added instead for the Phase 16 admin browsing page, so the admin feature and the existing per-record history feature are no longer the same endpoint. |
+| BC-3 | Adding `[Authorize(Roles=...)]` to `PhieuChamDiemController` (not in the original Task 3.4 scope at all — found during this review). | Task 3.4 (addition) | Currently any authenticated user can create/update/delete scoring sheets for any council. Same shape as BC-1a — a gap, not a designed-open workflow (scoring sheets are inherently council-internal). | Added to Task 3.4: `Create/Update/Delete` → `MANAGER,ADMIN` (same tier as `HoiDong` writes), applied without sign-off as a bug fix, consistent with BC-1a's reasoning. |
+| BC-4 | `GET /api/nhiem-vu` (and, per Phase 16, `HoiDong`/`BaoCao`/`CaNhan`/`AuditLog` lists) changes response body shape from a bare array to `{ items, totalCount, page, pageSize }`. | Task 3.5, Task 16.1 | Breaks any consumer that isn't updated in lockstep. Phase 1's audit found the FE is the *only* consumer (no mobile app, no external integration referenced anywhere in the repo). | Accepted as an intentional, non-backward-compatible contract change, shipped as one commit per endpoint containing both the BE shape change and the matching FE update (already how Task 3.5/16.1 were written) so there's never a deployed window where FE and BE disagree. **Flagged, not gated** — no external consumer exists to break, per the Phase 1 audit; revisit if that changes. |
+| BC-5 | Adding `Status/ApprovedBy/ApprovedAt/RejectReason` to `VanBan` with `Status DEFAULT 'DRAFT'`. | Task 6.1 (original) | **Confirmed data-integrity problem, not just risk.** A `DEFAULT 'DRAFT'` applies to *existing* rows on `ALTER TABLE`, silently reclassifying documents that were already final under the old no-workflow model as unapproved drafts — they'd disappear from any "approved documents" view built in Phase 6, even though nothing about them actually changed. | **Fixed in this revision.** Migration now sets `DEFAULT 'DRAFT'` for the column (governs *future* inserts) but immediately backfills all pre-existing rows to `'APPROVED'` in the same migration file, preserving their existing effective state. See revised Task 6.1 Step 2. |
+| BC-6 | Primary color token changes from maroon (`#7A1F2B`) to navy (`#0B1E3D`). | Task 2.1 | Visual-only, no data/business-logic risk. Every component already uses the semantic `bg-primary`/`text-primary` classes (confirmed by reading `LoginPage.tsx`, `NhiemVu/ListPage.tsx`, `globals.css`), so the change cascades with zero component edits. | Not a functional breaking change — listed here only for completeness per priority 6 (Improve UI) being explicitly last. No sign-off needed; this is the approved design spec's own direction (§2). |
+| BC-7 | `.js` duplicate file deletion (Task 1.1), Vite proxy rewrite fix (Task 1.2). | Phase 1 | Low — both are guarded by a build/type-check verification step before commit, and the proxy rewrite is currently provably unused (FE calls an absolute URL, not the proxy path). | No sign-off needed; each task's own Step 3/4 verification is the safeguard. |
+
+**Rule going forward:** any task below that touches an existing `[Authorize]` attribute, an existing response shape, or an existing column's data semantics must add its own row to this table before being implemented, even if it's discovered mid-execution rather than during this review.
+
+---
+
 ## PHASE 1 — Project architecture
 
 ### Task 1.1: Remove dead duplicate frontend files, confirm live build set
@@ -1422,17 +1441,20 @@ git add frontend/src/components/Layout.tsx frontend/src/components/Footer.tsx fr
 git commit -m "feat: role-aware nav filtering, RoleRoute guard, utility bar, single-block footer"
 ```
 
-### Task 3.4: Backend RBAC — enforce the role matrix on every existing controller
+### Task 3.4: Backend RBAC — close the unambiguous approval gaps now, gate the rest on sign-off
+
+**Revised per the Breaking Changes register above (BC-1, BC-1a, BC-2, BC-3).** This task no longer touches `NhiemVuController.Create/Update`, `HoiDongController`'s write actions, or `FileUploadController.Upload/Delete` — those would narrow who can act from "any authenticated user" to `STAFF,MANAGER,ADMIN`, and seed data shows a live `USER`-role account (`donvi.chutri`) whose current reliance on those actions is unverified. Only the two endpoints that are unambiguous bugs (an approval action and council-scoring actions with literally zero role check, not a designed-open workflow) are fixed here. `AuditLogController.GetByEntity` is explicitly left untouched (BC-2) — a **new**, separate admin endpoint is added instead in Task 16.2.
 
 **Files:**
-- Modify: `backend/src/API/Controllers/NhiemVuController.cs`
-- Modify: `backend/src/API/Controllers/HoiDongController.cs`
-- Modify: `backend/src/API/Controllers/BaoCaoController.cs`
-- Modify: `backend/src/API/Controllers/FileUploadController.cs`
-- Modify: `backend/src/API/Controllers/AuditLogController.cs`
+- Modify: `backend/src/API/Controllers/BaoCaoController.cs` (only the `Approve` action)
+- Modify: `backend/src/API/Controllers/PhieuChamDiemController.cs` (`Create`/`Update`/`Delete`)
 - Create: `backend/tests/KHCN.UnitTests/Controllers/AuthorizationMatrixTests.cs`
 
-**Interfaces:** None new — this only tightens `[Authorize]` attributes already in place; no method signatures change.
+**Interfaces:** None new — this only adds `[Authorize(Roles=...)]` to five actions across two controllers; no method signatures change.
+
+- [ ] **Step 0: Confirm the sign-off decision on the deferred scope before proceeding**
+
+Run: `grep -n "user_roles\|role_id" /Users/quanden/Downloads/Railway/khcn-system/database/seed.sql` — confirms `donvi.chutri` is seeded with role `USER` (line 31 as of this review). Do not add `[Authorize(Roles=...)]` to `NhiemVuController.Create/Update/ChangeStatus`, `HoiDongController`'s write actions, or `FileUploadController.Upload/Delete` as part of this plan until the product owner confirms whether `USER`-role accounts are expected to perform those actions. If confirmed **no**, re-open this task with the original broader matrix (spec §27.2) as a follow-up task with its own commit — do not fold it into this one silently.
 
 - [ ] **Step 1: Write the failing authorization-matrix test (reflection-based, checks attributes rather than spinning up the full host)**
 
@@ -1458,8 +1480,9 @@ public class AuthorizationMatrixTests
 
     [Theory]
     [InlineData(typeof(BaoCaoController), nameof(BaoCaoController.Approve), "REVIEWER,MANAGER,ADMIN")]
-    [InlineData(typeof(NhiemVuController), nameof(NhiemVuController.ChangeStatus), "MANAGER,ADMIN")]
-    [InlineData(typeof(AuditLogController), "GetAll", "MANAGER,ADMIN")]
+    [InlineData(typeof(PhieuChamDiemController), nameof(PhieuChamDiemController.Create), "MANAGER,ADMIN")]
+    [InlineData(typeof(PhieuChamDiemController), nameof(PhieuChamDiemController.Update), "MANAGER,ADMIN")]
+    [InlineData(typeof(PhieuChamDiemController), nameof(PhieuChamDiemController.Delete), "MANAGER,ADMIN")]
     public void Action_RequiresExpectedRoles(Type controllerType, string actionName, string expectedRoles)
     {
         var method = GetAction(controllerType, actionName);
@@ -1470,41 +1493,51 @@ public class AuthorizationMatrixTests
         var expected = expectedRoles.Split(',').Select(r => r.Trim()).OrderBy(r => r);
         Assert.Equal(expected, actualRoles);
     }
+
+    [Fact]
+    public void AuditLogController_GetByEntity_StaysAuthenticatedOnly_NotRoleRestricted()
+    {
+        // BC-2 regression guard: this must NOT gain a Roles restriction, or AuditHistory.tsx
+        // breaks for STAFF/USER on NhiemVu/HoiDong/BaoCao detail pages.
+        var method = GetAction(typeof(AuditLogController), nameof(AuditLogController.GetByEntity));
+        var attr = GetEffectiveAuthorize(method);
+        Assert.NotNull(attr);
+        Assert.Null(attr!.Roles);
+    }
 }
 ```
 
 - [ ] **Step 2: Run it to confirm it fails**
 
 Run: `dotnet test backend/tests/KHCN.UnitTests --filter AuthorizationMatrixTests`
-Expected: FAIL — `AuditLogController.GetAll` action name likely differs and none of the attributes carry `Roles` yet. Adjust the `InlineData` action name to match the real method name found via `grep -n "HttpGet" backend/src/API/Controllers/AuditLogController.cs` if it isn't literally `GetAll`, then re-run to confirm the (still failing) baseline.
+Expected: the four `Action_RequiresExpectedRoles` cases FAIL (no `Roles` set yet on any of them); `AuditLogController_GetByEntity_StaysAuthenticatedOnly_NotRoleRestricted` PASSES already (nothing has touched it) — confirms the regression guard is meaningful before Step 3 touches anything nearby.
 
-- [ ] **Step 3: Add `[Authorize(Roles=...)]` per the matrix from spec §27.2**
+- [ ] **Step 3: Add `[Authorize(Roles=...)]` to exactly the five actions in scope**
 
-- `NhiemVuController.cs`: add `[Authorize(Roles = "STAFF,MANAGER,ADMIN")]` above `Create` and `Update`; add `[Authorize(Roles = "MANAGER,ADMIN")]` above `ChangeStatus`. Leave `GetAll`/`GetById` under the class-level bare `[Authorize]` (all authenticated roles can read).
-- `HoiDongController.cs`: add `[Authorize(Roles = "MANAGER,ADMIN")]` above the create/add-member/remove-member/conclude actions; leave GET actions under the bare class-level `[Authorize]`.
-- `BaoCaoController.cs`: add `[Authorize(Roles = "STAFF,MANAGER,ADMIN")]` above `Create`/`Update`; add `[Authorize(Roles = "REVIEWER,MANAGER,ADMIN")]` above `Approve` (this closes the audit's security-gap finding — today any authenticated user can approve any report).
-- `FileUploadController.cs`: add `[Authorize(Roles = "STAFF,MANAGER,ADMIN")]` above `Upload` and `Delete`; leave `GetByEntity`/`Download` under bare `[Authorize]`.
-- `AuditLogController.cs`: add `[Authorize(Roles = "MANAGER,ADMIN")]` at the class level (replacing the bare `[Authorize]`, since the whole controller is audit-log read access).
+- `BaoCaoController.cs`: add `[Authorize(Roles = "REVIEWER,MANAGER,ADMIN")]` above `Approve` only (BC-1a — closes the gap where any authenticated user can approve any report). `Create`/`Update` are explicitly left unchanged pending BC-1 sign-off.
+- `PhieuChamDiemController.cs`: add `[Authorize(Roles = "MANAGER,ADMIN")]` above `Create`, `Update`, and `Delete` (BC-3). `GetByHoiDong`/`GetById` stay under the class-level bare `[Authorize]`.
+- Do **not** touch `NhiemVuController.cs`, `HoiDongController.cs`'s write actions, `FileUploadController.cs`, or `AuditLogController.cs` in this task — see Step 0 and the Breaking Changes register.
 
 - [ ] **Step 4: Run tests again to confirm they pass**
 
 Run: `dotnet test backend/tests/KHCN.UnitTests --filter AuthorizationMatrixTests`
-Expected: `Passed! - Failed: 0, Passed: 3`.
+Expected: `Passed! - Failed: 0, Passed: 5`.
 
 - [ ] **Step 5: Full backend regression build**
 
 Run: `cd /Users/quanden/Downloads/Railway/khcn-system/backend && dotnet build && dotnet test`
 Expected: builds clean, all tests green.
 
-- [ ] **Step 6: Manual smoke test — a STAFF-role account can no longer approve a report**
+- [ ] **Step 6: Manual smoke test — a STAFF-role account can no longer approve a report, but can still view audit history**
 
-With the API running and a non-approver JWT, `curl -X PUT http://localhost:5000/api/BaoCao/1/approve -H "Authorization: Bearer <staff-token>"` → expect `403`.
+With the API running: `curl -X PUT http://localhost:5000/api/BaoCao/1/approve -H "Authorization: Bearer <staff-token>"` → expect `403`. Then `curl "http://localhost:5000/api/audit-log?entityType=NhiemVu&entityId=1" -H "Authorization: Bearer <staff-token>"` → expect `200` (proves BC-2 wasn't accidentally reintroduced).
 
 - [ ] **Step 7: Commit**
 
 ```bash
-git add backend/src/API/Controllers backend/tests/KHCN.UnitTests/Controllers
-git commit -m "fix: enforce role-based authorization matrix on all existing controllers"
+git add backend/src/API/Controllers/BaoCaoController.cs backend/src/API/Controllers/PhieuChamDiemController.cs \
+        backend/tests/KHCN.UnitTests/Controllers
+git commit -m "fix: close BaoCao.Approve and PhieuChamDiem write authorization gaps (BC-1a, BC-3); defer broader RBAC matrix pending sign-off (BC-1)"
 ```
 
 ### Task 3.5: Backend pagination — `PagedResult<T>` applied to existing list endpoints
@@ -1523,7 +1556,7 @@ git commit -m "fix: enforce role-based authorization matrix on all existing cont
 - Produces: `PagedResult<T> { List<T> Items, int TotalCount, int Page, int PageSize }` (backend, generic, reused by every later paginated endpoint) and the matching FE type `PagedResult<T> { items: T[], totalCount: number, page: number, pageSize: number }`.
 - Consumes (frontend): `Table`/`Pagination` primitives (Phase 2).
 
-This task converts **one** representative existing list endpoint (`GET /api/nhiem-vu`) end-to-end so the pattern is proven; the same `PagedResult<T>`/`Table` combination is reapplied to `HoiDong`, `BaoCao`, `CaNhan`, `AuditLog` lists as a mechanical follow-up using this exact pattern (tracked as Task 16.1 in Phase 16, so Phase 3 stays focused on proving the mechanism once rather than repeating five near-identical task write-ups here).
+This task converts **one** representative existing list endpoint (`GET /api/nhiem-vu`) end-to-end so the pattern is proven; the same `PagedResult<T>`/`Table` combination is reapplied to `HoiDong`, `BaoCao`, `CaNhan` lists as a mechanical follow-up using this exact pattern (tracked as Task 16.1 in Phase 16, so Phase 3 stays focused on proving the mechanism once rather than repeating near-identical task write-ups here). `AuditLog` is deliberately excluded from that follow-up — see BC-2 in the Breaking Changes register: its existing action is left untouched, and a separate new endpoint is built for admin browsing in Task 16.2 instead of retrofitting pagination onto it. This is also a contract-shape change per BC-4 (bare array → `PagedResult<T>`) — accepted as flagged there since the FE is the endpoint's only known consumer.
 
 - [ ] **Step 1: Define `PagedResult<T>` (backend)**
 
@@ -2551,8 +2584,14 @@ ALTER TABLE van_ban
   ADD COLUMN reject_reason VARCHAR(500) NULL AFTER approved_at,
   ADD CONSTRAINT fk_van_ban_approved_by FOREIGN KEY (approved_by) REFERENCES users(id) ON DELETE SET NULL,
   ADD INDEX idx_van_ban_status (status);
+
+-- BC-5: the DEFAULT above only governs rows inserted AFTER this migration runs.
+-- Every document that already exists was implicitly "final" under the old no-workflow
+-- model — backfill them to APPROVED so they don't silently vanish from any
+-- "approved documents" view built in Phase 6. Do not skip this statement.
+UPDATE van_ban SET status = 'APPROVED', approved_at = created_at WHERE is_deleted = 0;
 ```
-(Adjust the exact `AFTER <column>` anchor and FK/index names to whatever Step 1 revealed as the real trailing column of `van_ban` — the four new columns and their types/defaults are fixed by this plan, their exact placement/anchor syntax is not.)
+(Adjust the exact `AFTER <column>` anchor and FK/index names to whatever Step 1 revealed as the real trailing column of `van_ban` — the four new columns and their types/defaults are fixed by this plan, their exact placement/anchor syntax is not. The backfill `UPDATE` statement's target value (`APPROVED`) and condition are fixed — this is the BC-5 fix from the Breaking Changes register, not optional cleanup.)
 
 Add the four matching properties to `VanBan.cs`: `public string Status { get; set; } = "DRAFT";`, `public long? ApprovedBy { get; set; }`, `public DateTime? ApprovedAt { get; set; }`, `public string? RejectReason { get; set; }`.
 
@@ -2560,7 +2599,9 @@ Add the four matching properties to `VanBan.cs`: `public string Status { get; se
 
 - [ ] **Step 4: `DocumentDtos.cs`, `DocumentController.cs`**, roles per spec §27.4: `Create`/`Update`/`Submit` → `STAFF,MANAGER,ADMIN`; `Approve`/`Reject` → `REVIEWER,MANAGER,ADMIN`. Attachment endpoints (`POST/DELETE .../attachments`) delegate to the existing `IFileAttachmentService` used by `FileUploadController` (Phase 1 audit found this already well-synced — reuse it rather than building a second upload pipeline) scoped to `entityType: "VanBan"`.
 
-- [ ] **Step 5: Register DI, run full test suite, apply migration to local DB, verify with `curl`.**
+- [ ] **Step 5: Register DI, run full test suite, apply migration to local DB, then verify the BC-5 backfill specifically**
+
+Run: `mysql -uroot -p khcn_system -e "SELECT status, COUNT(*) FROM van_ban GROUP BY status;"` → every pre-existing row must show `APPROVED`, not `DRAFT`. Then `curl` to confirm a newly-created document defaults to `DRAFT` as expected.
 
 - [ ] **Step 6: Commit**
 
@@ -2926,39 +2967,64 @@ git commit -m "test: verify Login error UX matches spec (single non-field-specif
 
 This phase is the mechanical follow-up flagged in Task 3.5: apply the already-proven `PagedResult<T>` + `Table`/`Pagination` pattern to the remaining existing list endpoints, plus a full FE/BE contract re-audit now that ~10 new endpoints exist.
 
-### Task 16.1: Paginate `HoiDong`, `BaoCao`, `CaNhan`, `AuditLog` list endpoints
+### Task 16.1: Paginate `HoiDong`, `BaoCao`, `CaNhan` list endpoints
 
-**Files:** `backend/src/API/Controllers/HoiDongController.cs`, `backend/src/API/Controllers/BaoCaoController.cs`, `backend/src/API/Controllers/CaNhanController.cs`, `backend/src/API/Controllers/AuditLogController.cs` + their `Interfaces`/`Infrastructure` service pairs, `backend/tests/KHCN.UnitTests/Services/` (one pagination test per service, same shape as `NhiemVuServicePaginationTests`), `frontend/src/services/api.ts`, `frontend/src/pages/HoiDong/ListPage.tsx`, `frontend/src/pages/BaoCao/ListPage.tsx`.
+**Files:** `backend/src/API/Controllers/HoiDongController.cs`, `backend/src/API/Controllers/BaoCaoController.cs`, `backend/src/API/Controllers/CaNhanController.cs` + their `Interfaces`/`Infrastructure` service pairs, `backend/tests/KHCN.UnitTests/Services/` (one pagination test per service, same shape as `NhiemVuServicePaginationTests`), `frontend/src/services/api.ts`, `frontend/src/pages/HoiDong/ListPage.tsx`, `frontend/src/pages/BaoCao/ListPage.tsx`.
 
-Exact repeat of Task 3.5 Steps 1–12 applied to four more services/controllers/pages — same `PagedResult<T>` type, same `Skip`/`Take` pattern, same `Table`/`Pagination` wiring. `CaNhan` and `AuditLog` don't currently have a dedicated FE list page (`CaNhanController` is read-only reference data, `AuditLogController` gets its first-ever UI in Task 16.2) — for those two, only the backend `Skip`/`Take` + `PagedResult<T>` change applies in this task; their frontend consumption is added in Task 16.2 (audit log) and left as backend-only-paginated (no dedicated page yet — `caNhanService` is currently only consumed as an id→name lookup inside other pages' dropdowns per the Phase 1 audit, which doesn't need pagination since those dropdowns don't paginate) for `CaNhan`.
+Exact repeat of Task 3.5 Steps 1–12 applied to three more services/controllers/pages — same `PagedResult<T>` type, same `Skip`/`Take` pattern, same `Table`/`Pagination` wiring. `AuditLogController` is **not** in scope here — its `GetByEntity` action stays exactly as-is per BC-2, and its new admin-browsing endpoint is a separate, purpose-built pagination in Task 16.2, not a retrofit of the existing action. `CaNhan` doesn't currently have a dedicated FE list page (`CaNhanController` is read-only reference data) — only the backend `Skip`/`Take` + `PagedResult<T>` change applies to it in this task; `caNhanService` is currently only consumed as an id→name lookup inside other pages' dropdowns per the Phase 1 audit, which doesn't need pagination since those dropdowns don't paginate.
 
 - [ ] **Step 1 (HoiDong):** Write failing pagination test → implement → pass → wire `HoiDong/ListPage.tsx` to `Table`/`Pagination` exactly as Task 3.5 Step 10 did for `NhiemVu/ListPage.tsx`.
 - [ ] **Step 2 (BaoCao):** Same, for `BaoCaoController.GetByNhiemVu` and `BaoCao/ListPage.tsx`.
 - [ ] **Step 3 (CaNhan):** Same, backend-only (`CaNhanController.GetAll` gains `page`/`pageSize`, `PagedResult<CaNhanDto>`; no FE page changes needed since existing FE lookups take the first page implicitly and aren't paginated UI).
-- [ ] **Step 4 (AuditLog):** Same, backend-only for now (FE page added in Task 16.2).
-- [ ] **Step 5:** Full backend + frontend regression: `dotnet test` and `npm run test && npm run type-check && npm run build`.
-- [ ] **Step 6: Commit**
+- [ ] **Step 4:** Full backend + frontend regression: `dotnet test` and `npm run test && npm run type-check && npm run build`.
+- [ ] **Step 5: Commit**
 
 ```bash
 git add backend/src/API/Controllers/HoiDongController.cs backend/src/API/Controllers/BaoCaoController.cs \
-        backend/src/API/Controllers/CaNhanController.cs backend/src/API/Controllers/AuditLogController.cs \
+        backend/src/API/Controllers/CaNhanController.cs \
         backend/src/Application/Services/Interfaces backend/src/Infrastructure/Services backend/tests/KHCN.UnitTests/Services \
         frontend/src/services/api.ts frontend/src/pages/HoiDong/ListPage.tsx frontend/src/pages/BaoCao/ListPage.tsx
-git commit -m "feat: paginate HoiDong, BaoCao, CaNhan, AuditLog endpoints (completes Task 3.5's pattern)"
+git commit -m "feat: paginate HoiDong, BaoCao, CaNhan endpoints (completes Task 3.5's pattern; AuditLog handled separately per BC-2)"
 ```
 
-### Task 16.2: Admin Audit Log page (first-ever UI for an already-existing API)
+### Task 16.2: Admin Audit Log page — new browsing endpoint + UI (per BC-2, does not reuse `GetByEntity`)
 
-**Files:** `frontend/src/pages/Admin/AuditLogPage.tsx`, `frontend/src/pages/Admin/AuditLogPage.test.tsx`, `frontend/src/App.tsx`, `frontend/src/pages/Admin/AdminLayout.tsx` (add sub-nav entry).
+Per the Breaking Changes register (BC-2), `AuditLogController.GetByEntity` is scoped to one entity and stays open to all authenticated users because `AuditHistory.tsx` depends on it on pages STAFF/USER already see — it cannot be restricted to `MANAGER,ADMIN` and it isn't a browsable list (no pagination, requires `entityType`+`entityId`). This task adds a **separate, new, unscoped, paginated** endpoint for admin browsing instead, so the two features stay independent and neither can accidentally regress the other.
 
-`Table` of audit entries (who/what/when/entity — fields already returned by the existing, unmodified `AuditLogController`/`AuditLogDtos.cs`), filterable by entity type. Route `/admin/audit-log`, `<PrivateRoute permission="users:manage">` (reuses the ADMIN-tier permission — no new permission key needed per spec §16's "keep the 5 roles" constraint).
+**Files:**
+- Modify: `backend/src/Application/Services/Interfaces/IAuditLogService.cs`, `backend/src/Infrastructure/Services/AuditLogService.cs` (add a second method, do not change `GetByEntityAsync`'s signature or behavior)
+- Modify: `backend/src/API/Controllers/AuditLogController.cs` (add a new action, do not touch `GetByEntity`)
+- Create: `backend/tests/KHCN.UnitTests/Services/AuditLogServiceBrowseTests.cs`
+- Create: `frontend/src/pages/Admin/AuditLogPage.tsx`, `frontend/src/pages/Admin/AuditLogPage.test.tsx`
+- Modify: `frontend/src/services/api.ts`, `frontend/src/types/api.ts`, `frontend/src/App.tsx`, `frontend/src/pages/Admin/AdminLayout.tsx` (sub-nav entry)
 
-- [ ] **Step 1:** Failing test rendering a seeded audit entry's action + user. — [ ] **Step 2:** Implement, pass. — [ ] **Step 3:** Route + sub-nav entry. — [ ] **Step 4:** Full regression. — [ ] **Step 5: Commit**
+**Interfaces:** Produces `GET /api/audit-log/all?entityType=&page=&pageSize=` → `PagedResult<AuditLogEntryDto>`, `[Authorize(Roles = "MANAGER,ADMIN")]` on this new action only.
+
+- [ ] **Step 1: Write the failing regression + feature tests together**
+
+```csharp
+// backend/tests/KHCN.UnitTests/Services/AuditLogServiceBrowseTests.cs — add alongside a reflection
+// check (same shape as Task 3.4's AuthorizationMatrixTests) asserting the NEW action carries
+// [Authorize(Roles="MANAGER,ADMIN")] while GetByEntity still does not.
+```
+Run: `dotnet test backend/tests/KHCN.UnitTests --filter AuditLogServiceBrowseTests` → FAIL (method/action don't exist yet).
+
+- [ ] **Step 2: Implement `GetAllPagedAsync` on the service and a new `GetAll` action on the controller** — same `Skip`/`Take`/`PagedResult<T>` pattern as every other paginated list in this plan (Task 3.5). Confirm the test passes, then re-run `AuthorizationMatrixTests` (Task 3.4) to reconfirm `GetByEntity` is still unrestricted.
+
+- [ ] **Step 3:** `AuditLogPage.tsx` — `Table` of entries (who/what/when/entity), filterable by entity type, calling the new `auditLogService.getAllPaged(...)`. Route `/admin/audit-log`, `<PrivateRoute permission="users:manage">`.
+
+- [ ] **Step 4:** Failing FE test rendering a seeded entry's action + user → implement → pass. Route + sub-nav entry.
+
+- [ ] **Step 5:** Full regression (backend + frontend).
+
+- [ ] **Step 6: Commit**
 
 ```bash
-git add frontend/src/pages/Admin/AuditLogPage.tsx frontend/src/pages/Admin/AuditLogPage.test.tsx \
-        frontend/src/App.tsx frontend/src/pages/Admin/AdminLayout.tsx
-git commit -m "feat: Admin Audit Log page"
+git add backend/src/Application/Services/Interfaces/IAuditLogService.cs backend/src/Infrastructure/Services/AuditLogService.cs \
+        backend/src/API/Controllers/AuditLogController.cs backend/tests/KHCN.UnitTests/Services/AuditLogServiceBrowseTests.cs \
+        frontend/src/pages/Admin/AuditLogPage.tsx frontend/src/pages/Admin/AuditLogPage.test.tsx \
+        frontend/src/services/api.ts frontend/src/types/api.ts frontend/src/App.tsx frontend/src/pages/Admin/AdminLayout.tsx
+git commit -m "feat: admin-only paginated audit-log browsing endpoint, distinct from the existing per-entity GetByEntity (BC-2)"
 ```
 
 ### Task 16.3: FE/BE contract re-audit across all new endpoints
@@ -3113,4 +3179,16 @@ git commit -m "test: add @vitest/coverage-v8, verify every new page has interact
 **Type consistency:** `PagedResult<T>` (Task 3.5) is reused with identical field names (`items/totalCount/page/pageSize`) in every later paginated task. `ApiException(code, message, statusCode, errors)` (Task 1.4) is the single error-throwing mechanism reused by every workflow method from Task 5.1 onward. `hasPermission(permission: string)` (Task 3.2) is the single authorization-check function reused by every gated UI element from Task 3.3 onward — no task introduces a second, differently-named permission-check helper.
 
 **Fix applied:** Footer gap noted above — Task 3.3 Step 5 now additionally includes: add `frontend/src/components/Footer.tsx` (org name/address, contact, copyright line, single consolidated block, no columns/social icons per spec §22) rendered inside `Layout.tsx`'s `<main>` wrapper below `{children}`.
+
+## Revision — Compatibility Review (2026-08-14)
+
+Re-reviewed against explicit priority order: preserve existing functionality > preserve API compatibility > preserve database data > refactor safely > improve architecture > improve UI. Findings are recorded in the **Breaking Changes & Compatibility Register** near the top of this document (BC-1 through BC-7) rather than scattered inline, so every future task addition to this plan has one place to check before touching an existing `[Authorize]` attribute, response shape, or column default.
+
+**What changed from the original draft:**
+- **Task 3.4 was narrowed.** The original version restricted `NhiemVuController`, `HoiDongController`'s writes, and `FileUploadController` to `STAFF,MANAGER,ADMIN`, and locked the entire `AuditLogController` to `MANAGER,ADMIN`. Seed data (`database/seed.sql:31`) shows a live `USER`-role account (`donvi.chutri`), and `AuditLogController.GetByEntity` is depended on by `AuditHistory.tsx` on pages STAFF/USER already view — restricting either would have broken working functionality, violating priority #1. The task now applies only the two unambiguous bugs (`BaoCao.Approve`, `PhieuChamDiemController` writes — both currently have *zero* role check, not a designed-open workflow) and explicitly defers the rest pending product-owner sign-off (BC-1).
+- **Task 6.1's migration was fixed to preserve data semantics** (BC-5): existing `VanBan` rows are now backfilled to `APPROVED` instead of silently inheriting the new column's `DRAFT` default, so priority #3 (preserve database data) holds — no already-final document disappears from a future "approved" view.
+- **Task 16.2 no longer retrofits pagination onto `AuditLogController.GetByEntity`** — it adds a new, separate, purpose-built endpoint instead, so the admin feature and the existing history feature can never regress each other again, even as this plan's later phases are implemented by different people/subagents over time.
+- **BC-4** (list-endpoint response shape changing from array to `PagedResult<T>`) and **BC-6** (color token change) are recorded as *flagged, not blocking* — both are genuine deviations from current behavior, but the register documents why each is safe to proceed on (no external API consumer found; the color change is purely presentational and was the explicitly approved spec direction) rather than silently assuming so.
+
+**No other tasks in Phases 1–20 were found to alter an existing endpoint's behavior, an existing response shape, or existing data outside of what's now listed in the register** — the additive-only new modules (Phases 5–13), the new migrations' `CREATE TABLE`/nullable-`ALTER TABLE ADD COLUMN` shapes, and the JWT/session mechanics (Phase 15) were re-checked against this same priority order and found to only ever add, never narrow or reinterpret, existing behavior.
 
