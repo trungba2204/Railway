@@ -19,6 +19,10 @@ public class KhcnDbContext : DbContext
         typeof(BaoCao),
         typeof(HopDongKhcn),
         typeof(DeXuatNhiemVu),
+        typeof(BaiViet),
+        typeof(VanBan),
+        typeof(SuKien),
+        typeof(CauHoiChinhSach),
     };
 
     public KhcnDbContext(DbContextOptions<KhcnDbContext> options) : base(options) { }
