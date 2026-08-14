@@ -89,6 +89,8 @@ public class KhcnDbContext : DbContext
     public DbSet<DangUy> DangUy => Set<DangUy>();
     public DbSet<ChiBo> ChiBo => Set<ChiBo>();
     public DbSet<ChiBoThanhVien> ChiBoThanhVien => Set<ChiBoThanhVien>();
+    public DbSet<MediaAlbum> MediaAlbum => Set<MediaAlbum>();
+    public DbSet<MediaItem> MediaItem => Set<MediaItem>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

@@ -28,6 +28,7 @@ public static class ServiceCollectionExtensions
         services.AddScoped<IPhongBanService, PhongBanService>();
         services.AddScoped<IPartyCellService, PartyCellService>();
         services.AddScoped<ISearchService, SearchService>();
+        services.AddScoped<IMediaService, MediaService>();
 
         return services;
     }
