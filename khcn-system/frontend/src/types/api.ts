@@ -232,3 +232,10 @@ export interface ChiBoListDto {
 export interface ChiBoDto extends ChiBoListDto {
   thanhVien: ChiBoThanhVienDto[]
 }
+
+export interface GlobalSearchResultDto {
+  news: { items: BaiVietListDto[]; totalCount: number }
+  documents: { items: VanBanListDto[]; totalCount: number }
+  tasks: { items: NhiemVuListDto[]; totalCount: number }
+  policyQuestions: { items: CauHoiListDto[]; totalCount: number }
+}

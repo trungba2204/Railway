@@ -26,6 +26,7 @@ import { AdminUsersPage } from '@/pages/Admin/UsersPage'
 import { AdminLayout } from '@/pages/Admin/AdminLayout'
 import { DepartmentsPage } from '@/pages/Admin/DepartmentsPage'
 import { PartyCellsPage } from '@/pages/Admin/PartyCellsPage'
+import { SearchResultsPage } from '@/pages/Search/ResultsPage'
 
 import { Layout } from '@/components/Layout'
 
@@ -213,6 +214,14 @@ function AppRoutes() {
         <Route path="chi-bo" element={<PartyCellsPage />} />
         <Route index element={<Navigate to="nguoi-dung" replace />} />
       </Route>
+      <Route
+        path="/tim-kiem"
+        element={
+          <PrivateRoute>
+            <SearchResultsPage />
+          </PrivateRoute>
+        }
+      />
       <Route path="/" element={<Navigate to="/dashboard" />} />
     </Routes>
   )

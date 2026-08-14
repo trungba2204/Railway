@@ -2,6 +2,7 @@ import { NavLink, useNavigate } from 'react-router-dom';
 import { useAuth } from '@/context/AuthContext';
 import { LayoutDashboard, ClipboardList, Users2, LogOut, Landmark, Newspaper, FileText, CalendarDays, MessageCircleQuestion, ShieldCheck } from 'lucide-react';
 import { Footer } from './Footer';
+import { SearchBox } from './ui';
 
 interface LayoutProps {
   children: React.ReactNode;
@@ -56,7 +57,7 @@ export function Layout({ children }: LayoutProps) {
             </div>
           </div>
 
-          <nav className="hidden flex-1 items-center gap-1 md:flex">
+          <nav className="hidden items-center gap-1 md:flex">
             {navItems.map((item) => (
               <NavLink
                 key={item.path}
@@ -73,6 +74,8 @@ export function Layout({ children }: LayoutProps) {
               </NavLink>
             ))}
           </nav>
+
+          <SearchBox />
 
           <div className="ml-auto flex flex-shrink-0 items-center gap-3">
             <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary-light text-body-sm font-semibold text-primary">

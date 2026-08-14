@@ -1,5 +1,5 @@
 import axios, { AxiosInstance, AxiosError } from 'axios'
-import type { LoginRequest, LoginResponse, BaiVietListDto, BaiVietDto, BaiVietCreateRequest, DanhMucBaiVietDto, VanBanListDto, VanBanDto, VanBanCreateRequest, SuKienDto, SuKienCreateRequest, CauHoiListDto, CauHoiDto, CauHoiCreateRequest, CauTraLoiDto, UserListDto, UserDto, UserCreateRequest, RoleDto, PhongBanDto, PhongBanCreateRequest, DangUyDto, ChiBoListDto, ChiBoDto } from '@/types/api'
+import type { LoginRequest, LoginResponse, BaiVietListDto, BaiVietDto, BaiVietCreateRequest, DanhMucBaiVietDto, VanBanListDto, VanBanDto, VanBanCreateRequest, SuKienDto, SuKienCreateRequest, CauHoiListDto, CauHoiDto, CauHoiCreateRequest, CauTraLoiDto, UserListDto, UserDto, UserCreateRequest, RoleDto, PhongBanDto, PhongBanCreateRequest, DangUyDto, ChiBoListDto, ChiBoDto, GlobalSearchResultDto } from '@/types/api'
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:5000/api'
 
@@ -190,6 +190,10 @@ export const chiBoService = {
   create: (ten: string, dangUyId: number) => api.post<ChiBoDto>('/chi-bo', { ten, dangUyId }),
   addMember: (id: number, userId: number, vaiTro: string) => api.post(`/chi-bo/${id}/thanh-vien`, { userId, vaiTro }),
   removeMember: (id: number, userId: number) => api.delete(`/chi-bo/${id}/thanh-vien/${userId}`),
+}
+
+export const searchService = {
+  search: (q: string) => api.get<GlobalSearchResultDto>('/search', { params: { q } }),
 }
 
 export function getErrorMessage(err: unknown, fallback: string): string {
