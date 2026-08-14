@@ -62,6 +62,10 @@ public class MediaController : ControllerBase
     }
 
     [HttpGet("items/{id:long}/file")]
+    [AllowAnonymous]
+    // Media is a public-facing gallery, unlike task/report attachments -- and
+    // <img src="..."> can't attach an Authorization header, so this must be
+    // reachable without a bearer token for the frontend to render it at all.
     public async Task<IActionResult> GetFile(long id)
     {
         var info = await _mediaService.GetFileInfoAsync(id, GetStorageRoot());
