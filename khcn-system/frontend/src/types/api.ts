@@ -191,3 +191,44 @@ export interface RoleDto {
   code: string
   name: string
 }
+
+export interface PhongBanDto {
+  id: number
+  maPhongBan: string
+  tenPhongBan: string
+  moTa: string | null
+  parentPhongBanId: number | null
+}
+
+export interface PhongBanCreateRequest {
+  maPhongBan: string
+  tenPhongBan: string
+  moTa?: string
+  parentPhongBanId?: number
+}
+
+export interface DangUyDto {
+  id: number
+  ten: string
+  moTa: string | null
+  soChiBo: number
+}
+
+export interface ChiBoThanhVienDto {
+  id: number
+  userId: number
+  userHoTen: string | null
+  vaiTro: string
+}
+
+export interface ChiBoListDto {
+  id: number
+  ten: string
+  dangUyId: number
+  dangUyTen: string | null
+  soThanhVien: number
+}
+
+export interface ChiBoDto extends ChiBoListDto {
+  thanhVien: ChiBoThanhVienDto[]
+}

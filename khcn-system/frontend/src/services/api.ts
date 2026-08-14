@@ -1,5 +1,5 @@
 import axios, { AxiosInstance, AxiosError } from 'axios'
-import type { LoginRequest, LoginResponse, BaiVietListDto, BaiVietDto, BaiVietCreateRequest, DanhMucBaiVietDto, VanBanListDto, VanBanDto, VanBanCreateRequest, SuKienDto, SuKienCreateRequest, CauHoiListDto, CauHoiDto, CauHoiCreateRequest, CauTraLoiDto, UserListDto, UserDto, UserCreateRequest, RoleDto } from '@/types/api'
+import type { LoginRequest, LoginResponse, BaiVietListDto, BaiVietDto, BaiVietCreateRequest, DanhMucBaiVietDto, VanBanListDto, VanBanDto, VanBanCreateRequest, SuKienDto, SuKienCreateRequest, CauHoiListDto, CauHoiDto, CauHoiCreateRequest, CauTraLoiDto, UserListDto, UserDto, UserCreateRequest, RoleDto, PhongBanDto, PhongBanCreateRequest, DangUyDto, ChiBoListDto, ChiBoDto } from '@/types/api'
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:5000/api'
 
@@ -170,6 +170,26 @@ export const userService = {
 
 export const roleService = {
   getAll: () => api.get<RoleDto[]>('/roles'),
+}
+
+export const phongBanService = {
+  getAll: () => api.get<PhongBanDto[]>('/phong-ban'),
+  create: (data: PhongBanCreateRequest) => api.post<PhongBanDto>('/phong-ban', data),
+  update: (id: number, data: PhongBanCreateRequest) => api.put(`/phong-ban/${id}`, data),
+  delete: (id: number) => api.delete(`/phong-ban/${id}`),
+}
+
+export const dangUyService = {
+  getAll: () => api.get<DangUyDto[]>('/dang-uy'),
+  create: (ten: string) => api.post<DangUyDto>('/dang-uy', { ten }),
+}
+
+export const chiBoService = {
+  getAll: (dangUyId?: number) => api.get<ChiBoListDto[]>('/chi-bo', { params: { dangUyId } }),
+  getById: (id: number) => api.get<ChiBoDto>(`/chi-bo/${id}`),
+  create: (ten: string, dangUyId: number) => api.post<ChiBoDto>('/chi-bo', { ten, dangUyId }),
+  addMember: (id: number, userId: number, vaiTro: string) => api.post(`/chi-bo/${id}/thanh-vien`, { userId, vaiTro }),
+  removeMember: (id: number, userId: number) => api.delete(`/chi-bo/${id}/thanh-vien/${userId}`),
 }
 
 export function getErrorMessage(err: unknown, fallback: string): string {

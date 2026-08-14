@@ -56,7 +56,7 @@ export function AdminUsersPage() {
   }
 
   return (
-    <div className="mx-auto max-w-6xl px-8 py-8">
+    <div>
       <PageHeader
         title="Người dùng"
         description="Quản lý tài khoản người dùng hệ thống"

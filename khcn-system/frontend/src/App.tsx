@@ -23,6 +23,9 @@ import { CalendarPage } from '@/pages/Calendar/CalendarPage'
 import { PolicyQuestionsListPage } from '@/pages/PolicyQuestions/ListPage'
 import { PolicyQuestionsDetailPage } from '@/pages/PolicyQuestions/DetailPage'
 import { AdminUsersPage } from '@/pages/Admin/UsersPage'
+import { AdminLayout } from '@/pages/Admin/AdminLayout'
+import { DepartmentsPage } from '@/pages/Admin/DepartmentsPage'
+import { PartyCellsPage } from '@/pages/Admin/PartyCellsPage'
 
 import { Layout } from '@/components/Layout'
 
@@ -198,13 +201,18 @@ function AppRoutes() {
         }
       />
       <Route
-        path="/quan-tri/nguoi-dung"
+        path="/quan-tri"
         element={
           <PrivateRoute>
-            <AdminUsersPage />
+            <AdminLayout />
           </PrivateRoute>
         }
-      />
+      >
+        <Route path="nguoi-dung" element={<AdminUsersPage />} />
+        <Route path="phong-ban" element={<DepartmentsPage />} />
+        <Route path="chi-bo" element={<PartyCellsPage />} />
+        <Route index element={<Navigate to="nguoi-dung" replace />} />
+      </Route>
       <Route path="/" element={<Navigate to="/dashboard" />} />
     </Routes>
   )
