@@ -22,6 +22,7 @@ import { DocumentsCreatePage } from '@/pages/Documents/CreatePage'
 import { CalendarPage } from '@/pages/Calendar/CalendarPage'
 import { PolicyQuestionsListPage } from '@/pages/PolicyQuestions/ListPage'
 import { PolicyQuestionsDetailPage } from '@/pages/PolicyQuestions/DetailPage'
+import { AdminUsersPage } from '@/pages/Admin/UsersPage'
 
 import { Layout } from '@/components/Layout'
 
@@ -193,6 +194,14 @@ function AppRoutes() {
         element={
           <PrivateRoute>
             <PolicyQuestionsDetailPage />
+          </PrivateRoute>
+        }
+      />
+      <Route
+        path="/quan-tri/nguoi-dung"
+        element={
+          <PrivateRoute>
+            <AdminUsersPage />
           </PrivateRoute>
         }
       />

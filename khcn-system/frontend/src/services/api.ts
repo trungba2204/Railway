@@ -1,5 +1,5 @@
 import axios, { AxiosInstance, AxiosError } from 'axios'
-import type { LoginRequest, LoginResponse, BaiVietListDto, BaiVietDto, BaiVietCreateRequest, DanhMucBaiVietDto, VanBanListDto, VanBanDto, VanBanCreateRequest, SuKienDto, SuKienCreateRequest, CauHoiListDto, CauHoiDto, CauHoiCreateRequest, CauTraLoiDto } from '@/types/api'
+import type { LoginRequest, LoginResponse, BaiVietListDto, BaiVietDto, BaiVietCreateRequest, DanhMucBaiVietDto, VanBanListDto, VanBanDto, VanBanCreateRequest, SuKienDto, SuKienCreateRequest, CauHoiListDto, CauHoiDto, CauHoiCreateRequest, CauTraLoiDto, UserListDto, UserDto, UserCreateRequest, RoleDto } from '@/types/api'
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:5000/api'
 
@@ -157,6 +157,19 @@ export const cauHoiChinhSachService = {
   create: (data: CauHoiCreateRequest) => api.post<CauHoiDto>('/cau-hoi-chinh-sach', data),
   addAnswer: (id: number, noiDung: string) => api.post<CauTraLoiDto>(`/cau-hoi-chinh-sach/${id}/cau-tra-loi`, { noiDung }),
   delete: (id: number) => api.delete(`/cau-hoi-chinh-sach/${id}`),
+}
+
+export const userService = {
+  getAll: (q?: string) => api.get<UserListDto[]>('/users', { params: { q } }),
+  getById: (id: number) => api.get<UserDto>(`/users/${id}`),
+  create: (data: UserCreateRequest) => api.post<UserDto>('/users', data),
+  updateRoles: (id: number, roleIds: number[]) => api.put(`/users/${id}/roles`, { roleIds }),
+  lock: (id: number) => api.post(`/users/${id}/lock`),
+  unlock: (id: number) => api.post(`/users/${id}/unlock`),
+}
+
+export const roleService = {
+  getAll: () => api.get<RoleDto[]>('/roles'),
 }
 
 export function getErrorMessage(err: unknown, fallback: string): string {

@@ -158,3 +158,36 @@ export interface CauHoiCreateRequest {
   tieuDe: string
   noiDung: string
 }
+
+export interface UserListDto {
+  id: number
+  username: string
+  hoTen: string
+  email: string
+  phongBanTen: string | null
+  roles: string[]
+  isActive: boolean
+}
+
+export interface UserDto extends UserListDto {
+  dienThoai: string | null
+  hocHamHocVi: string | null
+  phongBanId: number | null
+  roleIds: number[]
+  createdAt: string
+}
+
+export interface UserCreateRequest {
+  username: string
+  email: string
+  hoTen: string
+  initialPassword: string
+  phongBanId?: number
+  roleIds: number[]
+}
+
+export interface RoleDto {
+  id: number
+  code: string
+  name: string
+}
