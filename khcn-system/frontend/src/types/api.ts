@@ -233,6 +233,29 @@ export interface ChiBoDto extends ChiBoListDto {
   thanhVien: ChiBoThanhVienDto[]
 }
 
+export interface MediaItemDto {
+  id: number
+  albumId: number | null
+  fileName: string
+  contentType: string
+  fileSize: number
+  caption: string | null
+  createdAt: string
+}
+
+export interface MediaAlbumListDto {
+  id: number
+  ten: string
+  moTa: string | null
+  soAnh: number
+  coverItemId: number | null
+  coverFileName: string | null
+}
+
+export interface MediaAlbumDto extends MediaAlbumListDto {
+  items: MediaItemDto[]
+}
+
 export interface GlobalSearchResultDto {
   news: { items: BaiVietListDto[]; totalCount: number }
   documents: { items: VanBanListDto[]; totalCount: number }

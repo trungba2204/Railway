@@ -1,5 +1,5 @@
 import axios, { AxiosInstance, AxiosError } from 'axios'
-import type { LoginRequest, LoginResponse, BaiVietListDto, BaiVietDto, BaiVietCreateRequest, DanhMucBaiVietDto, VanBanListDto, VanBanDto, VanBanCreateRequest, SuKienDto, SuKienCreateRequest, CauHoiListDto, CauHoiDto, CauHoiCreateRequest, CauTraLoiDto, UserListDto, UserDto, UserCreateRequest, RoleDto, PhongBanDto, PhongBanCreateRequest, DangUyDto, ChiBoListDto, ChiBoDto, GlobalSearchResultDto } from '@/types/api'
+import type { LoginRequest, LoginResponse, BaiVietListDto, BaiVietDto, BaiVietCreateRequest, DanhMucBaiVietDto, VanBanListDto, VanBanDto, VanBanCreateRequest, SuKienDto, SuKienCreateRequest, CauHoiListDto, CauHoiDto, CauHoiCreateRequest, CauTraLoiDto, UserListDto, UserDto, UserCreateRequest, RoleDto, PhongBanDto, PhongBanCreateRequest, DangUyDto, ChiBoListDto, ChiBoDto, GlobalSearchResultDto, MediaAlbumListDto, MediaAlbumDto, MediaItemDto } from '@/types/api'
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:5000/api'
 
@@ -194,6 +194,25 @@ export const chiBoService = {
 
 export const searchService = {
   search: (q: string) => api.get<GlobalSearchResultDto>('/search', { params: { q } }),
+}
+
+export function mediaFileUrl(id: number): string {
+  return `${API_BASE_URL}/media/items/${id}/file`
+}
+
+export const mediaService = {
+  getAlbums: () => api.get<MediaAlbumListDto[]>('/media/albums'),
+  getAlbumById: (id: number) => api.get<MediaAlbumDto>(`/media/albums/${id}`),
+  createAlbum: (ten: string, moTa?: string) => api.post<MediaAlbumListDto>('/media/albums', { ten, moTa }),
+  uploadItem: (albumId: number, file: File, caption?: string) => {
+    const formData = new FormData()
+    formData.append('file', file)
+    if (caption) formData.append('caption', caption)
+    return api.post<MediaItemDto>(`/media/albums/${albumId}/items`, formData, {
+      headers: { 'Content-Type': 'multipart/form-data' },
+    })
+  },
+  deleteItem: (id: number) => api.delete(`/media/items/${id}`),
 }
 
 export function getErrorMessage(err: unknown, fallback: string): string {

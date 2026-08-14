@@ -33,13 +33,15 @@ public class MediaService : IMediaService
         return albums.Select(a =>
         {
             var items = a.MediaItem.Where(i => !i.IsDeleted).ToList();
+            var cover = items.OrderByDescending(i => i.CreatedAt).FirstOrDefault();
             return new MediaAlbumListDto
             {
                 Id = a.Id,
                 Ten = a.Ten,
                 MoTa = a.MoTa,
                 SoAnh = items.Count,
-                CoverFileName = items.OrderByDescending(i => i.CreatedAt).FirstOrDefault()?.FileName,
+                CoverItemId = cover?.Id,
+                CoverFileName = cover?.FileName,
             };
         }).ToList();
     }
@@ -52,13 +54,15 @@ public class MediaService : IMediaService
 
         if (a == null) return null;
 
+        var albumCover = a.MediaItem.OrderByDescending(i => i.CreatedAt).FirstOrDefault();
         return new MediaAlbumDto
         {
             Id = a.Id,
             Ten = a.Ten,
             MoTa = a.MoTa,
             SoAnh = a.MediaItem.Count,
-            CoverFileName = a.MediaItem.OrderByDescending(i => i.CreatedAt).FirstOrDefault()?.FileName,
+            CoverItemId = albumCover?.Id,
+            CoverFileName = albumCover?.FileName,
             Items = a.MediaItem.OrderByDescending(i => i.CreatedAt).Select(i => new MediaItemDto
             {
                 Id = i.Id,

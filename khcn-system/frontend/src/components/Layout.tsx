@@ -1,6 +1,6 @@
 import { NavLink, useNavigate } from 'react-router-dom';
 import { useAuth } from '@/context/AuthContext';
-import { LayoutDashboard, ClipboardList, Users2, LogOut, Landmark, Newspaper, FileText, CalendarDays, MessageCircleQuestion, ShieldCheck } from 'lucide-react';
+import { LayoutDashboard, ClipboardList, Users2, LogOut, Landmark, Newspaper, FileText, CalendarDays, MessageCircleQuestion, ShieldCheck, Images } from 'lucide-react';
 import { Footer } from './Footer';
 import { SearchBox } from './ui';
 
@@ -20,6 +20,7 @@ const navItems: NavItem[] = [
   { label: 'Văn bản', path: '/van-ban', icon: FileText },
   { label: 'Lịch công tác', path: '/lich-cong-tac', icon: CalendarDays },
   { label: 'Hỏi đáp chính sách', path: '/hoi-dap-chinh-sach', icon: MessageCircleQuestion },
+  { label: 'Thư viện', path: '/thu-vien', icon: Images },
   { label: 'Quản trị', path: '/quan-tri', icon: ShieldCheck },
   { label: 'Nhiệm vụ KHCN', path: '/nhiem-vu', icon: ClipboardList },
   { label: 'Hội đồng khoa học', path: '/hoi-dong', icon: Users2 },

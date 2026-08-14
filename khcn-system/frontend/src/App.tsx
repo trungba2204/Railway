@@ -27,6 +27,7 @@ import { AdminLayout } from '@/pages/Admin/AdminLayout'
 import { DepartmentsPage } from '@/pages/Admin/DepartmentsPage'
 import { PartyCellsPage } from '@/pages/Admin/PartyCellsPage'
 import { SearchResultsPage } from '@/pages/Search/ResultsPage'
+import { MediaGalleryPage } from '@/pages/Media/GalleryPage'
 
 import { Layout } from '@/components/Layout'
 
@@ -219,6 +220,14 @@ function AppRoutes() {
         element={
           <PrivateRoute>
             <SearchResultsPage />
+          </PrivateRoute>
+        }
+      />
+      <Route
+        path="/thu-vien"
+        element={
+          <PrivateRoute>
+            <MediaGalleryPage />
           </PrivateRoute>
         }
       />

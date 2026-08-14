@@ -17,6 +17,7 @@ public class MediaAlbumListDto
     public string Ten { get; set; } = string.Empty;
     public string? MoTa { get; set; }
     public int SoAnh { get; set; }
+    public long? CoverItemId { get; set; }
     public string? CoverFileName { get; set; }
 }
 
