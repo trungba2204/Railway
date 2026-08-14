@@ -61,6 +61,16 @@ public class MediaController : ControllerBase
         return success ? Ok(dto) : BadRequest(new { message = error });
     }
 
+    [HttpGet("items/{id:long}/file")]
+    public async Task<IActionResult> GetFile(long id)
+    {
+        var info = await _mediaService.GetFileInfoAsync(id, GetStorageRoot());
+        if (info == null) return NotFound();
+
+        var stream = new FileStream(info.FullPath, FileMode.Open, FileAccess.Read);
+        return File(stream, info.ContentType);
+    }
+
     [HttpDelete("items/{id:long}")]
     [Authorize(Roles = "STAFF,MANAGER,ADMIN")]
     public async Task<IActionResult> DeleteItem(long id)

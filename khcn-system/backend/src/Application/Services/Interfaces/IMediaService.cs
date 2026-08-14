@@ -10,4 +10,5 @@ public interface IMediaService
     Task<(bool Success, string? Error, MediaItemDto? Dto)> UploadItemAsync(
         long? albumId, string originalFileName, string contentType, long fileSize, Stream content, string? caption, long uploaderId, string storageRoot);
     Task<bool> DeleteItemAsync(long id, string storageRoot);
+    Task<FileDownloadInfo?> GetFileInfoAsync(long id, string storageRoot);
 }

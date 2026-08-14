@@ -132,6 +132,17 @@ public class MediaService : IMediaService
         });
     }
 
+    public async Task<FileDownloadInfo?> GetFileInfoAsync(long id, string storageRoot)
+    {
+        var item = await _db.MediaItem.AsNoTracking().FirstOrDefaultAsync(i => i.Id == id && !i.IsDeleted);
+        if (item == null) return null;
+
+        var fullPath = Path.Combine(storageRoot, item.FilePath);
+        if (!File.Exists(fullPath)) return null;
+
+        return new FileDownloadInfo { FullPath = fullPath, ContentType = item.ContentType, FileName = item.FileName };
+    }
+
     public async Task<bool> DeleteItemAsync(long id, string storageRoot)
     {
         var item = await _db.MediaItem.FirstOrDefaultAsync(i => i.Id == id && !i.IsDeleted);

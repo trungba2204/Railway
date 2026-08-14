@@ -65,6 +65,25 @@ public class MediaServiceTests
     }
 
     [Fact]
+    public async Task GetFileInfoAsync_ReturnsPathForServingTheRealUploadedFile()
+    {
+        var db = NewDb();
+        db.Users.Add(new User { Id = 1, Username = "u", Email = "u@test.local", PasswordHash = "x", HoTen = "U" });
+        db.SaveChanges();
+        var service = new MediaService(db);
+        var album = await service.CreateAlbumAsync("Album", null);
+        using var content = new MemoryStream(Encoding.UTF8.GetBytes("fake-image-bytes"));
+        var storageRoot = NewTempStorageRoot();
+        var (_, _, uploaded) = await service.UploadItemAsync(album.Id, "photo.jpg", "image/jpeg", content.Length, content, null, 1, storageRoot);
+
+        var info = await service.GetFileInfoAsync(uploaded!.Id, storageRoot);
+
+        Assert.NotNull(info);
+        Assert.True(File.Exists(info!.FullPath));
+        Assert.Equal("image/jpeg", info.ContentType);
+    }
+
+    [Fact]
     public async Task GetAlbumsAsync_ReturnsPhotoCount()
     {
         var db = NewDb();
