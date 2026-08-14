@@ -82,6 +82,9 @@ public class KhcnDbContext : DbContext
     public DbSet<SuKien> SuKien => Set<SuKien>();
     public DbSet<CauHoiChinhSach> CauHoiChinhSach => Set<CauHoiChinhSach>();
     public DbSet<CauTraLoiChinhSach> CauTraLoiChinhSach => Set<CauTraLoiChinhSach>();
+    public DbSet<DangUy> DangUy => Set<DangUy>();
+    public DbSet<ChiBo> ChiBo => Set<ChiBo>();
+    public DbSet<ChiBoThanhVien> ChiBoThanhVien => Set<ChiBoThanhVien>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -135,6 +138,14 @@ public class KhcnDbContext : DbContext
         // ChuatGiaoKetQua là lỗi chính tả có sẵn trong entity (đúng ra là ChuyenGiaoKetQua),
         // trong khi database.sql dùng tên đúng chính tả "chuyen_giao_ket_qua".
         modelBuilder.Entity<ChuatGiaoKetQua>().ToTable("chuyen_giao_ket_qua");
+
+        // Self-referencing FK -- explicit to avoid EF Core's ambiguous
+        // cascade-path detection on a nullable self-relationship.
+        modelBuilder.Entity<PhongBan>()
+            .HasOne(p => p.ParentPhongBan)
+            .WithMany(p => p.ChildPhongBan)
+            .HasForeignKey(p => p.ParentPhongBanId)
+            .OnDelete(DeleteBehavior.Restrict);
     }
 
     private static string ToSnakeCase(string input)

@@ -25,6 +25,8 @@ public static class ServiceCollectionExtensions
         services.AddScoped<ISuKienService, SuKienService>();
         services.AddScoped<ICauHoiChinhSachService, CauHoiChinhSachService>();
         services.AddScoped<IUserManagementService, UserManagementService>();
+        services.AddScoped<IPhongBanService, PhongBanService>();
+        services.AddScoped<IPartyCellService, PartyCellService>();
 
         return services;
     }
