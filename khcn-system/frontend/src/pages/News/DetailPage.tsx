@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { AlertCircle } from 'lucide-react'
 import { baiVietService, getErrorMessage } from '@/services/api'
 import type { BaiVietDto } from '@/types/api'
+import { AuditHistory } from '@/components/AuditHistory'
 import { BackLink, PageHeader, StatusBadge, LoadingState, ErrorState, SectionCard, Field, FieldGrid, Button } from '@/components/ui'
 import type { BadgeTone } from '@/components/ui'
 
@@ -137,6 +138,8 @@ export function NewsDetailPage() {
             </div>
           )}
         </SectionCard>
+
+        <AuditHistory entityType="BaiViet" entityId={Number(id)} />
       </div>
     </div>
   )
