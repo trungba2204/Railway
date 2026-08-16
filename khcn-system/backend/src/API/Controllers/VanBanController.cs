@@ -12,14 +12,31 @@ public class VanBanController : ControllerBase
 {
     private readonly IVanBanService _vanBanService;
     private readonly ICurrentUserService _currentUserService;
+    private readonly IFileAttachmentService _fileAttachmentService;
+    private readonly IConfiguration _config;
+    private readonly IWebHostEnvironment _env;
 
-    public VanBanController(IVanBanService vanBanService, ICurrentUserService currentUserService)
+    public VanBanController(
+        IVanBanService vanBanService,
+        ICurrentUserService currentUserService,
+        IFileAttachmentService fileAttachmentService,
+        IConfiguration config,
+        IWebHostEnvironment env)
     {
         _vanBanService = vanBanService;
         _currentUserService = currentUserService;
+        _fileAttachmentService = fileAttachmentService;
+        _config = config;
+        _env = env;
     }
 
     private bool IncludeUnpublished => User.Identity?.IsAuthenticated == true;
+
+    private string GetStorageRoot()
+    {
+        var relativePath = _config["Storage:Path"] ?? "Storage/Uploads";
+        return Path.Combine(_env.ContentRootPath, relativePath);
+    }
 
     [HttpGet]
     public async Task<IActionResult> GetAll([FromQuery] short? nam, [FromQuery] string? status)
@@ -32,6 +49,35 @@ public class VanBanController : ControllerBase
     {
         var dto = await _vanBanService.GetByIdAsync(id, IncludeUnpublished);
         return dto == null ? NotFound() : Ok(dto);
+    }
+
+    [HttpGet("{id:long}/dinh-kem")]
+    [AllowAnonymous]
+    public async Task<IActionResult> GetAttachments(long id)
+    {
+        var doc = await _vanBanService.GetByIdAsync(id, includeUnpublished: false);
+        if (doc == null) return NotFound();
+
+        return Ok(await _fileAttachmentService.GetByEntityAsync("VanBan", id));
+    }
+
+    [HttpGet("{id:long}/dinh-kem/{fileId:long}/download")]
+    [AllowAnonymous]
+    public async Task<IActionResult> DownloadAttachment(long id, long fileId)
+    {
+        var doc = await _vanBanService.GetByIdAsync(id, includeUnpublished: false);
+        if (doc == null) return NotFound();
+
+        var attachments = await _fileAttachmentService.GetByEntityAsync("VanBan", id);
+        if (!attachments.Any(a => a.Id == fileId))
+            return NotFound();
+
+        var info = await _fileAttachmentService.GetDownloadInfoAsync(fileId, GetStorageRoot());
+        if (info == null)
+            return NotFound();
+
+        var stream = new FileStream(info.FullPath, FileMode.Open, FileAccess.Read);
+        return File(stream, info.ContentType, info.FileName);
     }
 
     [HttpPost]
