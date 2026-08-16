@@ -28,6 +28,7 @@ import { DepartmentsPage } from '@/pages/Admin/DepartmentsPage'
 import { PartyCellsPage } from '@/pages/Admin/PartyCellsPage'
 import { SearchResultsPage } from '@/pages/Search/ResultsPage'
 import { MediaGalleryPage } from '@/pages/Media/GalleryPage'
+import { HomePage } from '@/pages/Public/HomePage'
 
 import { Layout } from '@/components/Layout'
 import { PublicLayout } from '@/components/PublicLayout'
@@ -215,7 +216,14 @@ function AppRoutes() {
           </PrivateRoute>
         }
       />
-      <Route path="/" element={<Navigate to="/dashboard" />} />
+      <Route
+        path="/"
+        element={
+          <PublicRoute>
+            <HomePage />
+          </PublicRoute>
+        }
+      />
     </Routes>
   )
 }
