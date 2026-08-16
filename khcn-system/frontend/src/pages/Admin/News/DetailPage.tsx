@@ -15,7 +15,7 @@ const statusMeta: Record<string, { label: string; tone: BadgeTone }> = {
   TU_CHOI: { label: 'Bị từ chối', tone: 'danger' },
 }
 
-export function NewsDetailPage() {
+export function AdminNewsDetailPage() {
   const { id } = useParams<{ id: string }>()
   const queryClient = useQueryClient()
   const [actionError, setActionError] = useState('')
@@ -66,7 +66,7 @@ export function NewsDetailPage() {
 
   return (
     <div className="mx-auto max-w-3xl px-8 py-8">
-      <BackLink to="/tin-tuc" label="Danh sách tin tức" />
+      <BackLink to="/quan-tri/tin-tuc" label="Danh sách tin tức" />
       <PageHeader
         title={article.tieuDe}
         description={`${article.danhMucTen ?? ''} · Tác giả: ${article.tacGiaHoTen ?? '—'}`}

@@ -5,7 +5,7 @@ import { AlertCircle } from 'lucide-react'
 import { baiVietService, getErrorMessage } from '@/services/api'
 import { BackLink, PageHeader, SectionCard, Button } from '@/components/ui'
 
-export function NewsCreatePage() {
+export function AdminNewsCreatePage() {
   const navigate = useNavigate()
   const [tieuDe, setTieuDe] = useState('')
   const [danhMucId, setDanhMucId] = useState<number | ''>('')
@@ -27,7 +27,7 @@ export function NewsCreatePage() {
         tomTat,
         noiDung,
       }),
-    onSuccess: (res) => navigate(`/tin-tuc/${res.data.id}`),
+    onSuccess: (res) => navigate(`/quan-tri/tin-tuc/${res.data.id}`),
     onError: (err) => setError(getErrorMessage(err, 'Lỗi tạo bài viết')),
   })
 
@@ -43,7 +43,7 @@ export function NewsCreatePage() {
 
   return (
     <div className="mx-auto max-w-2xl px-8 py-8">
-      <BackLink to="/tin-tuc" label="Danh sách tin tức" />
+      <BackLink to="/quan-tri/tin-tuc" label="Danh sách tin tức" />
       <PageHeader title="Viết bài mới" description="Soạn bài viết tin tức, gửi duyệt trước khi đăng công khai" />
 
       <SectionCard>
@@ -94,7 +94,7 @@ export function NewsCreatePage() {
             <Button type="submit" loading={mutation.isPending}>
               Lưu nháp
             </Button>
-            <Button type="button" variant="secondary" onClick={() => navigate('/tin-tuc')}>
+            <Button type="button" variant="secondary" onClick={() => navigate('/quan-tri/tin-tuc')}>
               Hủy
             </Button>
           </div>

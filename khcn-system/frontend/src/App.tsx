@@ -13,9 +13,9 @@ import { ChamDiemPage } from '@/pages/HoiDong/ChamDiemPage'
 import { BaoCaoListPage } from '@/pages/BaoCao/ListPage'
 import { BaoCaoDetailPage } from '@/pages/BaoCao/DetailPage'
 import { BaoCaoCreatePage } from '@/pages/BaoCao/CreatePage'
-import { NewsListPage } from '@/pages/News/ListPage'
-import { NewsDetailPage } from '@/pages/News/DetailPage'
-import { NewsCreatePage } from '@/pages/News/CreatePage'
+import { AdminNewsListPage } from '@/pages/Admin/News/ListPage'
+import { AdminNewsDetailPage } from '@/pages/Admin/News/DetailPage'
+import { AdminNewsCreatePage } from '@/pages/Admin/News/CreatePage'
 import { DocumentsListPage } from '@/pages/Documents/ListPage'
 import { DocumentsDetailPage } from '@/pages/Documents/DetailPage'
 import { DocumentsCreatePage } from '@/pages/Documents/CreatePage'
@@ -131,30 +131,6 @@ function AppRoutes() {
         }
       />
       <Route
-        path="/tin-tuc"
-        element={
-          <PrivateRoute>
-            <NewsListPage />
-          </PrivateRoute>
-        }
-      />
-      <Route
-        path="/tin-tuc/tao-moi"
-        element={
-          <PrivateRoute>
-            <NewsCreatePage />
-          </PrivateRoute>
-        }
-      />
-      <Route
-        path="/tin-tuc/:id"
-        element={
-          <PrivateRoute>
-            <NewsDetailPage />
-          </PrivateRoute>
-        }
-      />
-      <Route
         path="/van-ban"
         element={
           <PrivateRoute>
@@ -210,10 +186,13 @@ function AppRoutes() {
           </PrivateRoute>
         }
       >
+        <Route path="tin-tuc" element={<AdminNewsListPage />} />
+        <Route path="tin-tuc/tao-moi" element={<AdminNewsCreatePage />} />
+        <Route path="tin-tuc/:id" element={<AdminNewsDetailPage />} />
         <Route path="nguoi-dung" element={<AdminUsersPage />} />
         <Route path="phong-ban" element={<DepartmentsPage />} />
         <Route path="chi-bo" element={<PartyCellsPage />} />
-        <Route index element={<Navigate to="nguoi-dung" replace />} />
+        <Route index element={<Navigate to="tin-tuc" replace />} />
       </Route>
       <Route
         path="/tim-kiem"

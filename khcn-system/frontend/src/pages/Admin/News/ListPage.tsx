@@ -14,7 +14,7 @@ const statusMeta: Record<string, { label: string; tone: BadgeTone }> = {
   TU_CHOI: { label: 'Bị từ chối', tone: 'danger' },
 }
 
-export function NewsListPage() {
+export function AdminNewsListPage() {
   const navigate = useNavigate()
   const [danhMucId, setDanhMucId] = useState<string>('')
 
@@ -31,12 +31,12 @@ export function NewsListPage() {
   })
 
   return (
-    <div className="mx-auto max-w-6xl px-8 py-8">
+    <>
       <PageHeader
         title="Tin tức"
         description="Thông báo và hoạt động của đơn vị"
         action={
-          <Button onClick={() => navigate('/tin-tuc/tao-moi')}>
+          <Button onClick={() => navigate('/quan-tri/tin-tuc/tao-moi')}>
             <Plus size={15} />
             Viết bài
           </Button>
@@ -90,7 +90,7 @@ export function NewsListPage() {
             ]}
             rows={articles ?? []}
             rowKey={(a) => a.id}
-            onRowClick={(a) => navigate(`/tin-tuc/${a.id}`)}
+            onRowClick={(a) => navigate(`/quan-tri/tin-tuc/${a.id}`)}
             page={1}
             pageSize={Math.max(articles?.length ?? 1, 1)}
             totalCount={articles?.length ?? 0}
@@ -102,7 +102,7 @@ export function NewsListPage() {
                 title="Chưa có tin tức nào"
                 description="Chưa có bài viết nào trong danh mục này."
                 action={
-                  <Button size="sm" onClick={() => navigate('/tin-tuc/tao-moi')}>
+                  <Button size="sm" onClick={() => navigate('/quan-tri/tin-tuc/tao-moi')}>
                     <Plus size={14} />
                     Viết bài mới
                   </Button>
@@ -112,6 +112,6 @@ export function NewsListPage() {
           />
         )}
       </div>
-    </div>
+    </>
   )
 }
