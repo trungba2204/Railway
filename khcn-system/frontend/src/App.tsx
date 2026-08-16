@@ -30,12 +30,17 @@ import { SearchResultsPage } from '@/pages/Search/ResultsPage'
 import { MediaGalleryPage } from '@/pages/Media/GalleryPage'
 
 import { Layout } from '@/components/Layout'
+import { PublicLayout } from '@/components/PublicLayout'
 
 const queryClient = new QueryClient()
 
 function PrivateRoute({ children }: { children: React.ReactNode }) {
   const { isLoggedIn } = useAuth()
   return isLoggedIn ? <Layout>{children}</Layout> : <Navigate to="/login" />
+}
+
+function PublicRoute({ children }: { children: React.ReactNode }) {
+  return <PublicLayout>{children}</PublicLayout>
 }
 
 function AppRoutes() {
