@@ -15,9 +15,12 @@ public class VanBanService : IVanBanService
         _db = db;
     }
 
-    public async Task<List<VanBanListDto>> GetAllAsync(short? nam, string? status)
+    public async Task<List<VanBanListDto>> GetAllAsync(short? nam, string? status, bool includeUnpublished)
     {
         var query = _db.VanBan.AsNoTracking().Where(v => !v.IsDeleted);
+
+        if (!includeUnpublished)
+            query = query.Where(v => v.TrangThai == "DA_DUYET");
 
         if (nam.HasValue)
             query = query.Where(v => v.Nam == nam);
@@ -40,13 +43,14 @@ public class VanBanService : IVanBanService
             .ToListAsync();
     }
 
-    public async Task<VanBanDto?> GetByIdAsync(long id)
+    public async Task<VanBanDto?> GetByIdAsync(long id, bool includeUnpublished)
     {
         var v = await _db.VanBan.AsNoTracking()
             .Include(x => x.NguoiDuyet)
             .FirstOrDefaultAsync(x => x.Id == id && !x.IsDeleted);
 
         if (v == null) return null;
+        if (!includeUnpublished && v.TrangThai != "DA_DUYET") return null;
 
         return new VanBanDto
         {
@@ -80,7 +84,7 @@ public class VanBanService : IVanBanService
         _db.VanBan.Add(v);
         await _db.SaveChangesAsync();
 
-        return (await GetByIdAsync(v.Id))!;
+        return (await GetByIdAsync(v.Id, includeUnpublished: true))!;
     }
 
     public async Task<bool> UpdateAsync(long id, VanBanCreateRequest request)

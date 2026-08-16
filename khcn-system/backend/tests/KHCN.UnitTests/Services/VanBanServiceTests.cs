@@ -14,11 +14,11 @@ public class VanBanServiceTests
         return new KhcnDbContext(options);
     }
 
-    private static VanBan SeedDocument(KhcnDbContext db, string status = "NHAP")
+    private static VanBan SeedDocument(KhcnDbContext db, long id = 1, string status = "NHAP")
     {
         var v = new VanBan
         {
-            Id = 1,
+            Id = id,
             Nam = 2026,
             SoHieuVanBan = "001/QĐ",
             TrichYeuVanBan = "Test",
@@ -44,7 +44,7 @@ public class VanBanServiceTests
         Assert.True(success);
         Assert.Equal("DA_DUYET", status);
 
-        var doc = await service.GetByIdAsync(1);
+        var doc = await service.GetByIdAsync(1, includeUnpublished: true);
         Assert.NotNull(doc!.NgayDuyet);
     }
 
@@ -78,5 +78,74 @@ public class VanBanServiceTests
         });
 
         Assert.False(updated);
+    }
+
+    [Fact]
+    public async Task GetAllAsync_AnonymousOnlySeesDaDuyet()
+    {
+        var db = NewDb();
+        SeedDocument(db, id: 1, status: "NHAP");
+        SeedDocument(db, id: 2, status: "CHO_DUYET");
+        SeedDocument(db, id: 3, status: "DA_DUYET");
+        SeedDocument(db, id: 4, status: "TU_CHOI");
+        var service = new VanBanService(db);
+
+        var result = await service.GetAllAsync(nam: null, status: null, includeUnpublished: false);
+
+        Assert.Single(result);
+        Assert.Equal(3, result[0].Id);
+        Assert.Equal("DA_DUYET", result[0].TrangThai);
+    }
+
+    [Fact]
+    public async Task GetAllAsync_AuthenticatedSeesEverything()
+    {
+        var db = NewDb();
+        SeedDocument(db, id: 1, status: "NHAP");
+        SeedDocument(db, id: 2, status: "CHO_DUYET");
+        SeedDocument(db, id: 3, status: "DA_DUYET");
+        SeedDocument(db, id: 4, status: "TU_CHOI");
+        var service = new VanBanService(db);
+
+        var result = await service.GetAllAsync(nam: null, status: null, includeUnpublished: true);
+
+        Assert.Equal(4, result.Count);
+    }
+
+    [Fact]
+    public async Task GetByIdAsync_AnonymousHidesNonPublished()
+    {
+        var db = NewDb();
+        SeedDocument(db, id: 1, status: "NHAP");
+        var service = new VanBanService(db);
+
+        var result = await service.GetByIdAsync(1, includeUnpublished: false);
+
+        Assert.Null(result);
+    }
+
+    [Fact]
+    public async Task GetByIdAsync_AnonymousShowsPublished()
+    {
+        var db = NewDb();
+        SeedDocument(db, id: 1, status: "DA_DUYET");
+        var service = new VanBanService(db);
+
+        var result = await service.GetByIdAsync(1, includeUnpublished: false);
+
+        Assert.NotNull(result);
+        Assert.Equal("DA_DUYET", result!.TrangThai);
+    }
+
+    [Fact]
+    public async Task GetByIdAsync_AuthenticatedSeesNonPublished()
+    {
+        var db = NewDb();
+        SeedDocument(db, id: 1, status: "NHAP");
+        var service = new VanBanService(db);
+
+        var result = await service.GetByIdAsync(1, includeUnpublished: true);
+
+        Assert.NotNull(result);
     }
 }

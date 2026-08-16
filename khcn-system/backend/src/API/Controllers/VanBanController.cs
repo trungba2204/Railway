@@ -8,7 +8,6 @@ namespace KHCN.Api.Controllers;
 
 [ApiController]
 [Route("api/van-ban")]
-[Authorize]
 public class VanBanController : ControllerBase
 {
     private readonly IVanBanService _vanBanService;
@@ -20,16 +19,18 @@ public class VanBanController : ControllerBase
         _currentUserService = currentUserService;
     }
 
+    private bool IncludeUnpublished => User.Identity?.IsAuthenticated == true;
+
     [HttpGet]
     public async Task<IActionResult> GetAll([FromQuery] short? nam, [FromQuery] string? status)
     {
-        return Ok(await _vanBanService.GetAllAsync(nam, status));
+        return Ok(await _vanBanService.GetAllAsync(nam, status, IncludeUnpublished));
     }
 
     [HttpGet("{id:long}")]
     public async Task<IActionResult> GetById(long id)
     {
-        var dto = await _vanBanService.GetByIdAsync(id);
+        var dto = await _vanBanService.GetByIdAsync(id, IncludeUnpublished);
         return dto == null ? NotFound() : Ok(dto);
     }
 
