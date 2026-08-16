@@ -1,0 +1,89 @@
+import { Link, useSearchParams } from 'react-router-dom'
+import { useQuery } from '@tanstack/react-query'
+import { vanBanService } from '@/services/api'
+import type { VanBanListDto } from '@/types/api'
+import { LoadingState, ErrorState, EmptyState, PageHeader } from '@/components/ui'
+import { FileText } from 'lucide-react'
+
+export function PublicDocumentsListPage() {
+  const [searchParams, setSearchParams] = useSearchParams()
+  const namParam = searchParams.get('nam')
+  const nam = namParam ? Number(namParam) : new Date().getFullYear()
+
+  const { data: documents, isLoading, isError } = useQuery({
+    queryKey: ['public-van-ban', nam],
+    queryFn: () => vanBanService.getAll(nam),
+    select: (res) => res.data,
+  })
+
+  return (
+    <div className="mx-auto max-w-6xl px-8 py-8">
+      <PageHeader title="Văn bản" description="Văn bản, quyết định, công văn đã ban hành" />
+
+      <div className="card mb-4 p-4">
+        <div className="max-w-xs">
+          <label className="label">Năm ban hành</label>
+          <input
+            type="number"
+            value={nam}
+            onChange={(e) => setSearchParams({ nam: e.target.value })}
+            className="input"
+          />
+        </div>
+      </div>
+
+      {isLoading ? (
+        <LoadingState />
+      ) : isError ? (
+        <ErrorState message="Không thể tải văn bản." />
+      ) : !documents || documents.length === 0 ? (
+        <EmptyState icon={FileText} title="Chưa có văn bản nào" description="Không tìm thấy văn bản phù hợp với năm đã chọn." />
+      ) : (
+        <>
+          {/* Desktop table */}
+          <div className="hidden overflow-x-auto rounded border border-border sm:block">
+            <table className="w-full text-left text-body-sm">
+              <thead className="bg-background text-caption uppercase tracking-wide text-text-muted">
+                <tr>
+                  <th className="px-4 py-3 font-medium">Số hiệu</th>
+                  <th className="px-4 py-3 font-medium">Trích yếu</th>
+                  <th className="px-4 py-3 font-medium">Người ký</th>
+                  <th className="px-4 py-3 font-medium">Ngày ban hành</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-border">
+                {documents.map((d: VanBanListDto) => (
+                  <tr key={d.id} className="hover:bg-background">
+                    <td className="px-4 py-3">
+                      <Link to={`/van-ban/${d.id}`} className="font-medium text-primary hover:underline">
+                        {d.soHieuVanBan}
+                      </Link>
+                    </td>
+                    <td className="px-4 py-3 text-text-primary">{d.trichYeuVanBan}</td>
+                    <td className="px-4 py-3 text-text-secondary">{d.nguoiKy}</td>
+                    <td className="px-4 py-3 text-text-secondary">
+                      {new Date(d.ngayBanHanh).toLocaleDateString('vi-VN')}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          {/* Mobile cards */}
+          <div className="space-y-3 sm:hidden">
+            {documents.map((d: VanBanListDto) => (
+              <Link key={d.id} to={`/van-ban/${d.id}`} className="card block p-4 hover:border-primary">
+                <p className="text-body-sm font-medium text-primary">{d.soHieuVanBan}</p>
+                <p className="mt-1 text-body-sm text-text-primary">{d.trichYeuVanBan}</p>
+                <p className="mt-2 text-caption text-text-muted">
+                  {d.nguoiKy} · {new Date(d.ngayBanHanh).toLocaleDateString('vi-VN')}
+                </p>
+              </Link>
+            ))}
+          </div>
+        </>
+      )}
+    </div>
+  )
+}

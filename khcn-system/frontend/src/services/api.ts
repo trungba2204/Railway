@@ -200,6 +200,21 @@ export function mediaFileUrl(id: number): string {
   return `${API_BASE_URL}/media/items/${id}/file`
 }
 
+export interface PublicAttachmentDto {
+  id: number
+  fileName: string
+  contentType: string
+  fileSize: number
+  createdAt: string
+}
+
+export const publicVanBanAttachments = (vanBanId: number) =>
+  api.get<PublicAttachmentDto[]>(`/van-ban/${vanBanId}/dinh-kem`)
+
+export function vanBanAttachmentUrl(vanBanId: number, fileId: number): string {
+  return `${API_BASE_URL}/van-ban/${vanBanId}/dinh-kem/${fileId}/download`
+}
+
 export const mediaService = {
   getAlbums: () => api.get<MediaAlbumListDto[]>('/media/albums'),
   getAlbumById: (id: number) => api.get<MediaAlbumDto>(`/media/albums/${id}`),

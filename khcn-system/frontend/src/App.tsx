@@ -32,6 +32,8 @@ import { HomePage } from '@/pages/Public/HomePage'
 import { PublicNewsListPage } from '@/pages/Public/NewsListPage'
 import { PublicNewsDetailPage } from '@/pages/Public/NewsDetailPage'
 import { AboutPage } from '@/pages/Public/AboutPage'
+import { PublicDocumentsListPage } from '@/pages/Public/DocumentsListPage'
+import { PublicDocumentsDetailPage } from '@/pages/Public/DocumentsDetailPage'
 
 import { Layout } from '@/components/Layout'
 import { PublicLayout } from '@/components/PublicLayout'
@@ -219,6 +221,22 @@ function AppRoutes() {
         element={
           <PublicRoute>
             <PublicNewsDetailPage />
+          </PublicRoute>
+        }
+      />
+      <Route
+        path="/van-ban"
+        element={
+          <PublicRoute>
+            <PublicDocumentsListPage />
+          </PublicRoute>
+        }
+      />
+      <Route
+        path="/van-ban/:id"
+        element={
+          <PublicRoute>
+            <PublicDocumentsDetailPage />
           </PublicRoute>
         }
       />
