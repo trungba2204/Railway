@@ -29,6 +29,9 @@ import { PartyCellsPage } from '@/pages/Admin/PartyCellsPage'
 import { SearchResultsPage } from '@/pages/Search/ResultsPage'
 import { MediaGalleryPage } from '@/pages/Media/GalleryPage'
 import { HomePage } from '@/pages/Public/HomePage'
+import { PublicNewsListPage } from '@/pages/Public/NewsListPage'
+import { PublicNewsDetailPage } from '@/pages/Public/NewsDetailPage'
+import { AboutPage } from '@/pages/Public/AboutPage'
 
 import { Layout } from '@/components/Layout'
 import { PublicLayout } from '@/components/PublicLayout'
@@ -221,6 +224,30 @@ function AppRoutes() {
         element={
           <PublicRoute>
             <HomePage />
+          </PublicRoute>
+        }
+      />
+      <Route
+        path="/tin-tuc"
+        element={
+          <PublicRoute>
+            <PublicNewsListPage />
+          </PublicRoute>
+        }
+      />
+      <Route
+        path="/tin-tuc/:id"
+        element={
+          <PublicRoute>
+            <PublicNewsDetailPage />
+          </PublicRoute>
+        }
+      />
+      <Route
+        path="/gioi-thieu"
+        element={
+          <PublicRoute>
+            <AboutPage />
           </PublicRoute>
         }
       />
