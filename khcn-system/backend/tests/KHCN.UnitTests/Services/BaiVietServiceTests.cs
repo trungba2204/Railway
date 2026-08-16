@@ -69,4 +69,35 @@ public class BaiVietServiceTests
         Assert.Single(publicView);
         Assert.Equal("Published", publicView[0].TieuDe);
     }
+
+    [Fact]
+    public async Task GetByIdAsync_HidesUnpublishedFromPublicView()
+    {
+        var db = NewDb();
+        db.Users.Add(new User { Id = 1, Username = "staff", Email = "staff@test.local", PasswordHash = "x", HoTen = "Staff" });
+        db.DanhMucBaiViet.Add(new DanhMucBaiViet { Id = 1, Ten = "Thông báo", Slug = "thong-bao" });
+        db.BaiViet.Add(new BaiViet { Id = 1, TieuDe = "Draft", TomTat = "S", NoiDung = "C", DanhMucId = 1, TacGiaId = 1, TrangThai = "NHAP" });
+        db.SaveChanges();
+        var service = new BaiVietService(db);
+
+        var publicView = await service.GetByIdAsync(1, includeUnpublished: false, currentUserId: null);
+
+        Assert.Null(publicView);
+    }
+
+    [Fact]
+    public async Task GetByIdAsync_ShowsPublishedToPublicView()
+    {
+        var db = NewDb();
+        db.Users.Add(new User { Id = 1, Username = "staff", Email = "staff@test.local", PasswordHash = "x", HoTen = "Staff" });
+        db.DanhMucBaiViet.Add(new DanhMucBaiViet { Id = 1, Ten = "Thông báo", Slug = "thong-bao" });
+        db.BaiViet.Add(new BaiViet { Id = 1, TieuDe = "Published", TomTat = "S", NoiDung = "C", DanhMucId = 1, TacGiaId = 1, TrangThai = "DA_DANG" });
+        db.SaveChanges();
+        var service = new BaiVietService(db);
+
+        var publicView = await service.GetByIdAsync(1, includeUnpublished: false, currentUserId: null);
+
+        Assert.NotNull(publicView);
+        Assert.Equal("Published", publicView!.TieuDe);
+    }
 }

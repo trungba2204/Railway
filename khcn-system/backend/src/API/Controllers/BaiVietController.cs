@@ -8,7 +8,6 @@ namespace KHCN.Api.Controllers;
 
 [ApiController]
 [Route("api/bai-viet")]
-[Authorize]
 public class BaiVietController : ControllerBase
 {
     private readonly IBaiVietService _baiVietService;
