@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("KHCN.Domain")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+4617ea7f06b7c460c2e6ad63c2e669494113f516")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+89a656c77008a0dcea1a4770f84574cc04d89295")]
 [assembly: System.Reflection.AssemblyProductAttribute("KHCN.Domain")]
 [assembly: System.Reflection.AssemblyTitleAttribute("KHCN.Domain")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
