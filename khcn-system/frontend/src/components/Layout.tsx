@@ -1,6 +1,6 @@
 import { NavLink, useNavigate } from 'react-router-dom';
 import { useAuth } from '@/context/AuthContext';
-import { LayoutDashboard, ClipboardList, Users2, LogOut, Landmark, FileText, CalendarDays, MessageCircleQuestion, ShieldCheck, Images } from 'lucide-react';
+import { LayoutDashboard, ClipboardList, Users2, LogOut, Landmark, CalendarDays, MessageCircleQuestion, ShieldCheck, Images } from 'lucide-react';
 import { Footer } from './Footer';
 import { SearchBox } from './ui';
 
@@ -16,7 +16,6 @@ interface NavItem {
 
 const navItems: NavItem[] = [
   { label: 'Trang chủ', path: '/dashboard', icon: LayoutDashboard },
-  { label: 'Văn bản', path: '/van-ban', icon: FileText },
   { label: 'Lịch công tác', path: '/lich-cong-tac', icon: CalendarDays },
   { label: 'Hỏi đáp chính sách', path: '/hoi-dap-chinh-sach', icon: MessageCircleQuestion },
   { label: 'Thư viện', path: '/thu-vien', icon: Images },

@@ -16,9 +16,9 @@ import { BaoCaoCreatePage } from '@/pages/BaoCao/CreatePage'
 import { AdminNewsListPage } from '@/pages/Admin/News/ListPage'
 import { AdminNewsDetailPage } from '@/pages/Admin/News/DetailPage'
 import { AdminNewsCreatePage } from '@/pages/Admin/News/CreatePage'
-import { DocumentsListPage } from '@/pages/Documents/ListPage'
-import { DocumentsDetailPage } from '@/pages/Documents/DetailPage'
-import { DocumentsCreatePage } from '@/pages/Documents/CreatePage'
+import { AdminDocumentsListPage } from '@/pages/Admin/Documents/ListPage'
+import { AdminDocumentsDetailPage } from '@/pages/Admin/Documents/DetailPage'
+import { AdminDocumentsCreatePage } from '@/pages/Admin/Documents/CreatePage'
 import { CalendarPage } from '@/pages/Calendar/CalendarPage'
 import { PolicyQuestionsListPage } from '@/pages/PolicyQuestions/ListPage'
 import { PolicyQuestionsDetailPage } from '@/pages/PolicyQuestions/DetailPage'
@@ -140,30 +140,6 @@ function AppRoutes() {
         }
       />
       <Route
-        path="/van-ban"
-        element={
-          <PrivateRoute>
-            <DocumentsListPage />
-          </PrivateRoute>
-        }
-      />
-      <Route
-        path="/van-ban/tao-moi"
-        element={
-          <PrivateRoute>
-            <DocumentsCreatePage />
-          </PrivateRoute>
-        }
-      />
-      <Route
-        path="/van-ban/:id"
-        element={
-          <PrivateRoute>
-            <DocumentsDetailPage />
-          </PrivateRoute>
-        }
-      />
-      <Route
         path="/lich-cong-tac"
         element={
           <PrivateRoute>
@@ -198,6 +174,9 @@ function AppRoutes() {
         <Route path="tin-tuc" element={<AdminNewsListPage />} />
         <Route path="tin-tuc/tao-moi" element={<AdminNewsCreatePage />} />
         <Route path="tin-tuc/:id" element={<AdminNewsDetailPage />} />
+        <Route path="van-ban" element={<AdminDocumentsListPage />} />
+        <Route path="van-ban/tao-moi" element={<AdminDocumentsCreatePage />} />
+        <Route path="van-ban/:id" element={<AdminDocumentsDetailPage />} />
         <Route path="nguoi-dung" element={<AdminUsersPage />} />
         <Route path="phong-ban" element={<DepartmentsPage />} />
         <Route path="chi-bo" element={<PartyCellsPage />} />

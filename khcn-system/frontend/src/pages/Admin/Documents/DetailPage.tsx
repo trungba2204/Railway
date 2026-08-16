@@ -16,7 +16,7 @@ const statusMeta: Record<string, { label: string; tone: BadgeTone }> = {
   TU_CHOI: { label: 'Bị từ chối', tone: 'danger' },
 }
 
-export function DocumentsDetailPage() {
+export function AdminDocumentsDetailPage() {
   const { id } = useParams<{ id: string }>()
   const queryClient = useQueryClient()
   const [actionError, setActionError] = useState('')
@@ -67,7 +67,7 @@ export function DocumentsDetailPage() {
 
   return (
     <div className="mx-auto max-w-3xl px-8 py-8">
-      <BackLink to="/van-ban" label="Danh sách văn bản" />
+      <BackLink to="/quan-tri/van-ban" label="Danh sách văn bản" />
       <PageHeader
         title={doc.soHieuVanBan}
         description={doc.trichYeuVanBan}

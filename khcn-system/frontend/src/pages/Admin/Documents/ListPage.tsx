@@ -14,7 +14,7 @@ const statusMeta: Record<string, { label: string; tone: BadgeTone }> = {
   TU_CHOI: { label: 'Bị từ chối', tone: 'danger' },
 }
 
-export function DocumentsListPage() {
+export function AdminDocumentsListPage() {
   const navigate = useNavigate()
   const [nam, setNam] = useState<number>(new Date().getFullYear())
 
@@ -25,12 +25,12 @@ export function DocumentsListPage() {
   })
 
   return (
-    <div className="mx-auto max-w-6xl px-8 py-8">
+    <>
       <PageHeader
         title="Văn bản"
         description="Quản lý văn bản, quyết định, công văn của đơn vị"
         action={
-          <Button onClick={() => navigate('/van-ban/tao-moi')}>
+          <Button onClick={() => navigate('/quan-tri/van-ban/tao-moi')}>
             <Plus size={15} />
             Tạo văn bản
           </Button>
@@ -68,7 +68,7 @@ export function DocumentsListPage() {
           ]}
           rows={documents ?? []}
           rowKey={(v) => v.id}
-          onRowClick={(v) => navigate(`/van-ban/${v.id}`)}
+          onRowClick={(v) => navigate(`/quan-tri/van-ban/${v.id}`)}
           page={1}
           pageSize={Math.max(documents?.length ?? 1, 1)}
           totalCount={documents?.length ?? 0}
@@ -80,7 +80,7 @@ export function DocumentsListPage() {
               title="Chưa có văn bản nào"
               description="Không tìm thấy văn bản phù hợp với năm đã chọn."
               action={
-                <Button size="sm" onClick={() => navigate('/van-ban/tao-moi')}>
+                <Button size="sm" onClick={() => navigate('/quan-tri/van-ban/tao-moi')}>
                   <Plus size={14} />
                   Tạo văn bản mới
                 </Button>
@@ -89,6 +89,6 @@ export function DocumentsListPage() {
           }
         />
       )}
-    </div>
+    </>
   )
 }

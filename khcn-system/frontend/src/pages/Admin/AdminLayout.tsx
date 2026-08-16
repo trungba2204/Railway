@@ -1,8 +1,9 @@
 import { NavLink, Outlet } from 'react-router-dom'
-import { Users2, Building2, Landmark, Newspaper } from 'lucide-react'
+import { Users2, Building2, Landmark, Newspaper, FileText } from 'lucide-react'
 
 const adminNav = [
   { label: 'Tin tức', path: '/quan-tri/tin-tuc', icon: Newspaper },
+  { label: 'Văn bản', path: '/quan-tri/van-ban', icon: FileText },
   { label: 'Người dùng', path: '/quan-tri/nguoi-dung', icon: Users2 },
   { label: 'Phòng ban', path: '/quan-tri/phong-ban', icon: Building2 },
   { label: 'Đảng ủy / Chi bộ', path: '/quan-tri/chi-bo', icon: Landmark },

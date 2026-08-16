@@ -5,7 +5,7 @@ import { AlertCircle } from 'lucide-react'
 import { vanBanService, getErrorMessage } from '@/services/api'
 import { BackLink, PageHeader, SectionCard, Button } from '@/components/ui'
 
-export function DocumentsCreatePage() {
+export function AdminDocumentsCreatePage() {
   const navigate = useNavigate()
   const [nam, setNam] = useState<number>(new Date().getFullYear())
   const [soHieuVanBan, setSoHieuVanBan] = useState('')
@@ -23,7 +23,7 @@ export function DocumentsCreatePage() {
         nguoiKy,
         ngayBanHanh,
       }),
-    onSuccess: (res) => navigate(`/van-ban/${res.data.id}`),
+    onSuccess: (res) => navigate(`/quan-tri/van-ban/${res.data.id}`),
     onError: (err) => setError(getErrorMessage(err, 'Lỗi tạo văn bản')),
   })
 
@@ -39,7 +39,7 @@ export function DocumentsCreatePage() {
 
   return (
     <div className="mx-auto max-w-2xl px-8 py-8">
-      <BackLink to="/van-ban" label="Danh sách văn bản" />
+      <BackLink to="/quan-tri/van-ban" label="Danh sách văn bản" />
       <PageHeader title="Tạo văn bản mới" description="Nhập thông tin văn bản, đính kèm file sau khi lưu" />
 
       <SectionCard>
@@ -104,7 +104,7 @@ export function DocumentsCreatePage() {
             <Button type="submit" loading={mutation.isPending}>
               Lưu văn bản
             </Button>
-            <Button type="button" variant="secondary" onClick={() => navigate('/van-ban')}>
+            <Button type="button" variant="secondary" onClick={() => navigate('/quan-tri/van-ban')}>
               Hủy
             </Button>
           </div>
