@@ -27,7 +27,7 @@ import { AdminLayout } from '@/pages/Admin/AdminLayout'
 import { DepartmentsPage } from '@/pages/Admin/DepartmentsPage'
 import { PartyCellsPage } from '@/pages/Admin/PartyCellsPage'
 import { SearchResultsPage } from '@/pages/Search/ResultsPage'
-import { MediaGalleryPage } from '@/pages/Media/GalleryPage'
+import { AdminMediaGalleryPage } from '@/pages/Admin/Media/GalleryPage'
 import { HomePage } from '@/pages/Public/HomePage'
 import { PublicNewsListPage } from '@/pages/Public/NewsListPage'
 import { PublicNewsDetailPage } from '@/pages/Public/NewsDetailPage'
@@ -168,6 +168,7 @@ function AppRoutes() {
         <Route path="nguoi-dung" element={<AdminUsersPage />} />
         <Route path="phong-ban" element={<DepartmentsPage />} />
         <Route path="chi-bo" element={<PartyCellsPage />} />
+        <Route path="thu-vien" element={<AdminMediaGalleryPage />} />
         <Route index element={<Navigate to="tin-tuc" replace />} />
       </Route>
       <Route
@@ -175,14 +176,6 @@ function AppRoutes() {
         element={
           <PrivateRoute>
             <SearchResultsPage />
-          </PrivateRoute>
-        }
-      />
-      <Route
-        path="/thu-vien"
-        element={
-          <PrivateRoute>
-            <MediaGalleryPage />
           </PrivateRoute>
         }
       />

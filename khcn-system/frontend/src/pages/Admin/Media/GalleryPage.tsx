@@ -5,7 +5,7 @@ import { mediaService, mediaFileUrl, getErrorMessage } from '@/services/api'
 import type { MediaItemDto } from '@/types/api'
 import { PageHeader, EmptyState, LoadingState, Button, Modal } from '@/components/ui'
 
-export function MediaGalleryPage() {
+export function AdminMediaGalleryPage() {
   const queryClient = useQueryClient()
   const [selectedAlbumId, setSelectedAlbumId] = useState<number | null>(null)
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null)
@@ -55,7 +55,7 @@ export function MediaGalleryPage() {
 
   if (selectedAlbumId && albumDetail) {
     return (
-      <div className="mx-auto max-w-6xl px-8 py-8">
+      <div>
         <button onClick={() => setSelectedAlbumId(null)} className="mb-4 text-body-sm font-medium text-primary hover:underline">
           ← Danh sách album
         </button>
@@ -123,7 +123,7 @@ export function MediaGalleryPage() {
   }
 
   return (
-    <div className="mx-auto max-w-6xl px-8 py-8">
+    <div>
       <PageHeader
         title="Thư viện"
         description="Album ảnh và video hoạt động của đơn vị"
