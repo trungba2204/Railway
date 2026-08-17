@@ -92,7 +92,7 @@ export function HomePage() {
             'radial-gradient(circle at 85% 20%, rgba(47,95,168,0.55), transparent 55%), linear-gradient(115deg, #0A1B33 0%, #0B2545 55%, #16386B 100%)',
         }}
       >
-        <div className="mx-auto max-w-7xl px-6 pb-36 pt-20 sm:px-8 sm:pt-28">
+        <div className="mx-auto max-w-7xl px-6 pb-8 pt-20 sm:px-8 sm:pt-28">
           <p className="flex items-center gap-2 text-label uppercase tracking-widest text-white/70">
             <span className="h-px w-6 bg-secondary" />
             Khoa học &amp; Công nghệ
@@ -135,9 +135,9 @@ export function HomePage() {
           )}
         </div>
 
-        {/* Quick-link card, overlapping hero bottom edge */}
-        <div className="mx-auto max-w-7xl px-6 sm:px-8">
-          <div className="relative -mb-20 grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-border bg-surface shadow-modal [&>a]:border-b [&>a]:border-r [&>a]:border-border sm:grid-cols-3">
+        {/* Quick-link card */}
+        <div className="mx-auto max-w-7xl px-6 pb-14 sm:px-8">
+          <div className="relative grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-border bg-surface shadow-modal [&>a]:border-b [&>a]:border-r [&>a]:border-border sm:grid-cols-3">
             {quickLinks.map((q) => (
               <Link
                 key={q.label}
@@ -154,9 +154,6 @@ export function HomePage() {
           </div>
         </div>
       </section>
-
-      {/* Spacer to clear the overlapping card */}
-      <div className="h-24 bg-background sm:h-24" />
 
       {/* Tin tức & hoạt động */}
       <section className="bg-background">
