@@ -45,7 +45,7 @@ export function PublicLayout({ children }: PublicLayoutProps) {
 
       <header className="sticky top-0 z-30 border-b border-border bg-surface">
         <div className="mx-auto flex max-w-7xl items-center gap-8 px-6 py-3 sm:px-8">
-          <Link to="/" className="flex flex-shrink-0 items-center gap-3">
+          <Link to="/" className="flex min-w-0 flex-1 items-center gap-3 md:flex-shrink-0">
             <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-primary text-body font-bold text-white">
               K
             </div>

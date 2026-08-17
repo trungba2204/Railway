@@ -137,7 +137,7 @@ export function HomePage() {
 
         {/* Quick-link card, overlapping hero bottom edge */}
         <div className="mx-auto max-w-7xl px-6 sm:px-8">
-          <div className="relative -mb-20 grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-border bg-border shadow-modal sm:grid-cols-3 sm:gap-px">
+          <div className="relative -mb-20 grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-border bg-surface shadow-modal [&>a]:border-b [&>a]:border-r [&>a]:border-border sm:grid-cols-3">
             {quickLinks.map((q) => (
               <Link
                 key={q.label}
