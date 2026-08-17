@@ -12,7 +12,7 @@ const statusMeta: Record<string, { label: string; tone: BadgeTone }> = {
   DA_TRA_LOI: { label: 'Đã trả lời', tone: 'success' },
 }
 
-export function PolicyQuestionsListPage() {
+export function AdminPolicyQuestionsListPage() {
   const navigate = useNavigate()
   const [status, setStatus] = useState<string>('')
   const [showAsk, setShowAsk] = useState(false)
@@ -49,7 +49,7 @@ export function PolicyQuestionsListPage() {
   }
 
   return (
-    <div className="mx-auto max-w-5xl px-8 py-8">
+    <div>
       <PageHeader
         title="Hỏi đáp chính sách"
         description="Đặt câu hỏi về chính sách, quy định của đơn vị"
@@ -98,7 +98,7 @@ export function PolicyQuestionsListPage() {
           ]}
           rows={questions ?? []}
           rowKey={(q) => q.id}
-          onRowClick={(q) => navigate(`/hoi-dap-chinh-sach/${q.id}`)}
+          onRowClick={(q) => navigate(`/quan-tri/hoi-dap-chinh-sach/${q.id}`)}
           page={1}
           pageSize={Math.max(questions?.length ?? 1, 1)}
           totalCount={questions?.length ?? 0}

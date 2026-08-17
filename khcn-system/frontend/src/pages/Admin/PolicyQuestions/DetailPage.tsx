@@ -12,7 +12,7 @@ const statusMeta: Record<string, { label: string; tone: BadgeTone }> = {
   DA_TRA_LOI: { label: 'Đã trả lời', tone: 'success' },
 }
 
-export function PolicyQuestionsDetailPage() {
+export function AdminPolicyQuestionsDetailPage() {
   const { id } = useParams<{ id: string }>()
   const queryClient = useQueryClient()
   const [answer, setAnswer] = useState('')
@@ -59,7 +59,7 @@ export function PolicyQuestionsDetailPage() {
 
   return (
     <div className="mx-auto max-w-3xl px-8 py-8">
-      <BackLink to="/hoi-dap-chinh-sach" label="Danh sách câu hỏi" />
+      <BackLink to="/quan-tri/hoi-dap-chinh-sach" label="Danh sách câu hỏi" />
       <PageHeader
         title={question.tieuDe}
         description={`Người hỏi: ${question.nguoiHoiHoTen ?? '—'} · ${new Date(question.createdAt).toLocaleDateString('vi-VN')}`}

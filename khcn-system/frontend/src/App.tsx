@@ -20,8 +20,8 @@ import { AdminDocumentsListPage } from '@/pages/Admin/Documents/ListPage'
 import { AdminDocumentsDetailPage } from '@/pages/Admin/Documents/DetailPage'
 import { AdminDocumentsCreatePage } from '@/pages/Admin/Documents/CreatePage'
 import { AdminCalendarPage } from '@/pages/Admin/Calendar/CalendarPage'
-import { PolicyQuestionsListPage } from '@/pages/PolicyQuestions/ListPage'
-import { PolicyQuestionsDetailPage } from '@/pages/PolicyQuestions/DetailPage'
+import { AdminPolicyQuestionsListPage } from '@/pages/Admin/PolicyQuestions/ListPage'
+import { AdminPolicyQuestionsDetailPage } from '@/pages/Admin/PolicyQuestions/DetailPage'
 import { AdminUsersPage } from '@/pages/Admin/UsersPage'
 import { AdminLayout } from '@/pages/Admin/AdminLayout'
 import { DepartmentsPage } from '@/pages/Admin/DepartmentsPage'
@@ -143,22 +143,6 @@ function AppRoutes() {
         }
       />
       <Route
-        path="/hoi-dap-chinh-sach"
-        element={
-          <PrivateRoute>
-            <PolicyQuestionsListPage />
-          </PrivateRoute>
-        }
-      />
-      <Route
-        path="/hoi-dap-chinh-sach/:id"
-        element={
-          <PrivateRoute>
-            <PolicyQuestionsDetailPage />
-          </PrivateRoute>
-        }
-      />
-      <Route
         path="/quan-tri"
         element={
           <PrivateRoute>
@@ -173,6 +157,8 @@ function AppRoutes() {
         <Route path="van-ban/tao-moi" element={<AdminDocumentsCreatePage />} />
         <Route path="van-ban/:id" element={<AdminDocumentsDetailPage />} />
         <Route path="lich-cong-tac" element={<AdminCalendarPage />} />
+        <Route path="hoi-dap-chinh-sach" element={<AdminPolicyQuestionsListPage />} />
+        <Route path="hoi-dap-chinh-sach/:id" element={<AdminPolicyQuestionsDetailPage />} />
         <Route path="nguoi-dung" element={<AdminUsersPage />} />
         <Route path="phong-ban" element={<DepartmentsPage />} />
         <Route path="chi-bo" element={<PartyCellsPage />} />
