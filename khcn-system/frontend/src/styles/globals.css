@@ -24,6 +24,24 @@ body {
   background-color: #cbd8e6;
 }
 
+/* Hard accessibility requirement: neutralize the "reveal" animations
+   (fade-up / fade-in, and any future custom keyframe animation) for users
+   who have asked the OS for reduced motion. Ordinary hover/focus color
+   transitions are intentionally left snappy rather than fully disabled —
+   collapsing them to near-zero still avoids the type of large, sustained
+   motion prefers-reduced-motion targets, while keeping instant feedback
+   legible for keyboard/mouse users who rely on it. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
 @layer components {
   .input {
     @apply w-full rounded border border-border bg-surface px-3 py-2 text-body text-text-primary placeholder:text-text-muted transition-colors focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary disabled:cursor-not-allowed disabled:bg-background disabled:text-text-muted;

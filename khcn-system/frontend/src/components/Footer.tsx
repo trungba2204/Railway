@@ -25,6 +25,7 @@ const linkColumns: { title: string; links: { label: string; to: string }[] }[] =
 export function Footer() {
   return (
     <footer className="bg-primary-darkest text-white">
+      <div className="h-0.5 bg-secondary" />
       <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-6 py-10 sm:grid-cols-2 sm:px-8 lg:grid-cols-4">
         <div>
           <Link to="/" className="flex items-center gap-3">

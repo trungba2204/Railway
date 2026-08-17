@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react'
 import { NavLink, Link } from 'react-router-dom'
 import { Footer } from './Footer'
 
@@ -37,7 +38,25 @@ const publicNavItems: PublicNavItem[] = [
   { label: 'Liên hệ', path: '/lien-he' },
 ]
 
+const SCROLL_COMPACT_THRESHOLD = 48
+
 export function PublicLayout({ children }: PublicLayoutProps) {
+  const [isCompact, setIsCompact] = useState(false)
+  const tickingRef = useRef(false)
+
+  useEffect(() => {
+    const handleScroll = () => {
+      if (tickingRef.current) return
+      tickingRef.current = true
+      window.requestAnimationFrame(() => {
+        setIsCompact(window.scrollY > SCROLL_COMPACT_THRESHOLD)
+        tickingRef.current = false
+      })
+    }
+    window.addEventListener('scroll', handleScroll, { passive: true })
+    return () => window.removeEventListener('scroll', handleScroll)
+  }, [])
+
   return (
     <div className="flex min-h-screen flex-col bg-background">
       <div className="bg-primary-darkest text-white">
@@ -58,7 +77,11 @@ export function PublicLayout({ children }: PublicLayoutProps) {
       </div>
 
       <header className="sticky top-0 z-30 border-b border-border bg-surface">
-        <div className="mx-auto flex max-w-7xl items-center gap-8 px-6 py-3 sm:px-8">
+        <div
+          className={`mx-auto flex max-w-7xl items-center gap-8 px-6 transition-[padding] duration-200 ease-out sm:px-8 ${
+            isCompact ? 'py-2' : 'py-3'
+          }`}
+        >
           <Link to="/" className="flex min-w-0 flex-1 items-center gap-3 md:flex-shrink-0">
             <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-primary text-body font-bold text-white">
               K
@@ -79,9 +102,10 @@ export function PublicLayout({ children }: PublicLayoutProps) {
                 <a
                   key={item.label}
                   href={item.path}
-                  className="border-b-2 border-transparent px-3 py-5 text-body-sm font-medium text-text-secondary transition-colors hover:text-text-primary"
+                  className="group relative px-3 py-5 text-body-sm font-medium text-text-secondary transition-colors hover:text-text-primary"
                 >
                   {item.label}
+                  <span className="absolute inset-x-3 bottom-3 h-0.5 origin-left scale-x-0 bg-secondary transition-transform duration-200 ease-out group-hover:scale-x-100" />
                 </a>
               ) : (
                 <NavLink
@@ -89,14 +113,23 @@ export function PublicLayout({ children }: PublicLayoutProps) {
                   to={item.path}
                   end={item.path === '/'}
                   className={({ isActive }) =>
-                    `border-b-2 px-3 py-5 text-body-sm font-medium transition-colors ${
+                    `group relative px-3 py-5 text-body-sm font-medium transition-colors ${
                       isActive && !item.neverActive
-                        ? 'border-secondary text-secondary'
-                        : 'border-transparent text-text-secondary hover:text-text-primary'
+                        ? 'text-secondary'
+                        : 'text-text-secondary hover:text-text-primary'
                     }`
                   }
                 >
-                  {item.label}
+                  {({ isActive }) => (
+                    <>
+                      {item.label}
+                      <span
+                        className={`absolute inset-x-3 bottom-3 h-0.5 origin-left bg-secondary transition-transform duration-200 ease-out group-hover:scale-x-100 ${
+                          isActive && !item.neverActive ? 'scale-x-100' : 'scale-x-0'
+                        }`}
+                      />
+                    </>
+                  )}
                 </NavLink>
               ),
             )}
@@ -104,7 +137,7 @@ export function PublicLayout({ children }: PublicLayoutProps) {
 
           <Link
             to="/login"
-            className="ml-auto flex flex-shrink-0 items-center gap-1.5 rounded bg-secondary px-4 py-2 text-body-sm font-medium text-white transition-colors hover:bg-secondary-hover"
+            className="ml-auto flex flex-shrink-0 items-center gap-1.5 rounded bg-secondary px-4 py-2 text-body-sm font-medium text-white shadow-xs transition-all duration-150 ease-out hover:-translate-y-px hover:bg-secondary-hover hover:shadow-sm active:translate-y-0"
           >
             Đăng nhập
           </Link>

@@ -20,14 +20,14 @@ export default {
         // Institutional navy — restrained, used sparingly for hierarchy
         // (headings, active nav, links), not as a decorative fill.
         primary: {
-          DEFAULT: '#0B2545',
-          hover: '#081B34',
+          DEFAULT: '#0A1B33',
+          hover: '#06152A',
           light: '#EBF0F6',
-          darkest: '#0A1B33',
+          darkest: '#06152A',
           50: '#EBF0F6',
           100: '#CBD8E6',
-          600: '#0B2545',
-          700: '#081B34',
+          600: '#0A1B33',
+          700: '#06152A',
         },
         // Accent reserved for the single primary call-to-action per screen
         // and "needs attention" status — never decorative, never repeated.
@@ -47,17 +47,20 @@ export default {
           DEFAULT: '#2F5FA8',
           hover: '#244A87',
           light: '#EAF1FA',
+          // Brighter emphasis blue for hover/focus states — one step up in
+          // intensity from `secondary`, still restrained (no neon/glow use).
+          accent: '#1677D2',
         },
         surface: '#FFFFFF',
         background: '#F5F7FA',
         border: {
-          DEFAULT: '#E4E1DE',
+          DEFAULT: '#DCE4EE',
           strong: '#CFCAC5',
         },
         text: {
-          primary: '#1C1C1B',
+          primary: '#122B4A',
           secondary: '#54514D',
-          muted: '#87837D',
+          muted: '#64748B',
         },
         success: {
           DEFAULT: '#1E6B3E',
@@ -107,6 +110,26 @@ export default {
         'body-sm': ['0.8125rem', { lineHeight: '1.25rem', fontWeight: '400' }],
         caption: ['0.75rem', { lineHeight: '1.125rem', fontWeight: '500' }],
         label: ['0.8125rem', { lineHeight: '1.125rem', fontWeight: '500' }],
+      },
+      // Small, reusable motion system — a "reveal" for section/content
+      // entrance and a plain fade for staggered children. Used by the
+      // public header/footer here and by homepage sections in a later
+      // pass. Kept subtle (short travel, ease-out) per the "credible
+      // institution, not a startup" brief; fully neutralized under
+      // prefers-reduced-motion in globals.css.
+      keyframes: {
+        'fade-up': {
+          '0%': { opacity: '0', transform: 'translateY(20px)' },
+          '100%': { opacity: '1', transform: 'translateY(0)' },
+        },
+        'fade-in': {
+          '0%': { opacity: '0' },
+          '100%': { opacity: '1' },
+        },
+      },
+      animation: {
+        'fade-up': 'fade-up 550ms ease-out both',
+        'fade-in': 'fade-in 500ms ease-out both',
       },
     },
   },
