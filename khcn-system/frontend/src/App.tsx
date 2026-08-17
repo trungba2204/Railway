@@ -19,7 +19,7 @@ import { AdminNewsCreatePage } from '@/pages/Admin/News/CreatePage'
 import { AdminDocumentsListPage } from '@/pages/Admin/Documents/ListPage'
 import { AdminDocumentsDetailPage } from '@/pages/Admin/Documents/DetailPage'
 import { AdminDocumentsCreatePage } from '@/pages/Admin/Documents/CreatePage'
-import { CalendarPage } from '@/pages/Calendar/CalendarPage'
+import { AdminCalendarPage } from '@/pages/Admin/Calendar/CalendarPage'
 import { PolicyQuestionsListPage } from '@/pages/PolicyQuestions/ListPage'
 import { PolicyQuestionsDetailPage } from '@/pages/PolicyQuestions/DetailPage'
 import { AdminUsersPage } from '@/pages/Admin/UsersPage'
@@ -142,14 +142,6 @@ function AppRoutes() {
         }
       />
       <Route
-        path="/lich-cong-tac"
-        element={
-          <PrivateRoute>
-            <CalendarPage />
-          </PrivateRoute>
-        }
-      />
-      <Route
         path="/hoi-dap-chinh-sach"
         element={
           <PrivateRoute>
@@ -179,6 +171,7 @@ function AppRoutes() {
         <Route path="van-ban" element={<AdminDocumentsListPage />} />
         <Route path="van-ban/tao-moi" element={<AdminDocumentsCreatePage />} />
         <Route path="van-ban/:id" element={<AdminDocumentsDetailPage />} />
+        <Route path="lich-cong-tac" element={<AdminCalendarPage />} />
         <Route path="nguoi-dung" element={<AdminUsersPage />} />
         <Route path="phong-ban" element={<DepartmentsPage />} />
         <Route path="chi-bo" element={<PartyCellsPage />} />

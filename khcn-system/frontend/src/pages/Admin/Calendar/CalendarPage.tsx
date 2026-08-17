@@ -14,7 +14,7 @@ function startOfMonthGrid(year: number, month: number) {
   return start
 }
 
-export function CalendarPage() {
+export function AdminCalendarPage() {
   const today = new Date()
   const [viewYear, setViewYear] = useState(today.getFullYear())
   const [viewMonth, setViewMonth] = useState(today.getMonth())
@@ -76,7 +76,7 @@ export function CalendarPage() {
   const monthLabel = monthStart.toLocaleDateString('vi-VN', { month: 'long', year: 'numeric' })
 
   return (
-    <div className="mx-auto max-w-6xl px-8 py-8">
+    <>
       <PageHeader
         title="Lịch công tác"
         description="Sự kiện, lịch họp và hoạt động của đơn vị"
@@ -219,6 +219,6 @@ export function CalendarPage() {
           </div>
         </div>
       </Modal>
-    </div>
+    </>
   )
 }
