@@ -8,7 +8,6 @@ namespace KHCN.Api.Controllers;
 
 [ApiController]
 [Route("api/cau-hoi-chinh-sach")]
-[Authorize]
 public class CauHoiChinhSachController : ControllerBase
 {
     private readonly ICauHoiChinhSachService _service;
@@ -31,6 +30,7 @@ public class CauHoiChinhSachController : ControllerBase
     }
 
     [HttpPost]
+    [Authorize]
     public async Task<IActionResult> Create([FromBody] CauHoiCreateRequest request)
     {
         var userId = _currentUserService.UserId;
@@ -55,6 +55,7 @@ public class CauHoiChinhSachController : ControllerBase
     }
 
     [HttpDelete("{id:long}")]
+    [Authorize]
     public async Task<IActionResult> Delete(long id)
     {
         var userId = _currentUserService.UserId;
