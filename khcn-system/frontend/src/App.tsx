@@ -39,6 +39,8 @@ import { PublicDocumentsDetailPage } from '@/pages/Public/DocumentsDetailPage'
 import { PublicCalendarPage } from '@/pages/Public/CalendarPage'
 import { PublicPolicyQuestionsListPage } from '@/pages/Public/PolicyQuestionsListPage'
 import { PublicPolicyQuestionsDetailPage } from '@/pages/Public/PolicyQuestionsDetailPage'
+import { AnnouncementsPage } from '@/pages/Public/AnnouncementsPage'
+import { ContactPage } from '@/pages/Public/ContactPage'
 
 import { Layout } from '@/components/Layout'
 import { PublicLayout } from '@/components/PublicLayout'
@@ -269,6 +271,22 @@ function AppRoutes() {
         element={
           <PublicRoute>
             <TasksDetailPage />
+          </PublicRoute>
+        }
+      />
+      <Route
+        path="/thong-bao"
+        element={
+          <PublicRoute>
+            <AnnouncementsPage />
+          </PublicRoute>
+        }
+      />
+      <Route
+        path="/lien-he"
+        element={
+          <PublicRoute>
+            <ContactPage />
           </PublicRoute>
         }
       />

@@ -21,10 +21,11 @@ interface PublicNavItem {
 //   - "Khoa học & Công nghệ" / "Đề tài" -> /khoa-hoc-cong-nghe, the public
 //     NhiemVu listing page (both point at the same list — closely related
 //     concepts in the reference nav)
-//   - "Thông báo" -> /tin-tuc (News is the closest existing concept; the
-//     homepage's "Thông báo mới" section already reuses News data the
-//     same way, with an explanatory caption)
-//   - "Liên hệ" -> /gioi-thieu (no separate contact page exists)
+// "Thông báo" (/thong-bao) and "Liên hệ" (/lien-he) are now real, distinct
+// routes — Thông báo still reuses News (BaiViet) data honestly, since no
+// distinct "Thông báo" backend entity exists, but it has its own page and
+// caption explaining the reuse; Liên hệ shows real contact details sourced
+// from Footer.tsx.
 const publicNavItems: PublicNavItem[] = [
   { label: 'Trang chủ', path: '/' },
   { label: 'Giới thiệu', path: '/gioi-thieu' },
@@ -32,8 +33,8 @@ const publicNavItems: PublicNavItem[] = [
   { label: 'Đề tài', path: '/khoa-hoc-cong-nghe', neverActive: true },
   { label: 'Tin tức', path: '/tin-tuc' },
   { label: 'Văn bản', path: '/van-ban' },
-  { label: 'Thông báo', path: '/tin-tuc' },
-  { label: 'Liên hệ', path: '/gioi-thieu', neverActive: true },
+  { label: 'Thông báo', path: '/thong-bao' },
+  { label: 'Liên hệ', path: '/lien-he' },
 ]
 
 export function PublicLayout({ children }: PublicLayoutProps) {
@@ -46,7 +47,7 @@ export function PublicLayout({ children }: PublicLayoutProps) {
             <span className="hidden sm:inline">khcn@example.vn</span>
           </div>
           <div className="flex items-center gap-2 tracking-wide">
-            <Link to="/gioi-thieu" className="hover:text-white/80">
+            <Link to="/lien-he" className="hover:text-white/80">
               Liên hệ
             </Link>
             <span className="font-medium text-white">VN</span>
