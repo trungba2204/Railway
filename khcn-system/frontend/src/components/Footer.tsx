@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { Landmark, Mail, Phone, MapPin } from 'lucide-react'
+import { Mail, Phone, MapPin } from 'lucide-react'
 
 const linkColumns: { title: string; links: { label: string; to: string }[] }[] = [
   {
@@ -27,8 +27,8 @@ export function Footer() {
       <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-6 py-10 sm:grid-cols-2 sm:px-8 lg:grid-cols-4">
         <div>
           <Link to="/" className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white">
-              <Landmark size={19} strokeWidth={2} />
+            <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-white/10 text-body font-bold text-white">
+              K
             </div>
             <div className="leading-tight">
               <p className="text-body font-semibold text-white">Hệ thống Quản lý KHCN</p>

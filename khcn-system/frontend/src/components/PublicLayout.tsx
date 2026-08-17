@@ -1,5 +1,4 @@
 import { NavLink, Link } from 'react-router-dom'
-import { Landmark, Phone, Mail } from 'lucide-react'
 import { Footer } from './Footer'
 
 interface PublicLayoutProps {
@@ -30,20 +29,13 @@ export function PublicLayout({ children }: PublicLayoutProps) {
       <div className="bg-primary-darkest text-white">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-1.5 text-caption sm:px-8">
           <div className="flex items-center gap-4">
-            <span className="flex items-center gap-1.5">
-              <Phone size={12} strokeWidth={2} />
-              Hotline: 024 3762 3456
-            </span>
-            <span className="hidden items-center gap-1.5 sm:flex">
-              <Mail size={12} strokeWidth={2} />
-              khcn@example.vn
-            </span>
+            <span>Hotline: 024 3762 3456</span>
+            <span className="hidden sm:inline">khcn@example.vn</span>
           </div>
-          <div className="flex items-center gap-3 tracking-wide">
+          <div className="flex items-center gap-2 tracking-wide">
             <Link to="/gioi-thieu" className="hover:text-white/80">
               Liên hệ
             </Link>
-            <span className="text-white/40">|</span>
             <span className="font-medium text-white">VN</span>
             <span className="text-white/40">/</span>
             <span className="text-white/70 hover:text-white">EN</span>
@@ -54,8 +46,8 @@ export function PublicLayout({ children }: PublicLayoutProps) {
       <header className="sticky top-0 z-30 border-b border-border bg-surface">
         <div className="mx-auto flex max-w-7xl items-center gap-8 px-6 py-3 sm:px-8">
           <Link to="/" className="flex flex-shrink-0 items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary text-white">
-              <Landmark size={19} strokeWidth={2} />
+            <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-primary text-body font-bold text-white">
+              K
             </div>
             <div className="min-w-0 leading-tight">
               <p className="truncate text-body font-semibold text-text-primary">Hệ thống Quản lý KHCN</p>
