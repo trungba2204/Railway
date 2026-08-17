@@ -35,6 +35,8 @@ import { AboutPage } from '@/pages/Public/AboutPage'
 import { PublicDocumentsListPage } from '@/pages/Public/DocumentsListPage'
 import { PublicDocumentsDetailPage } from '@/pages/Public/DocumentsDetailPage'
 import { PublicCalendarPage } from '@/pages/Public/CalendarPage'
+import { PublicPolicyQuestionsListPage } from '@/pages/Public/PolicyQuestionsListPage'
+import { PublicPolicyQuestionsDetailPage } from '@/pages/Public/PolicyQuestionsDetailPage'
 
 import { Layout } from '@/components/Layout'
 import { PublicLayout } from '@/components/PublicLayout'
@@ -225,6 +227,22 @@ function AppRoutes() {
         element={
           <PublicRoute>
             <PublicCalendarPage />
+          </PublicRoute>
+        }
+      />
+      <Route
+        path="/hoi-dap-chinh-sach"
+        element={
+          <PublicRoute>
+            <PublicPolicyQuestionsListPage />
+          </PublicRoute>
+        }
+      />
+      <Route
+        path="/hoi-dap-chinh-sach/:id"
+        element={
+          <PublicRoute>
+            <PublicPolicyQuestionsDetailPage />
           </PublicRoute>
         }
       />
