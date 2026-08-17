@@ -32,6 +32,8 @@ import { HomePage } from '@/pages/Public/HomePage'
 import { PublicNewsListPage } from '@/pages/Public/NewsListPage'
 import { PublicNewsDetailPage } from '@/pages/Public/NewsDetailPage'
 import { AboutPage } from '@/pages/Public/AboutPage'
+import { TasksPage } from '@/pages/Public/TasksPage'
+import { TasksDetailPage } from '@/pages/Public/TasksDetailPage'
 import { PublicDocumentsListPage } from '@/pages/Public/DocumentsListPage'
 import { PublicDocumentsDetailPage } from '@/pages/Public/DocumentsDetailPage'
 import { PublicCalendarPage } from '@/pages/Public/CalendarPage'
@@ -251,6 +253,22 @@ function AppRoutes() {
         element={
           <PublicRoute>
             <AboutPage />
+          </PublicRoute>
+        }
+      />
+      <Route
+        path="/khoa-hoc-cong-nghe"
+        element={
+          <PublicRoute>
+            <TasksPage />
+          </PublicRoute>
+        }
+      />
+      <Route
+        path="/khoa-hoc-cong-nghe/:id"
+        element={
+          <PublicRoute>
+            <TasksDetailPage />
           </PublicRoute>
         }
       />

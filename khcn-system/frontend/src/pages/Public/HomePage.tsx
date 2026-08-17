@@ -1,8 +1,10 @@
 import { Link, useNavigate } from 'react-router-dom'
 import { useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
-import { baiVietService, vanBanService } from '@/services/api'
-import { LoadingState, ErrorState, EmptyState } from '@/components/ui'
+import { baiVietService, vanBanService, nhiemVuService } from '@/services/api'
+import { LoadingState, ErrorState, EmptyState, StatusBadge } from '@/components/ui'
+import type { BadgeTone } from '@/components/ui'
+import type { NhiemVuListDto } from '@/types/api'
 import {
   Newspaper,
   FileText,
@@ -14,6 +16,17 @@ import {
   Check,
   FileBadge,
 } from 'lucide-react'
+
+// Same status label/tone mapping used on the internal and public task
+// pages — DE_XUAT omitted since anonymous callers never receive it.
+const taskStatusMeta: Record<string, { label: string; tone: BadgeTone }> = {
+  DANG_THUC_HIEN: { label: 'Đang thực hiện', tone: 'info' },
+  DA_NGHIEM_THU_TCT: { label: 'Đã nghiệm thu', tone: 'success' },
+  HOAN_THANH: { label: 'Hoàn thành', tone: 'success' },
+  KHONG_HOAN_THANH_CHU_QUAN: { label: 'Không hoàn thành (chủ quan)', tone: 'danger' },
+  KHONG_HOAN_THANH_KHACH_QUAN: { label: 'Không hoàn thành (khách quan)', tone: 'warning' },
+  HUY: { label: 'Hủy', tone: 'danger' },
+}
 
 // Quick-link icon grid — real navigation targets only (see
 // docs/phase-5-figma-redesign-spec.md Non-goals: no fake "Cơ sở dữ liệu" /
@@ -70,6 +83,17 @@ export function HomePage() {
     { value: articles?.length, label: 'Tin tức đã đăng' },
     { value: documents?.length, label: 'Văn bản đã ban hành' },
   ]
+
+  const {
+    data: tasks,
+    isLoading: tasksLoading,
+    isError: tasksError,
+  } = useQuery({
+    queryKey: ['public-nhiem-vu-home'],
+    queryFn: () => nhiemVuService.getAll(),
+    select: (res) => res.data as NhiemVuListDto[],
+  })
+  const featuredTasks = tasks?.slice(0, 3) ?? []
 
   const featuredArticle = articles?.[0]
   const listArticles = articles?.slice(1, 5) ?? []
@@ -217,9 +241,9 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* Nhiệm vụ khoa học & công nghệ — no public API exists for NhiemVu
-          (internal-only, PrivateRoute). Per spec Non-goals, we do not
-          fabricate task codes/cards. Visual shell only, honest empty state. */}
+      {/* Nhiệm vụ khoa học & công nghệ — backed by the real public
+          GET /api/nhiem-vu endpoint (anonymous-reachable, DE_XUAT hidden,
+          tongKinhPhi redacted server-side). */}
       <section id="nhiem-vu-khcn" className="scroll-mt-20 bg-surface">
         <div className="mx-auto max-w-7xl px-6 py-14 sm:px-8">
           <div className="mb-8 flex items-end justify-between">
@@ -227,15 +251,43 @@ export function HomePage() {
               <p className="text-label uppercase tracking-wide text-secondary">Nghiên cứu</p>
               <h2 className="mt-1 text-display text-text-primary">Nhiệm vụ khoa học &amp; công nghệ</h2>
             </div>
+            <Link
+              to="/khoa-hoc-cong-nghe"
+              className="flex items-center gap-1 text-body-sm font-medium text-secondary hover:underline"
+            >
+              Xem tất cả nhiệm vụ <ArrowRight size={14} strokeWidth={2} />
+            </Link>
           </div>
-          <div className="rounded-lg border border-dashed border-border bg-background px-6 py-14 text-center">
-            <FileBadge size={32} strokeWidth={1.5} className="mx-auto text-text-muted" />
-            <p className="mt-3 text-h3 text-text-primary">Nội dung đang được cập nhật</p>
-            <p className="mx-auto mt-2 max-w-md text-body-sm text-text-muted">
-              Danh mục nhiệm vụ khoa học &amp; công nghệ hiện chỉ khả dụng cho tài khoản nội bộ. Trang tra cứu công
-              khai cho mục này sẽ được bổ sung trong giai đoạn tiếp theo.
-            </p>
-          </div>
+
+          {tasksLoading ? (
+            <LoadingState />
+          ) : tasksError ? (
+            <ErrorState message="Không thể tải nhiệm vụ khoa học & công nghệ." />
+          ) : featuredTasks.length === 0 ? (
+            <EmptyState icon={FileBadge} title="Chưa có nhiệm vụ nào được công bố" />
+          ) : (
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {featuredTasks.map((nv) => {
+                const meta = taskStatusMeta[nv.trangThai] ?? { label: nv.trangThai, tone: 'neutral' as BadgeTone }
+                return (
+                  <Link
+                    key={nv.id}
+                    to={`/khoa-hoc-cong-nghe/${nv.id}`}
+                    className="flex flex-col rounded-md border border-border bg-background p-6 transition-colors hover:border-secondary"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-caption font-medium uppercase tracking-wide text-text-muted">
+                        {nv.maNhiemVu || '—'}
+                      </span>
+                      <StatusBadge label={meta.label} tone={meta.tone} />
+                    </div>
+                    <h3 className="mt-3 line-clamp-2 text-h2 text-text-primary">{nv.tenNhiemVu}</h3>
+                    <p className="mt-2 text-body-sm text-text-secondary">{nv.donViChuTriTen ?? '—'}</p>
+                  </Link>
+                )
+              })}
+            </div>
+          )}
         </div>
       </section>
 

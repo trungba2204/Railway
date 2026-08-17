@@ -16,11 +16,11 @@ interface PublicNavItem {
 
 // Full nav list per the Figma reference. Every item maps to a real route —
 // none are dead links. Where the reference implies a page that has no
-// distinct backend entity yet (NhiemVu has no public listing — see
-// docs/phase-5-figma-redesign-spec.md Non-goals), we honestly reuse the
-// closest existing real destination rather than invent a new page:
-//   - "Khoa học & Công nghệ" / "Đề tài" -> the homepage's own
-//     "Nhiệm vụ khoa học & công nghệ" section (real anchor, not a 404)
+// distinct backend entity yet, we honestly reuse the closest existing real
+// destination rather than invent a new page:
+//   - "Khoa học & Công nghệ" / "Đề tài" -> /khoa-hoc-cong-nghe, the public
+//     NhiemVu listing page (both point at the same list — closely related
+//     concepts in the reference nav)
 //   - "Thông báo" -> /tin-tuc (News is the closest existing concept; the
 //     homepage's "Thông báo mới" section already reuses News data the
 //     same way, with an explanatory caption)
@@ -28,8 +28,8 @@ interface PublicNavItem {
 const publicNavItems: PublicNavItem[] = [
   { label: 'Trang chủ', path: '/' },
   { label: 'Giới thiệu', path: '/gioi-thieu' },
-  { label: 'Khoa học & Công nghệ', path: '/#nhiem-vu-khcn', isAnchor: true },
-  { label: 'Đề tài', path: '/#nhiem-vu-khcn', isAnchor: true },
+  { label: 'Khoa học & Công nghệ', path: '/khoa-hoc-cong-nghe' },
+  { label: 'Đề tài', path: '/khoa-hoc-cong-nghe', neverActive: true },
   { label: 'Tin tức', path: '/tin-tuc' },
   { label: 'Văn bản', path: '/van-ban' },
   { label: 'Thông báo', path: '/tin-tuc' },

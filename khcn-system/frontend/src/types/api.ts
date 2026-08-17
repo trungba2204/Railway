@@ -6,6 +6,11 @@ export interface NhiemVuListDto {
   trangThai: string
   donViChuTriId: number | null
   chuNhiemId: number | null
+  chuNhiemHoTen?: string | null
+  donViChuTriTen?: string | null
+  linhVucTen?: string | null
+  ngayBatDau?: string | null
+  ngayKetThuc?: string | null
 }
 
 export interface NhiemVuDto extends NhiemVuListDto {
