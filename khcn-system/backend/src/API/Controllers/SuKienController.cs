@@ -8,7 +8,6 @@ namespace KHCN.Api.Controllers;
 
 [ApiController]
 [Route("api/su-kien")]
-[Authorize]
 public class SuKienController : ControllerBase
 {
     private readonly ISuKienService _suKienService;
