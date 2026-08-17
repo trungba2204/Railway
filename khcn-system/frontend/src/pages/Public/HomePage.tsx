@@ -1,65 +1,455 @@
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
+import { useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
-import { baiVietService } from '@/services/api'
+import { baiVietService, vanBanService } from '@/services/api'
 import { LoadingState, ErrorState, EmptyState } from '@/components/ui'
-import { Newspaper } from 'lucide-react'
+import {
+  Newspaper,
+  FileText,
+  CalendarDays,
+  HelpCircle,
+  Landmark,
+  Search,
+  ArrowRight,
+  Check,
+  FileBadge,
+} from 'lucide-react'
+
+// Quick-link icon grid — real navigation targets only (see
+// docs/phase-5-figma-redesign-spec.md Non-goals: no fake "Cơ sở dữ liệu" /
+// "Thông báo" entity links). 5 honest destinations; a 6th was not added
+// because no further public route exists without duplicating one above.
+const quickLinks = [
+  { label: 'Tin tức', desc: 'Hoạt động KHCN mới nhất', to: '/tin-tuc', icon: Newspaper },
+  { label: 'Văn bản', desc: 'Văn bản, quy định đã ban hành', to: '/van-ban', icon: FileText },
+  { label: 'Lịch công tác', desc: 'Lịch sự kiện, hội nghị', to: '/lich-cong-tac', icon: CalendarDays },
+  { label: 'Hỏi đáp chính sách', desc: 'Giải đáp thắc mắc chính sách', to: '/hoi-dap-chinh-sach', icon: HelpCircle },
+  { label: 'Giới thiệu', desc: 'Về hệ thống & đơn vị', to: '/gioi-thieu', icon: Landmark },
+]
+
+function formatDate(value: string | null): string {
+  if (!value) return ''
+  return new Date(value).toLocaleDateString('vi-VN')
+}
+
+function formatDayMonth(value: string | null): { day: string; month: string } {
+  if (!value) return { day: '--', month: '' }
+  const d = new Date(value)
+  return { day: String(d.getDate()).padStart(2, '0'), month: `Th${d.getMonth() + 1}` }
+}
 
 export function HomePage() {
-  const { data: articles, isLoading, isError } = useQuery({
-    queryKey: ['public-bai-viet-latest'],
+  const navigate = useNavigate()
+  const [searchTerm, setSearchTerm] = useState('')
+
+  const {
+    data: articles,
+    isLoading: articlesLoading,
+    isError: articlesError,
+  } = useQuery({
+    queryKey: ['public-bai-viet-home'],
     queryFn: () => baiVietService.getAll(),
-    select: (res) => res.data.slice(0, 4),
+    select: (res) => res.data,
   })
+
+  const {
+    data: documents,
+    isLoading: documentsLoading,
+    isError: documentsError,
+  } = useQuery({
+    queryKey: ['public-van-ban-home'],
+    queryFn: () => vanBanService.getAll(),
+    select: (res) => res.data,
+  })
+
+  // Real counts for the hero stat row (no fabricated numbers). A third
+  // stat (years of operation) would require a founding-date fact not
+  // present anywhere in the data model, so only two real counters are
+  // shown rather than inventing a third.
+  const stats = [
+    { value: articles?.length, label: 'Tin tức đã đăng' },
+    { value: documents?.length, label: 'Văn bản đã ban hành' },
+  ]
+
+  const featuredArticle = articles?.[0]
+  const listArticles = articles?.slice(1, 5) ?? []
+  const recentDocuments = documents?.slice(0, 5) ?? []
+  const announcementItems = articles?.slice(0, 3) ?? []
+
+  function handleSearchSubmit(e: React.FormEvent) {
+    e.preventDefault()
+    const q = searchTerm.trim()
+    if (q) navigate(`/tim-kiem?q=${encodeURIComponent(q)}`)
+  }
 
   return (
     <div>
-      <div className="border-b border-border bg-surface">
-        <div className="mx-auto max-w-6xl px-8 py-12">
-          <p className="text-label uppercase tracking-wide text-primary">Cổng thông tin công khai</p>
-          <h1 className="mt-2 text-display text-text-primary sm:text-hero sm:leading-[1.15]">
-            Hệ thống Quản lý Khoa học &amp; Công nghệ
-          </h1>
-          <p className="mt-3 max-w-2xl text-body text-text-secondary">
-            Thông tin về hoạt động khoa học, công nghệ và các nhiệm vụ nghiên cứu của Tổng công ty Đường sắt Việt Nam.
+      {/* Hero */}
+      <section
+        className="relative overflow-hidden bg-primary"
+        style={{
+          backgroundImage:
+            'radial-gradient(circle at 85% 20%, rgba(47,95,168,0.55), transparent 55%), linear-gradient(115deg, #0A1B33 0%, #0B2545 55%, #16386B 100%)',
+        }}
+      >
+        <div className="mx-auto max-w-7xl px-6 pb-28 pt-16 sm:px-8 sm:pt-20">
+          <p className="flex items-center gap-2 text-label uppercase tracking-widest text-white/70">
+            <span className="h-px w-6 bg-secondary" />
+            Khoa học &amp; Công nghệ
           </p>
-        </div>
-      </div>
-
-      <div className="mx-auto max-w-6xl space-y-10 px-8 py-10">
-        <section>
-          <div className="mb-4 flex items-center justify-between">
-            <h2 className="text-h2 text-text-primary">Tin tức mới nhất</h2>
-            <Link to="/tin-tuc" className="text-body-sm font-medium text-primary hover:underline">
-              Xem tất cả →
+          <h1 className="mt-4 max-w-2xl text-hero text-white sm:text-[3rem] sm:leading-[1.15]">
+            Kết nối tri thức.
+            <br />
+            Thúc đẩy đổi mới.
+            <br />
+            Phát triển bền vững.
+          </h1>
+          <p className="mt-5 max-w-xl text-body text-white/75">
+            Cổng thông tin công khai về hoạt động khoa học, công nghệ và các văn bản, tin tức của Tổng công ty Đường
+            sắt Việt Nam.
+          </p>
+          <div className="mt-7 flex flex-wrap items-center gap-3">
+            <Link
+              to="/tin-tuc"
+              className="rounded bg-secondary px-5 py-2.5 text-body-sm font-medium text-white transition-colors hover:bg-secondary-hover"
+            >
+              Khám phá hoạt động KHCN
+            </Link>
+            <Link
+              to="/van-ban"
+              className="rounded border border-white/50 px-5 py-2.5 text-body-sm font-medium text-white transition-colors hover:bg-white/10"
+            >
+              Tra cứu văn bản
             </Link>
           </div>
 
-          {isLoading ? (
+          {(stats[0].value !== undefined || stats[1].value !== undefined) && (
+            <div className="mt-12 grid max-w-md grid-cols-2 gap-8 border-t border-white/15 pt-6">
+              {stats.map((s) => (
+                <div key={s.label}>
+                  <p className="text-display text-white">{s.value ?? '—'}</p>
+                  <p className="mt-1 text-caption text-white/60">{s.label}</p>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+
+        {/* Quick-link card, overlapping hero bottom edge */}
+        <div className="mx-auto max-w-7xl px-6 sm:px-8">
+          <div className="relative -mb-20 grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-border bg-border shadow-modal sm:grid-cols-3 sm:gap-px">
+            {quickLinks.map((q) => (
+              <Link
+                key={q.label}
+                to={q.to}
+                className="flex flex-col gap-2 bg-surface px-5 py-6 transition-colors hover:bg-secondary-light"
+              >
+                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-secondary-light text-secondary">
+                  <q.icon size={18} strokeWidth={2} />
+                </span>
+                <span className="text-body-sm font-semibold text-text-primary">{q.label}</span>
+                <span className="text-caption text-text-muted">{q.desc}</span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Spacer to clear the overlapping card */}
+      <div className="h-24 bg-background sm:h-24" />
+
+      {/* Tin tức & hoạt động */}
+      <section className="bg-background">
+        <div className="mx-auto max-w-7xl px-6 py-14 sm:px-8">
+          <div className="mb-8 flex items-end justify-between">
+            <div>
+              <p className="text-label uppercase tracking-wide text-secondary">Cập nhật</p>
+              <h2 className="mt-1 text-display text-text-primary">Tin tức &amp; hoạt động</h2>
+            </div>
+            <Link to="/tin-tuc" className="flex items-center gap-1 text-body-sm font-medium text-secondary hover:underline">
+              Xem tất cả tin tức <ArrowRight size={14} strokeWidth={2} />
+            </Link>
+          </div>
+
+          {articlesLoading ? (
             <LoadingState />
-          ) : isError ? (
+          ) : articlesError ? (
             <ErrorState message="Không thể tải tin tức." />
           ) : !articles || articles.length === 0 ? (
             <EmptyState icon={Newspaper} title="Chưa có tin tức nào được đăng" />
           ) : (
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              {articles.map((a) => (
-                <Link key={a.id} to={`/tin-tuc/${a.id}`} className="card p-4 transition-colors hover:border-primary">
-                  <p className="text-caption font-medium uppercase tracking-wide text-primary">
-                    {a.danhMucTen ?? 'Tin tức'}
-                  </p>
-                  <h3 className="mt-1 text-h3 text-text-primary">{a.tieuDe}</h3>
-                  <p className="mt-2 line-clamp-2 text-body-sm text-text-secondary">{a.tomTat}</p>
-                  {a.ngayDang && (
-                    <p className="mt-2 text-caption text-text-muted">
-                      {new Date(a.ngayDang).toLocaleDateString('vi-VN')}
-                    </p>
-                  )}
+            <div className="grid grid-cols-1 gap-8 lg:grid-cols-5">
+              {featuredArticle && (
+                <Link
+                  to={`/tin-tuc/${featuredArticle.id}`}
+                  className="card group overflow-hidden lg:col-span-3"
+                >
+                  <div className="flex h-48 items-center justify-center bg-primary-light text-primary/40 sm:h-64">
+                    <Newspaper size={40} strokeWidth={1.5} />
+                  </div>
+                  <div className="p-6">
+                    <span className="rounded bg-secondary-light px-2 py-0.5 text-caption font-medium uppercase tracking-wide text-secondary">
+                      {featuredArticle.danhMucTen ?? 'Tin tức'}
+                    </span>
+                    <h3 className="mt-3 text-h1 text-text-primary group-hover:text-secondary">
+                      {featuredArticle.tieuDe}
+                    </h3>
+                    <p className="mt-2 line-clamp-2 text-body text-text-secondary">{featuredArticle.tomTat}</p>
+                    {featuredArticle.ngayDang && (
+                      <p className="mt-3 text-caption text-text-muted">{formatDate(featuredArticle.ngayDang)}</p>
+                    )}
+                  </div>
                 </Link>
-              ))}
+              )}
+
+              <div className="divide-y divide-border lg:col-span-2">
+                {listArticles.length === 0 ? (
+                  <p className="py-3 text-body-sm text-text-muted">Chưa có thêm tin tức khác.</p>
+                ) : (
+                  listArticles.map((a) => (
+                    <Link key={a.id} to={`/tin-tuc/${a.id}`} className="block py-4 first:pt-0 group">
+                      <p className="text-caption font-medium uppercase tracking-wide text-secondary">Tin tức</p>
+                      <p className="mt-1 text-body-sm font-semibold text-text-primary group-hover:text-secondary">
+                        {a.tieuDe}
+                      </p>
+                      {a.ngayDang && <p className="mt-1 text-caption text-text-muted">{formatDate(a.ngayDang)}</p>}
+                    </Link>
+                  ))
+                )}
+              </div>
             </div>
           )}
-        </section>
-      </div>
+        </div>
+      </section>
+
+      {/* Nhiệm vụ khoa học & công nghệ — no public API exists for NhiemVu
+          (internal-only, PrivateRoute). Per spec Non-goals, we do not
+          fabricate task codes/cards. Visual shell only, honest empty state. */}
+      <section className="bg-surface">
+        <div className="mx-auto max-w-7xl px-6 py-14 sm:px-8">
+          <div className="mb-8 flex items-end justify-between">
+            <div>
+              <p className="text-label uppercase tracking-wide text-secondary">Nghiên cứu</p>
+              <h2 className="mt-1 text-display text-text-primary">Nhiệm vụ khoa học &amp; công nghệ</h2>
+            </div>
+          </div>
+          <div className="rounded-lg border border-dashed border-border bg-background px-6 py-14 text-center">
+            <FileBadge size={32} strokeWidth={1.5} className="mx-auto text-text-muted" />
+            <p className="mt-3 text-h3 text-text-primary">Nội dung đang được cập nhật</p>
+            <p className="mx-auto mt-2 max-w-md text-body-sm text-text-muted">
+              Danh mục nhiệm vụ khoa học &amp; công nghệ hiện chỉ khả dụng cho tài khoản nội bộ. Trang tra cứu công
+              khai cho mục này sẽ được bổ sung trong giai đoạn tiếp theo.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Cổng tra cứu */}
+      <section className="bg-secondary-light">
+        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-6 py-14 sm:px-8 lg:grid-cols-2">
+          <div>
+            <p className="text-label uppercase tracking-wide text-secondary">Tra cứu</p>
+            <h2 className="mt-1 text-display text-text-primary">Tra cứu văn bản &amp; tin tức</h2>
+            <p className="mt-3 max-w-md text-body text-text-secondary">
+              Tìm kiếm nhanh trong toàn bộ tin tức và văn bản đã công bố trên hệ thống.
+            </p>
+            <blockquote className="mt-6 max-w-md border-l-2 border-secondary bg-white/60 py-2 pl-4 text-body-sm italic text-text-secondary">
+              Kết quả tìm kiếm chỉ hiển thị nội dung đã được công khai, không bao gồm dữ liệu nội bộ.
+            </blockquote>
+          </div>
+
+          <div className="card p-6">
+            <form onSubmit={handleSearchSubmit} className="flex flex-col gap-4">
+              <div className="flex items-center gap-2">
+                <input
+                  type="text"
+                  value={searchTerm}
+                  onChange={(e) => setSearchTerm(e.target.value)}
+                  placeholder="Nhập từ khóa tin tức, văn bản..."
+                  className="w-full rounded border border-border px-3 py-2.5 text-body-sm text-text-primary outline-none focus:border-secondary"
+                />
+                <button
+                  type="submit"
+                  aria-label="Tìm kiếm"
+                  className="flex flex-shrink-0 items-center justify-center rounded bg-secondary px-4 py-2.5 text-white transition-colors hover:bg-secondary-hover"
+                >
+                  <Search size={18} strokeWidth={2} />
+                </button>
+              </div>
+              <button
+                type="submit"
+                className="w-full rounded bg-secondary px-4 py-2.5 text-center text-body-sm font-medium text-white transition-colors hover:bg-secondary-hover"
+              >
+                Tìm kiếm →
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      {/* Văn bản – quy định / Thông báo mới */}
+      <section className="bg-surface">
+        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-6 py-14 sm:px-8 lg:grid-cols-2">
+          <div>
+            <div className="mb-6 flex items-end justify-between">
+              <div>
+                <p className="text-label uppercase tracking-wide text-secondary">Tài liệu</p>
+                <h2 className="mt-1 text-h1 text-text-primary">Văn bản – quy định</h2>
+              </div>
+              <Link to="/van-ban" className="flex items-center gap-1 text-body-sm font-medium text-secondary hover:underline">
+                Kho văn bản <ArrowRight size={14} strokeWidth={2} />
+              </Link>
+            </div>
+
+            {documentsLoading ? (
+              <LoadingState />
+            ) : documentsError ? (
+              <ErrorState message="Không thể tải văn bản." />
+            ) : recentDocuments.length === 0 ? (
+              <EmptyState icon={FileText} title="Chưa có văn bản nào được ban hành" />
+            ) : (
+              <div className="divide-y divide-border">
+                {recentDocuments.map((v) => (
+                  <Link
+                    key={v.id}
+                    to={`/van-ban/${v.id}`}
+                    className="flex items-center gap-3 py-4 first:pt-0 group"
+                  >
+                    <span className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded bg-secondary-light text-secondary">
+                      <FileText size={16} strokeWidth={2} />
+                    </span>
+                    <div className="min-w-0 flex-1">
+                      <p className="truncate text-body-sm font-semibold text-text-primary group-hover:text-secondary">
+                        {v.soHieuVanBan} — {v.trichYeuVanBan}
+                      </p>
+                      <p className="text-caption text-text-muted">{formatDate(v.ngayBanHanh)}</p>
+                    </div>
+                    <ArrowRight size={14} strokeWidth={2} className="flex-shrink-0 text-text-muted" />
+                  </Link>
+                ))}
+              </div>
+            )}
+          </div>
+
+          <div>
+            <div className="mb-6 flex items-end justify-between">
+              <div>
+                <p className="text-label uppercase tracking-wide text-secondary">Cập nhật</p>
+                <h2 className="mt-1 text-h1 text-text-primary">Thông báo mới</h2>
+              </div>
+              <Link to="/tin-tuc" className="flex items-center gap-1 text-body-sm font-medium text-secondary hover:underline">
+                Xem tất cả <ArrowRight size={14} strokeWidth={2} />
+              </Link>
+            </div>
+            <p className="-mt-4 mb-4 text-caption text-text-muted">
+              Hiển thị các tin tức mới nhất — hệ thống hiện chưa có loại nội dung "thông báo" riêng biệt.
+            </p>
+
+            {articlesLoading ? (
+              <LoadingState />
+            ) : articlesError ? (
+              <ErrorState message="Không thể tải thông báo." />
+            ) : announcementItems.length === 0 ? (
+              <EmptyState icon={Newspaper} title="Chưa có thông báo nào" />
+            ) : (
+              <div className="space-y-3">
+                {announcementItems.map((a, idx) => {
+                  const { day, month } = formatDayMonth(a.ngayDang)
+                  return (
+                    <Link
+                      key={a.id}
+                      to={`/tin-tuc/${a.id}`}
+                      className={`flex items-center gap-3 rounded border border-border bg-surface p-3 transition-colors hover:border-secondary ${
+                        idx === 0 ? 'border-l-4 border-l-secondary' : ''
+                      }`}
+                    >
+                      <div className="flex h-12 w-12 flex-shrink-0 flex-col items-center justify-center rounded bg-secondary-light text-secondary">
+                        <span className="text-h3 leading-none">{day}</span>
+                        <span className="text-[10px] font-medium uppercase leading-none">{month}</span>
+                      </div>
+                      <div className="min-w-0">
+                        <p className="truncate text-body-sm font-semibold text-text-primary">{a.tieuDe}</p>
+                        <p className="truncate text-caption text-text-muted">{a.danhMucTen ?? 'Tin tức'}</p>
+                      </div>
+                    </Link>
+                  )
+                })}
+              </div>
+            )}
+          </div>
+        </div>
+      </section>
+
+      {/* Về hệ thống */}
+      <section className="bg-primary">
+        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-6 py-16 sm:px-8 lg:grid-cols-2 lg:items-center">
+          <div>
+            <p className="flex items-center gap-2 text-label uppercase tracking-widest text-white/70">
+              <span className="h-px w-6 bg-secondary" />
+              Về chúng tôi
+            </p>
+            <h2 className="mt-3 text-display text-white">Về hệ thống</h2>
+            <p className="mt-3 max-w-md text-body text-white/75">
+              Hệ thống Quản lý Khoa học &amp; Công nghệ giúp số hóa toàn bộ quy trình quản lý nhiệm vụ nghiên cứu, văn
+              bản và hoạt động KHCN của Tổng công ty Đường sắt Việt Nam.
+            </p>
+            <div className="mt-6 grid grid-cols-1 gap-x-6 gap-y-3 sm:grid-cols-2">
+              {[
+                'Quản lý nhiệm vụ nghiên cứu tập trung',
+                'Quy trình phê duyệt văn bản minh bạch',
+                'Tra cứu tin tức, văn bản công khai',
+                'Kết nối các đơn vị trong toàn ngành',
+              ].map((item) => (
+                <div key={item} className="flex items-start gap-2">
+                  <span className="mt-0.5 flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full bg-secondary text-white">
+                    <Check size={12} strokeWidth={3} />
+                  </span>
+                  <span className="text-body-sm text-white/85">{item}</span>
+                </div>
+              ))}
+            </div>
+            <Link
+              to="/gioi-thieu"
+              className="mt-7 inline-flex items-center gap-1.5 rounded border border-white/50 px-5 py-2.5 text-body-sm font-medium text-white transition-colors hover:bg-white/10"
+            >
+              Tìm hiểu thêm <ArrowRight size={14} strokeWidth={2} />
+            </Link>
+          </div>
+
+          <div
+            className="h-64 rounded-lg lg:h-80"
+            style={{
+              backgroundImage:
+                'linear-gradient(135deg, rgba(47,95,168,0.35), rgba(255,255,255,0.05)), linear-gradient(45deg, #0A1B33, #16386B)',
+            }}
+          />
+        </div>
+      </section>
+
+      {/* Final CTA */}
+      <section className="bg-background">
+        <div className="mx-auto max-w-3xl px-6 py-16 text-center sm:px-8">
+          <p className="text-label uppercase tracking-wide text-secondary">Bắt đầu ngay</p>
+          <h2 className="mt-2 text-display text-text-primary">Kết nối tri thức – kiến tạo tương lai</h2>
+          <p className="mx-auto mt-3 max-w-xl text-body text-text-secondary">
+            Khám phá kho tin tức, văn bản và hoạt động khoa học &amp; công nghệ của Tổng công ty Đường sắt Việt Nam.
+          </p>
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+            <Link
+              to="/van-ban"
+              className="rounded bg-secondary px-5 py-2.5 text-body-sm font-medium text-white transition-colors hover:bg-secondary-hover"
+            >
+              Tra cứu văn bản
+            </Link>
+            <Link
+              to="/login"
+              className="rounded border border-border px-5 py-2.5 text-body-sm font-medium text-text-primary transition-colors hover:border-secondary hover:text-secondary"
+            >
+              Đăng nhập nội bộ
+            </Link>
+          </div>
+        </div>
+      </section>
     </div>
   )
 }
