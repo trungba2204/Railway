@@ -85,4 +85,9 @@ public class NhiemVuListDto
     public string TrangThai { get; set; } = string.Empty;
     public long? DonViChuTriId { get; set; }
     public long? ChuNhiemId { get; set; }
+    public string? ChuNhiemHoTen { get; set; }
+    public string? DonViChuTriTen { get; set; }
+    public string? LinhVucTen { get; set; }
+    public DateTime? NgayBatDau { get; set; }
+    public DateTime? NgayKetThuc { get; set; }
 }

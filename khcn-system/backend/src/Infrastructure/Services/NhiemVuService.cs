@@ -15,9 +15,12 @@ public class NhiemVuService : INhiemVuService
         _db = db;
     }
 
-    public async Task<List<NhiemVuListDto>> GetAllAsync(short? year, string? status)
+    public async Task<List<NhiemVuListDto>> GetAllAsync(short? year, string? status, bool includeUnpublished)
     {
         var query = _db.NhiemVuKhcn.AsNoTracking().Where(n => !n.IsDeleted);
+
+        if (!includeUnpublished)
+            query = query.Where(n => n.TrangThai != "DE_XUAT");
 
         if (year.HasValue)
             query = query.Where(n => n.NamKeHoach == year);
@@ -36,12 +39,17 @@ public class NhiemVuService : INhiemVuService
                 NamKeHoach = n.NamKeHoach,
                 TrangThai = n.TrangThai,
                 DonViChuTriId = n.DonViChuTriId,
-                ChuNhiemId = n.ChuNhiemId
+                ChuNhiemId = n.ChuNhiemId,
+                ChuNhiemHoTen = n.ChuNhiem != null ? n.ChuNhiem.HoTen : null,
+                DonViChuTriTen = n.DonViChuTri != null ? n.DonViChuTri.TenToChuc : null,
+                LinhVucTen = n.LinhVuc != null ? n.LinhVuc.Ten : null,
+                NgayBatDau = n.NgayBatDau,
+                NgayKetThuc = n.NgayKetThuc
             })
             .ToListAsync();
     }
 
-    public async Task<NhiemVuDto?> GetByIdAsync(long id)
+    public async Task<NhiemVuDto?> GetByIdAsync(long id, bool includeUnpublished)
     {
         var nv = await _db.NhiemVuKhcn
             .AsNoTracking()
@@ -51,7 +59,14 @@ public class NhiemVuService : INhiemVuService
         if (nv == null)
             return null;
 
-        return MapToDto(nv);
+        if (!includeUnpublished && nv.TrangThai == "DE_XUAT")
+            return null;
+
+        var dto = MapToDto(nv);
+        if (!includeUnpublished)
+            dto.TongKinhPhi = null;
+
+        return dto;
     }
 
     public async Task<NhiemVuDto> CreateAsync(NhiemVuCreateRequest request)

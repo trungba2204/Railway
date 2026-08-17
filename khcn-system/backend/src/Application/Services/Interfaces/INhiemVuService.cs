@@ -4,9 +4,9 @@ namespace KHCN.Application.Services.Interfaces;
 
 public interface INhiemVuService
 {
-    Task<List<NhiemVuListDto>> GetAllAsync(short? year, string? status);
+    Task<List<NhiemVuListDto>> GetAllAsync(short? year, string? status, bool includeUnpublished);
 
-    Task<NhiemVuDto?> GetByIdAsync(long id);
+    Task<NhiemVuDto?> GetByIdAsync(long id, bool includeUnpublished);
 
     Task<NhiemVuDto> CreateAsync(NhiemVuCreateRequest request);
 
