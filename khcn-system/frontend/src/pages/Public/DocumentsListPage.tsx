@@ -55,7 +55,7 @@ export function PublicDocumentsListPage() {
                 {documents.map((d: VanBanListDto) => (
                   <tr key={d.id} className="hover:bg-background">
                     <td className="px-4 py-3">
-                      <Link to={`/van-ban/${d.id}`} className="font-medium text-primary hover:underline">
+                      <Link to={`/van-ban/${d.id}`} className="font-medium text-secondary hover:underline">
                         {d.soHieuVanBan}
                       </Link>
                     </td>
@@ -73,8 +73,8 @@ export function PublicDocumentsListPage() {
           {/* Mobile cards */}
           <div className="space-y-3 sm:hidden">
             {documents.map((d: VanBanListDto) => (
-              <Link key={d.id} to={`/van-ban/${d.id}`} className="card block p-4 hover:border-primary">
-                <p className="text-body-sm font-medium text-primary">{d.soHieuVanBan}</p>
+              <Link key={d.id} to={`/van-ban/${d.id}`} className="card block p-4 hover:border-secondary">
+                <p className="text-body-sm font-medium text-secondary">{d.soHieuVanBan}</p>
                 <p className="mt-1 text-body-sm text-text-primary">{d.trichYeuVanBan}</p>
                 <p className="mt-2 text-caption text-text-muted">
                   {d.nguoiKy} · {new Date(d.ngayBanHanh).toLocaleDateString('vi-VN')}

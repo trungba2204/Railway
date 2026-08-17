@@ -35,7 +35,7 @@ export function PublicPolicyQuestionsListPage() {
             key={tab.value}
             onClick={() => setSearchParams(tab.value ? { status: tab.value } : {})}
             className={`rounded px-3 py-1.5 text-body-sm font-medium transition-colors ${
-              status === tab.value ? 'bg-primary text-white' : 'border border-border text-text-secondary hover:bg-background'
+              status === tab.value ? 'bg-secondary text-white' : 'border border-border text-text-secondary hover:bg-background'
             }`}
           >
             {tab.label}
@@ -54,7 +54,7 @@ export function PublicPolicyQuestionsListPage() {
           {questions.map((q: CauHoiListDto) => {
             const meta = statusMeta[q.trangThai] ?? { label: q.trangThai, tone: 'neutral' as BadgeTone }
             return (
-              <Link key={q.id} to={`/hoi-dap-chinh-sach/${q.id}`} className="card flex items-center justify-between gap-4 p-4 hover:border-primary">
+              <Link key={q.id} to={`/hoi-dap-chinh-sach/${q.id}`} className="card flex items-center justify-between gap-4 p-4 hover:border-secondary">
                 <div className="min-w-0">
                   <p className="truncate text-body font-medium text-text-primary">{q.tieuDe}</p>
                   <p className="mt-1 text-caption text-text-muted">

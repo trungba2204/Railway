@@ -29,7 +29,7 @@ export function PublicPolicyQuestionsDetailPage() {
     return (
       <div className="mx-auto max-w-3xl px-8 py-8">
         <ErrorState message="Không tìm thấy câu hỏi." />
-        <Link to="/hoi-dap-chinh-sach" className="mt-4 inline-block text-body-sm font-medium text-primary hover:underline">
+        <Link to="/hoi-dap-chinh-sach" className="mt-4 inline-block text-body-sm font-medium text-secondary hover:underline">
           ← Quay lại danh sách câu hỏi
         </Link>
       </div>
@@ -39,7 +39,7 @@ export function PublicPolicyQuestionsDetailPage() {
 
   return (
     <div className="mx-auto max-w-3xl px-8 py-8">
-      <Link to="/hoi-dap-chinh-sach" className="mb-4 inline-block text-body-sm font-medium text-primary hover:underline">
+      <Link to="/hoi-dap-chinh-sach" className="mb-4 inline-block text-body-sm font-medium text-secondary hover:underline">
         ← Danh sách câu hỏi
       </Link>
 

@@ -23,7 +23,7 @@ export function PublicNewsDetailPage() {
     return (
       <div className="mx-auto max-w-3xl px-8 py-8">
         <ErrorState message="Không tìm thấy bài viết hoặc bài viết chưa được đăng." />
-        <Link to="/tin-tuc" className="mt-4 inline-block text-body-sm font-medium text-primary hover:underline">
+        <Link to="/tin-tuc" className="mt-4 inline-block text-body-sm font-medium text-secondary hover:underline">
           ← Quay lại danh sách tin tức
         </Link>
       </div>
@@ -31,11 +31,11 @@ export function PublicNewsDetailPage() {
 
   return (
     <div className="mx-auto max-w-3xl px-8 py-8">
-      <Link to="/tin-tuc" className="mb-4 inline-block text-body-sm font-medium text-primary hover:underline">
+      <Link to="/tin-tuc" className="mb-4 inline-block text-body-sm font-medium text-secondary hover:underline">
         ← Danh sách tin tức
       </Link>
 
-      <p className="text-caption font-medium uppercase tracking-wide text-primary">
+      <p className="text-caption font-medium uppercase tracking-wide text-secondary">
         {article.danhMucTen ?? 'Tin tức'}
       </p>
       <h1 className="mt-2 text-display text-text-primary">{article.tieuDe}</h1>

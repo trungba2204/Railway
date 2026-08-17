@@ -36,7 +36,7 @@ export function PublicDocumentsDetailPage() {
     return (
       <div className="mx-auto max-w-3xl px-8 py-8">
         <ErrorState message="Không tìm thấy văn bản hoặc văn bản chưa được công bố." />
-        <Link to="/van-ban" className="mt-4 inline-block text-body-sm font-medium text-primary hover:underline">
+        <Link to="/van-ban" className="mt-4 inline-block text-body-sm font-medium text-secondary hover:underline">
           ← Quay lại danh sách văn bản
         </Link>
       </div>
@@ -44,7 +44,7 @@ export function PublicDocumentsDetailPage() {
 
   return (
     <div className="mx-auto max-w-3xl px-8 py-8">
-      <Link to="/van-ban" className="mb-4 inline-block text-body-sm font-medium text-primary hover:underline">
+      <Link to="/van-ban" className="mb-4 inline-block text-body-sm font-medium text-secondary hover:underline">
         ← Danh sách văn bản
       </Link>
 
@@ -81,7 +81,7 @@ export function PublicDocumentsDetailPage() {
                       <p className="text-caption text-text-muted">{formatFileSize(a.fileSize)}</p>
                     </div>
                   </div>
-                  <Download size={16} className="flex-shrink-0 text-primary" />
+                  <Download size={16} className="flex-shrink-0 text-secondary" />
                 </a>
               ))}
             </div>

@@ -31,7 +31,7 @@ export function PublicNewsListPage() {
             <button
               onClick={() => setSearchParams({})}
               className={`block w-full rounded px-2.5 py-2 text-left text-body-sm font-medium transition-colors ${
-                !danhMucId ? 'bg-primary-light text-primary' : 'text-text-secondary hover:bg-background'
+                !danhMucId ? 'bg-secondary-light text-secondary' : 'text-text-secondary hover:bg-background'
               }`}
             >
               Tất cả
@@ -41,7 +41,7 @@ export function PublicNewsListPage() {
                 key={c.id}
                 onClick={() => setSearchParams({ danhMucId: String(c.id) })}
                 className={`block w-full rounded px-2.5 py-2 text-left text-body-sm font-medium transition-colors ${
-                  danhMucId === c.id ? 'bg-primary-light text-primary' : 'text-text-secondary hover:bg-background'
+                  danhMucId === c.id ? 'bg-secondary-light text-secondary' : 'text-text-secondary hover:bg-background'
                 }`}
               >
                 {c.ten}
@@ -60,8 +60,8 @@ export function PublicNewsListPage() {
           ) : (
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               {articles.map((a) => (
-                <Link key={a.id} to={`/tin-tuc/${a.id}`} className="card p-4 transition-colors hover:border-primary">
-                  <p className="text-caption font-medium uppercase tracking-wide text-primary">
+                <Link key={a.id} to={`/tin-tuc/${a.id}`} className="card p-4 transition-colors hover:border-secondary">
+                  <p className="text-caption font-medium uppercase tracking-wide text-secondary">
                     {a.danhMucTen ?? 'Tin tức'}
                   </p>
                   <h3 className="mt-1 text-h3 text-text-primary">{a.tieuDe}</h3>
