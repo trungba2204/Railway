@@ -34,6 +34,7 @@ import { PublicNewsDetailPage } from '@/pages/Public/NewsDetailPage'
 import { AboutPage } from '@/pages/Public/AboutPage'
 import { PublicDocumentsListPage } from '@/pages/Public/DocumentsListPage'
 import { PublicDocumentsDetailPage } from '@/pages/Public/DocumentsDetailPage'
+import { PublicCalendarPage } from '@/pages/Public/CalendarPage'
 
 import { Layout } from '@/components/Layout'
 import { PublicLayout } from '@/components/PublicLayout'
@@ -230,6 +231,14 @@ function AppRoutes() {
         element={
           <PublicRoute>
             <PublicDocumentsDetailPage />
+          </PublicRoute>
+        }
+      />
+      <Route
+        path="/lich-cong-tac"
+        element={
+          <PublicRoute>
+            <PublicCalendarPage />
           </PublicRoute>
         }
       />
