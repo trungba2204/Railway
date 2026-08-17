@@ -16,6 +16,7 @@ const linkColumns: { title: string; links: { label: string; to: string }[] }[] =
     links: [
       { label: 'Lịch công tác', to: '/lich-cong-tac' },
       { label: 'Hỏi đáp chính sách', to: '/hoi-dap-chinh-sach' },
+      { label: 'Thư viện', to: '/thu-vien' },
       { label: 'Đăng nhập nội bộ', to: '/login' },
     ],
   },

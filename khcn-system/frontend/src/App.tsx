@@ -41,6 +41,7 @@ import { PublicPolicyQuestionsListPage } from '@/pages/Public/PolicyQuestionsLis
 import { PublicPolicyQuestionsDetailPage } from '@/pages/Public/PolicyQuestionsDetailPage'
 import { AnnouncementsPage } from '@/pages/Public/AnnouncementsPage'
 import { ContactPage } from '@/pages/Public/ContactPage'
+import { MediaGalleryPage } from '@/pages/Public/MediaGalleryPage'
 
 import { Layout } from '@/components/Layout'
 import { PublicLayout } from '@/components/PublicLayout'
@@ -280,6 +281,14 @@ function AppRoutes() {
         element={
           <PublicRoute>
             <ContactPage />
+          </PublicRoute>
+        }
+      />
+      <Route
+        path="/thu-vien"
+        element={
+          <PublicRoute>
+            <MediaGalleryPage />
           </PublicRoute>
         }
       />
