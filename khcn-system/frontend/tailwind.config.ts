@@ -23,6 +23,7 @@ export default {
           DEFAULT: '#0B2545',
           hover: '#081B34',
           light: '#EBF0F6',
+          darkest: '#0A1B33',
           50: '#EBF0F6',
           100: '#CBD8E6',
           600: '#0B2545',
@@ -30,6 +31,7 @@ export default {
         },
         // Accent reserved for the single primary call-to-action per screen
         // and "needs attention" status — never decorative, never repeated.
+        // Kept for internal/admin pages only — public pages use `secondary`.
         accent: {
           DEFAULT: '#8C2F1B',
           hover: '#6E2415',
@@ -39,8 +41,15 @@ export default {
           600: '#8C2F1B',
           700: '#6E2415',
         },
+        // Public-site action blue — CTAs, active nav underline, links,
+        // buttons (Figma reference redesign). Does not replace `accent`.
+        secondary: {
+          DEFAULT: '#2F5FA8',
+          hover: '#244A87',
+          light: '#EAF1FA',
+        },
         surface: '#FFFFFF',
-        background: '#F7F6F5',
+        background: '#F5F7FA',
         border: {
           DEFAULT: '#E4E1DE',
           strong: '#CFCAC5',
