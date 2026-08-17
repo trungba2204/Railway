@@ -1,10 +1,12 @@
 import { Link, useNavigate } from 'react-router-dom'
 import { useState } from 'react'
+import type { ReactNode } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { baiVietService, vanBanService, nhiemVuService } from '@/services/api'
 import { LoadingState, ErrorState, EmptyState, StatusBadge } from '@/components/ui'
 import type { BadgeTone } from '@/components/ui'
 import type { NhiemVuListDto } from '@/types/api'
+import { useInView } from '@/hooks/useInView'
 import {
   Newspaper,
   FileText,
@@ -16,6 +18,23 @@ import {
   Check,
   FileBadge,
 } from 'lucide-react'
+
+// Reusable "reveal on first view" wrapper. Content is visible by default
+// (opacity-100) and only gets a translate/opacity head-start once JS has
+// attached the observer and the section hasn't yet entered the viewport —
+// so if IntersectionObserver never fires (unsupported browser, JS error),
+// the section is simply shown, never permanently hidden.
+function Reveal({ children, className = '' }: { children: ReactNode; className?: string }) {
+  const { ref, inView } = useInView<HTMLDivElement>(0.15)
+  return (
+    <div
+      ref={ref}
+      className={`${inView ? 'animate-fade-up' : 'opacity-0 translate-y-6'} ${className}`}
+    >
+      {children}
+    </div>
+  )
+}
 
 // Same status label/tone mapping used on the internal and public task
 // pages — DE_XUAT omitted since anonymous callers never receive it.
@@ -108,7 +127,10 @@ export function HomePage() {
 
   return (
     <div>
-      {/* Hero */}
+      {/* Hero — deep navy gradient plus two CSS-only depth layers: a very
+          faint grid texture (inline SVG data-URI, technical/scientific
+          feel) and a thin diagonal accent line. Both are decoration only,
+          low-opacity, and never the focal point. */}
       <section
         className="relative overflow-hidden bg-primary"
         style={{
@@ -116,39 +138,64 @@ export function HomePage() {
             'radial-gradient(circle at 85% 20%, rgba(47,95,168,0.55), transparent 55%), linear-gradient(115deg, #0A1B33 0%, #0B2545 55%, #16386B 100%)',
         }}
       >
-        <div className="mx-auto max-w-7xl px-6 pb-8 pt-20 sm:px-8 sm:pt-28">
-          <p className="flex items-center gap-2 text-label uppercase tracking-widest text-white/70">
+        <div
+          className="pointer-events-none absolute inset-0 opacity-[0.06]"
+          style={{
+            backgroundImage:
+              "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cpath d='M64 0H0V64' fill='none' stroke='%23FFFFFF' stroke-width='1'/%3E%3C/svg%3E\")",
+          }}
+        />
+        <div
+          className="pointer-events-none absolute -top-24 right-[-10%] h-[420px] w-[420px] rounded-full opacity-40 blur-3xl"
+          style={{ backgroundColor: 'rgba(22,119,210,0.35)' }}
+        />
+        <span className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent" />
+
+        <div className="relative mx-auto max-w-7xl px-6 pb-8 pt-20 sm:px-8 sm:pt-28">
+          <p
+            className="flex items-center gap-2 text-label uppercase tracking-widest text-white/70 animate-fade-up"
+            style={{ animationDelay: '0ms' }}
+          >
             <span className="h-px w-6 bg-secondary" />
             Khoa học &amp; Công nghệ
           </p>
-          <h1 className="mt-5 max-w-2xl text-[2.75rem] font-bold leading-[1.15] text-white sm:text-[3.5rem] sm:leading-[1.15]">
+          <h1
+            className="mt-5 max-w-2xl text-[2.75rem] font-bold leading-[1.15] text-white sm:text-[3.5rem] sm:leading-[1.15] animate-fade-up"
+            style={{ animationDelay: '90ms' }}
+          >
             Kết nối tri thức.
             <br />
             Thúc đẩy đổi mới.
             <br />
             Phát triển bền vững.
           </h1>
-          <p className="mt-6 max-w-xl text-body text-white/75">
+          <p
+            className="mt-6 max-w-xl text-body text-white/75 animate-fade-up"
+            style={{ animationDelay: '180ms' }}
+          >
             Cổng thông tin công khai về hoạt động khoa học, công nghệ và các văn bản, tin tức của Tổng công ty Đường
             sắt Việt Nam.
           </p>
-          <div className="mt-8 flex flex-wrap items-center gap-3">
+          <div className="mt-8 flex flex-wrap items-center gap-3 animate-fade-up" style={{ animationDelay: '270ms' }}>
             <Link
               to="/tin-tuc"
-              className="rounded bg-secondary px-5 py-2.5 text-body-sm font-medium text-white transition-colors hover:bg-secondary-hover"
+              className="rounded bg-secondary px-5 py-2.5 text-body-sm font-medium text-white shadow-xs transition-all duration-150 ease-out hover:-translate-y-px hover:bg-secondary-hover hover:shadow-sm active:translate-y-0"
             >
               Khám phá hoạt động KHCN
             </Link>
             <Link
               to="/van-ban"
-              className="rounded border border-white/50 px-5 py-2.5 text-body-sm font-medium text-white transition-colors hover:bg-white/10"
+              className="rounded border border-white/50 px-5 py-2.5 text-body-sm font-medium text-white transition-all duration-150 ease-out hover:-translate-y-px hover:bg-white/10 active:translate-y-0"
             >
               Tra cứu văn bản
             </Link>
           </div>
 
           {(stats[0].value !== undefined || stats[1].value !== undefined) && (
-            <div className="mt-12 grid max-w-md grid-cols-2 gap-8 border-t border-white/15 pt-6">
+            <div
+              className="mt-12 grid max-w-md grid-cols-2 gap-8 border-t border-white/15 pt-6 animate-fade-up"
+              style={{ animationDelay: '360ms' }}
+            >
               {stats.map((s) => (
                 <div key={s.label}>
                   <p className="text-display text-white">{s.value ?? '—'}</p>
@@ -160,7 +207,10 @@ export function HomePage() {
         </div>
 
         {/* Quick-link card */}
-        <div className="mx-auto max-w-7xl px-6 pb-14 sm:px-8">
+        <div
+          className="relative mx-auto max-w-7xl px-6 pb-14 sm:px-8 animate-fade-up"
+          style={{ animationDelay: '460ms' }}
+        >
           <div className="relative grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-border bg-surface shadow-modal [&>a]:border-b [&>a]:border-r [&>a]:border-border sm:grid-cols-3">
             {quickLinks.map((q) => (
               <Link
@@ -181,7 +231,7 @@ export function HomePage() {
 
       {/* Tin tức & hoạt động */}
       <section className="bg-background">
-        <div className="mx-auto max-w-7xl px-6 py-14 sm:px-8">
+        <Reveal className="mx-auto max-w-7xl px-6 py-14 sm:px-8">
           <div className="mb-8 flex items-end justify-between">
             <div>
               <p className="text-label uppercase tracking-wide text-secondary">Cập nhật</p>
@@ -201,34 +251,47 @@ export function HomePage() {
           ) : (
             <div className="grid grid-cols-1 gap-8 lg:grid-cols-5">
               {featuredArticle && (
-                <Link to={`/tin-tuc/${featuredArticle.id}`} className="group lg:col-span-3">
-                  <div className="flex h-48 items-center justify-center overflow-hidden rounded-lg bg-primary-light text-primary/40 sm:h-64">
-                    <Newspaper size={40} strokeWidth={1.5} />
+                <Link
+                  to={`/tin-tuc/${featuredArticle.id}`}
+                  className="group rounded-lg border border-transparent p-3 -m-3 transition-all duration-200 ease-out hover:-translate-y-1 hover:border-secondary/30 hover:shadow-sm lg:col-span-3"
+                >
+                  <div className="flex h-56 items-center justify-center overflow-hidden rounded-lg bg-primary-light text-primary/40 sm:h-72">
+                    <Newspaper size={48} strokeWidth={1.5} />
                   </div>
-                  <span className="mt-4 inline-block rounded bg-secondary-light px-2 py-0.5 text-caption font-medium uppercase tracking-wide text-secondary">
+                  <span className="mt-5 inline-block rounded bg-secondary-light px-2 py-0.5 text-caption font-medium uppercase tracking-wide text-secondary">
                     {featuredArticle.danhMucTen ?? 'Tin tức'}
                   </span>
-                  <h3 className="mt-3 text-h1 text-text-primary group-hover:text-secondary">
+                  <h3 className="mt-3 text-[1.75rem] font-bold leading-tight text-text-primary transition-colors group-hover:text-secondary">
                     {featuredArticle.tieuDe}
                   </h3>
                   <p className="mt-2 line-clamp-2 text-body text-text-secondary">{featuredArticle.tomTat}</p>
-                  {featuredArticle.ngayDang && (
-                    <p className="mt-3 text-caption text-text-muted">{formatDate(featuredArticle.ngayDang)}</p>
-                  )}
+                  <span className="mt-3 flex items-center gap-1 text-body-sm font-medium text-secondary">
+                    {featuredArticle.ngayDang && (
+                      <span className="text-caption text-text-muted">{formatDate(featuredArticle.ngayDang)}</span>
+                    )}
+                    <span className="ml-auto inline-flex items-center gap-1">
+                      Xem chi tiết
+                      <ArrowRight size={14} strokeWidth={2} className="transition-transform duration-200 ease-out group-hover:translate-x-1" />
+                    </span>
+                  </span>
                 </Link>
               )}
 
-              <div className="divide-y divide-border lg:col-span-2">
+              <div className="divide-y divide-border rounded-lg border border-border bg-surface lg:col-span-2">
                 {listArticles.length === 0 ? (
-                  <p className="py-3 text-body-sm text-text-muted">Chưa có thêm tin tức khác.</p>
+                  <p className="p-4 text-body-sm text-text-muted">Chưa có thêm tin tức khác.</p>
                 ) : (
                   listArticles.map((a) => (
-                    <Link key={a.id} to={`/tin-tuc/${a.id}`} className="block py-4 first:pt-0 group">
+                    <Link
+                      key={a.id}
+                      to={`/tin-tuc/${a.id}`}
+                      className="group block px-4 py-3.5 transition-colors duration-150 ease-out hover:bg-secondary-light/40"
+                    >
                       <p className="flex items-center gap-1.5 text-caption font-medium uppercase tracking-wide text-secondary">
                         <span className="h-1.5 w-1.5 rounded-full bg-secondary" />
                         Tin tức
                       </p>
-                      <p className="mt-1 text-body-sm font-semibold text-text-primary group-hover:text-secondary">
+                      <p className="mt-1 text-body-sm font-semibold text-text-primary transition-colors group-hover:text-secondary">
                         {a.tieuDe}
                       </p>
                       {a.ngayDang && <p className="mt-1 text-caption text-text-muted">{formatDate(a.ngayDang)}</p>}
@@ -238,14 +301,14 @@ export function HomePage() {
               </div>
             </div>
           )}
-        </div>
+        </Reveal>
       </section>
 
       {/* Nhiệm vụ khoa học & công nghệ — backed by the real public
           GET /api/nhiem-vu endpoint (anonymous-reachable, DE_XUAT hidden,
           tongKinhPhi redacted server-side). */}
       <section id="nhiem-vu-khcn" className="scroll-mt-20 bg-surface">
-        <div className="mx-auto max-w-7xl px-6 py-14 sm:px-8">
+        <Reveal className="mx-auto max-w-7xl px-6 py-14 sm:px-8">
           <div className="mb-8 flex items-end justify-between">
             <div>
               <p className="text-label uppercase tracking-wide text-secondary">Nghiên cứu</p>
@@ -273,7 +336,7 @@ export function HomePage() {
                   <Link
                     key={nv.id}
                     to={`/khoa-hoc-cong-nghe/${nv.id}`}
-                    className="flex flex-col rounded-md border border-border bg-background p-6 transition-colors hover:border-secondary"
+                    className="group flex flex-col rounded-md border border-border bg-background p-6 transition-all duration-200 ease-out hover:-translate-y-1 hover:border-secondary hover:shadow-sm"
                   >
                     <div className="flex items-center justify-between gap-2">
                       <span className="text-caption font-medium uppercase tracking-wide text-text-muted">
@@ -281,19 +344,21 @@ export function HomePage() {
                       </span>
                       <StatusBadge label={meta.label} tone={meta.tone} />
                     </div>
-                    <h3 className="mt-3 line-clamp-2 text-h2 text-text-primary">{nv.tenNhiemVu}</h3>
+                    <h3 className="mt-3 line-clamp-2 text-h2 text-text-primary transition-colors group-hover:text-secondary">
+                      {nv.tenNhiemVu}
+                    </h3>
                     <p className="mt-2 text-body-sm text-text-secondary">{nv.donViChuTriTen ?? '—'}</p>
                   </Link>
                 )
               })}
             </div>
           )}
-        </div>
+        </Reveal>
       </section>
 
       {/* Cổng tra cứu */}
       <section className="bg-secondary-light">
-        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-6 py-14 sm:px-8 lg:grid-cols-5">
+        <Reveal className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-6 py-14 sm:px-8 lg:grid-cols-5">
           <div className="lg:col-span-2">
             <p className="text-label uppercase tracking-wide text-secondary">Tra cứu</p>
             <h2 className="mt-1 text-display text-text-primary">Tra cứu văn bản &amp; tin tức</h2>
@@ -314,30 +379,30 @@ export function HomePage() {
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
                   placeholder="Nhập từ khóa tin tức, văn bản..."
-                  className="w-full rounded border border-border px-3 py-2.5 text-body-sm text-text-primary outline-none focus:border-secondary"
+                  className="w-full rounded border border-border px-3 py-2.5 text-body-sm text-text-primary outline-none transition-all duration-150 ease-out focus:border-secondary-accent focus:ring-2 focus:ring-secondary-accent/30"
                 />
                 <button
                   type="submit"
                   aria-label="Tìm kiếm"
-                  className="flex flex-shrink-0 items-center justify-center rounded bg-secondary px-4 py-2.5 text-white transition-colors hover:bg-secondary-hover"
+                  className="flex flex-shrink-0 items-center justify-center rounded bg-secondary px-4 py-2.5 text-white shadow-xs transition-all duration-150 ease-out hover:-translate-y-px hover:bg-secondary-hover hover:shadow-sm active:translate-y-0"
                 >
                   <Search size={18} strokeWidth={2} />
                 </button>
               </div>
               <button
                 type="submit"
-                className="w-full rounded bg-secondary px-4 py-2.5 text-center text-body-sm font-medium text-white transition-colors hover:bg-secondary-hover"
+                className="w-full rounded bg-secondary px-4 py-2.5 text-center text-body-sm font-medium text-white shadow-xs transition-all duration-150 ease-out hover:-translate-y-px hover:bg-secondary-hover hover:shadow-sm active:translate-y-0"
               >
                 Tìm kiếm →
               </button>
             </form>
           </div>
-        </div>
+        </Reveal>
       </section>
 
       {/* Văn bản – quy định / Thông báo mới */}
       <section className="bg-surface">
-        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-6 py-14 sm:px-8 lg:grid-cols-2">
+        <Reveal className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-6 py-14 sm:px-8 lg:grid-cols-2">
           <div>
             <div className="mb-6 flex items-end justify-between">
               <div>
@@ -361,20 +426,24 @@ export function HomePage() {
                   <Link
                     key={v.id}
                     to={`/van-ban/${v.id}`}
-                    className="flex items-center gap-3 py-4 first:pt-0 group"
+                    className="group flex items-center gap-3 rounded-md px-2 py-4 -mx-2 transition-all duration-200 ease-out first:pt-4 hover:-translate-y-0.5 hover:bg-secondary-light/40"
                   >
                     <span className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded bg-secondary-light text-secondary">
                       <FileText size={16} strokeWidth={2} />
                     </span>
                     <div className="min-w-0 flex-1">
-                      <p className="truncate text-body-sm font-semibold text-text-primary group-hover:text-secondary">
+                      <p className="truncate text-body-sm font-semibold text-text-primary transition-colors group-hover:text-secondary">
                         {v.trichYeuVanBan}
                       </p>
                       <p className="truncate text-caption text-text-muted">
                         {v.soHieuVanBan} · {formatDate(v.ngayBanHanh)}
                       </p>
                     </div>
-                    <ArrowRight size={14} strokeWidth={2} className="flex-shrink-0 text-text-muted" />
+                    <ArrowRight
+                      size={14}
+                      strokeWidth={2}
+                      className="flex-shrink-0 text-text-muted transition-transform duration-200 ease-out group-hover:translate-x-1 group-hover:text-secondary"
+                    />
                   </Link>
                 ))}
               </div>
@@ -409,7 +478,7 @@ export function HomePage() {
                     <Link
                       key={a.id}
                       to={`/tin-tuc/${a.id}`}
-                      className={`flex items-center gap-3 rounded border border-border bg-surface p-3 transition-colors hover:border-secondary ${
+                      className={`group flex items-center gap-3 rounded border border-border bg-surface p-3 transition-all duration-200 ease-out hover:-translate-y-1 hover:border-secondary hover:shadow-sm ${
                         idx === 0 ? 'border-l-4 border-l-secondary' : ''
                       }`}
                     >
@@ -418,7 +487,9 @@ export function HomePage() {
                         <span className="text-[10px] font-medium uppercase leading-none">{month}</span>
                       </div>
                       <div className="min-w-0">
-                        <p className="truncate text-body-sm font-semibold text-text-primary">{a.tieuDe}</p>
+                        <p className="truncate text-body-sm font-semibold text-text-primary transition-colors group-hover:text-secondary">
+                          {a.tieuDe}
+                        </p>
                         <p className="truncate text-caption text-text-muted">{a.danhMucTen ?? 'Tin tức'}</p>
                       </div>
                     </Link>
@@ -427,12 +498,12 @@ export function HomePage() {
               </div>
             )}
           </div>
-        </div>
+        </Reveal>
       </section>
 
       {/* Về hệ thống */}
       <section className="bg-primary">
-        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-6 py-16 sm:px-8 lg:grid-cols-2 lg:items-center">
+        <Reveal className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-6 py-16 sm:px-8 lg:grid-cols-2 lg:items-center">
           <div>
             <p className="flex items-center gap-2 text-label uppercase tracking-widest text-white/70">
               <span className="h-px w-6 bg-secondary" />
@@ -460,25 +531,33 @@ export function HomePage() {
             </div>
             <Link
               to="/gioi-thieu"
-              className="mt-7 inline-flex items-center gap-1.5 rounded border border-white/50 px-5 py-2.5 text-body-sm font-medium text-white transition-colors hover:bg-white/10"
+              className="mt-7 inline-flex items-center gap-1.5 rounded border border-white/50 px-5 py-2.5 text-body-sm font-medium text-white transition-all duration-150 ease-out hover:-translate-y-px hover:bg-white/10 active:translate-y-0"
             >
               Tìm hiểu thêm <ArrowRight size={14} strokeWidth={2} />
             </Link>
           </div>
 
           <div
-            className="h-64 rounded-lg lg:h-80"
+            className="relative h-64 overflow-hidden rounded-lg lg:h-80"
             style={{
               backgroundImage:
                 'linear-gradient(135deg, rgba(47,95,168,0.35), rgba(255,255,255,0.05)), linear-gradient(45deg, #0A1B33, #16386B)',
             }}
-          />
-        </div>
+          >
+            <div
+              className="pointer-events-none absolute inset-0 opacity-[0.08]"
+              style={{
+                backgroundImage:
+                  "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cpath d='M64 0H0V64' fill='none' stroke='%23FFFFFF' stroke-width='1'/%3E%3C/svg%3E\")",
+              }}
+            />
+          </div>
+        </Reveal>
       </section>
 
       {/* Final CTA */}
       <section className="bg-background">
-        <div className="mx-auto max-w-3xl px-6 py-16 text-center sm:px-8">
+        <Reveal className="mx-auto max-w-3xl px-6 py-16 text-center sm:px-8">
           <p className="text-label uppercase tracking-wide text-secondary">Bắt đầu ngay</p>
           <h2 className="mt-2 text-display text-text-primary">Kết nối tri thức – kiến tạo tương lai</h2>
           <p className="mx-auto mt-3 max-w-xl text-body text-text-secondary">
@@ -487,18 +566,18 @@ export function HomePage() {
           <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
             <Link
               to="/van-ban"
-              className="rounded bg-secondary px-5 py-2.5 text-body-sm font-medium text-white transition-colors hover:bg-secondary-hover"
+              className="rounded bg-secondary px-5 py-2.5 text-body-sm font-medium text-white shadow-xs transition-all duration-150 ease-out hover:-translate-y-px hover:bg-secondary-hover hover:shadow-sm active:translate-y-0"
             >
               Tra cứu văn bản
             </Link>
             <Link
               to="/login"
-              className="rounded border border-border px-5 py-2.5 text-body-sm font-medium text-text-primary transition-colors hover:border-secondary hover:text-secondary"
+              className="rounded border border-border px-5 py-2.5 text-body-sm font-medium text-text-primary transition-all duration-150 ease-out hover:-translate-y-px hover:border-secondary hover:text-secondary active:translate-y-0"
             >
               Đăng nhập nội bộ
             </Link>
           </div>
-        </div>
+        </Reveal>
       </section>
     </div>
   )
