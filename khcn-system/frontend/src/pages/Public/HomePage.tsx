@@ -220,7 +220,7 @@ export function HomePage() {
       {/* Nhiệm vụ khoa học & công nghệ — no public API exists for NhiemVu
           (internal-only, PrivateRoute). Per spec Non-goals, we do not
           fabricate task codes/cards. Visual shell only, honest empty state. */}
-      <section className="bg-surface">
+      <section id="nhiem-vu-khcn" className="scroll-mt-20 bg-surface">
         <div className="mx-auto max-w-7xl px-6 py-14 sm:px-8">
           <div className="mb-8 flex items-end justify-between">
             <div>

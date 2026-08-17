@@ -8,19 +8,32 @@ interface PublicLayoutProps {
 interface PublicNavItem {
   label: string
   path: string
+  /** Hash-anchor links to a homepage section, not a distinct route — never shown as "active". */
+  isAnchor?: boolean
+  /** Reuses another item's real route (e.g. "Liên hệ" -> /gioi-thieu) — never shown as "active" so two nav items don't highlight simultaneously. */
+  neverActive?: boolean
 }
 
-// Nav items mirror the Figma reference's list where a real public route
-// exists. Items with no matching public page ("Khoa học & Công nghệ",
-// "Đề tài" — NhiemVu is internal-only, see docs/phase-5-figma-redesign-spec.md
-// Non-goals; "Thông báo" — no distinct announcements entity, would duplicate
-// "Tin tức") are intentionally omitted rather than pointed at a dead link.
+// Full nav list per the Figma reference. Every item maps to a real route —
+// none are dead links. Where the reference implies a page that has no
+// distinct backend entity yet (NhiemVu has no public listing — see
+// docs/phase-5-figma-redesign-spec.md Non-goals), we honestly reuse the
+// closest existing real destination rather than invent a new page:
+//   - "Khoa học & Công nghệ" / "Đề tài" -> the homepage's own
+//     "Nhiệm vụ khoa học & công nghệ" section (real anchor, not a 404)
+//   - "Thông báo" -> /tin-tuc (News is the closest existing concept; the
+//     homepage's "Thông báo mới" section already reuses News data the
+//     same way, with an explanatory caption)
+//   - "Liên hệ" -> /gioi-thieu (no separate contact page exists)
 const publicNavItems: PublicNavItem[] = [
   { label: 'Trang chủ', path: '/' },
   { label: 'Giới thiệu', path: '/gioi-thieu' },
+  { label: 'Khoa học & Công nghệ', path: '/#nhiem-vu-khcn', isAnchor: true },
+  { label: 'Đề tài', path: '/#nhiem-vu-khcn', isAnchor: true },
   { label: 'Tin tức', path: '/tin-tuc' },
   { label: 'Văn bản', path: '/van-ban' },
-  { label: 'Liên hệ', path: '/gioi-thieu' },
+  { label: 'Thông báo', path: '/tin-tuc' },
+  { label: 'Liên hệ', path: '/gioi-thieu', neverActive: true },
 ]
 
 export function PublicLayout({ children }: PublicLayoutProps) {
@@ -49,29 +62,43 @@ export function PublicLayout({ children }: PublicLayoutProps) {
             <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-primary text-body font-bold text-white">
               K
             </div>
-            <div className="min-w-0 leading-tight">
-              <p className="truncate text-body font-semibold text-text-primary">Hệ thống Quản lý KHCN</p>
-              <p className="truncate text-caption text-text-muted">Tổng công ty Đường sắt Việt Nam</p>
+            <div className="hidden min-w-0 leading-tight sm:block lg:hidden xl:block">
+              <p className="truncate text-body-sm font-bold uppercase tracking-wide text-text-primary">
+                Hệ thống Quản lý
+              </p>
+              <p className="truncate text-body-sm font-bold uppercase tracking-wide text-text-primary">
+                Khoa học &amp; Công nghệ
+              </p>
             </div>
           </Link>
 
-          <nav className="hidden items-center gap-1 md:flex">
-            {publicNavItems.map((item) => (
-              <NavLink
-                key={item.label}
-                to={item.path}
-                end={item.path === '/'}
-                className={({ isActive }) =>
-                  `border-b-2 px-3 py-5 text-body-sm font-medium transition-colors ${
-                    isActive
-                      ? 'border-secondary text-secondary'
-                      : 'border-transparent text-text-secondary hover:text-text-primary'
-                  }`
-                }
-              >
-                {item.label}
-              </NavLink>
-            ))}
+          <nav className="hidden items-center gap-1 lg:flex">
+            {publicNavItems.map((item) =>
+              item.isAnchor ? (
+                <a
+                  key={item.label}
+                  href={item.path}
+                  className="border-b-2 border-transparent px-3 py-5 text-body-sm font-medium text-text-secondary transition-colors hover:text-text-primary"
+                >
+                  {item.label}
+                </a>
+              ) : (
+                <NavLink
+                  key={item.label}
+                  to={item.path}
+                  end={item.path === '/'}
+                  className={({ isActive }) =>
+                    `border-b-2 px-3 py-5 text-body-sm font-medium transition-colors ${
+                      isActive && !item.neverActive
+                        ? 'border-secondary text-secondary'
+                        : 'border-transparent text-text-secondary hover:text-text-primary'
+                    }`
+                  }
+                >
+                  {item.label}
+                </NavLink>
+              ),
+            )}
           </nav>
 
           <Link
@@ -82,21 +109,31 @@ export function PublicLayout({ children }: PublicLayoutProps) {
           </Link>
         </div>
 
-        <nav className="flex items-center gap-1 overflow-x-auto border-t border-border px-4 py-1.5 md:hidden">
-          {publicNavItems.map((item) => (
-            <NavLink
-              key={item.label}
-              to={item.path}
-              end={item.path === '/'}
-              className={({ isActive }) =>
-                `flex-shrink-0 rounded px-2.5 py-1.5 text-body-sm font-medium transition-colors ${
-                  isActive ? 'bg-secondary-light text-secondary' : 'text-text-secondary'
-                }`
-              }
-            >
-              {item.label}
-            </NavLink>
-          ))}
+        <nav className="flex items-center gap-1 overflow-x-auto border-t border-border px-4 py-1.5 lg:hidden">
+          {publicNavItems.map((item) =>
+            item.isAnchor ? (
+              <a
+                key={item.label}
+                href={item.path}
+                className="flex-shrink-0 rounded px-2.5 py-1.5 text-body-sm font-medium text-text-secondary"
+              >
+                {item.label}
+              </a>
+            ) : (
+              <NavLink
+                key={item.label}
+                to={item.path}
+                end={item.path === '/'}
+                className={({ isActive }) =>
+                  `flex-shrink-0 rounded px-2.5 py-1.5 text-body-sm font-medium transition-colors ${
+                    isActive && !item.neverActive ? 'bg-secondary-light text-secondary' : 'text-text-secondary'
+                  }`
+                }
+              >
+                {item.label}
+              </NavLink>
+            ),
+          )}
         </nav>
       </header>
 
