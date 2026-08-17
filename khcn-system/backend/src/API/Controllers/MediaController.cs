@@ -7,7 +7,6 @@ namespace KHCN.Api.Controllers;
 
 [ApiController]
 [Route("api/media")]
-[Authorize]
 public class MediaController : ControllerBase
 {
     private const long MaxFileSize = 20 * 1024 * 1024;
