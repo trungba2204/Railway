@@ -318,7 +318,7 @@ export function HomePage() {
                   <Link
                     key={nv.id}
                     to={`/khoa-hoc-cong-nghe/${nv.id}`}
-                    className="group flex flex-col rounded-md border border-border bg-background p-6 transition-all duration-200 ease-out hover:-translate-y-1 hover:border-secondary hover:shadow-sm"
+                    className="group flex flex-col rounded-md border border-border bg-surface p-6 shadow-xs transition-all duration-200 ease-out hover:-translate-y-1 hover:border-secondary hover:shadow-md"
                   >
                     <div className="flex items-center justify-between gap-2">
                       <span className="text-caption font-medium uppercase tracking-wide text-text-muted">
@@ -329,7 +329,14 @@ export function HomePage() {
                     <h3 className="mt-3 line-clamp-2 text-h2 text-text-primary transition-colors group-hover:text-secondary">
                       {nv.tenNhiemVu}
                     </h3>
-                    <p className="mt-2 text-body-sm text-text-secondary">{nv.donViChuTriTen ?? '—'}</p>
+                    <div className="mt-2 flex-1 space-y-0.5 text-body-sm text-text-secondary">
+                      <p>{nv.donViChuTriTen ?? '—'}</p>
+                      {nv.linhVucTen && <p className="text-caption text-text-muted">{nv.linhVucTen}</p>}
+                    </div>
+                    <span className="mt-4 flex items-center gap-1 text-body-sm font-medium text-secondary">
+                      Xem chi tiết
+                      <ArrowRight size={14} strokeWidth={2} className="transition-transform group-hover:translate-x-1" />
+                    </span>
                   </Link>
                 )
               })}
@@ -520,19 +527,20 @@ export function HomePage() {
           </div>
 
           <div
-            className="relative h-64 overflow-hidden rounded-lg lg:h-80"
+            className="relative h-64 overflow-hidden rounded-lg border border-white/10 lg:h-80"
             style={{
               backgroundImage:
-                'linear-gradient(135deg, rgba(47,95,168,0.35), rgba(255,255,255,0.05)), linear-gradient(45deg, #0A1B33, #16386B)',
+                'radial-gradient(circle at 25% 20%, rgba(22,119,210,0.4), transparent 55%), linear-gradient(135deg, rgba(47,95,168,0.35), rgba(255,255,255,0.05)), linear-gradient(45deg, #0A1B33, #16386B)',
             }}
           >
             <div
-              className="pointer-events-none absolute inset-0 opacity-[0.08]"
+              className="pointer-events-none absolute inset-0 opacity-[0.1]"
               style={{
                 backgroundImage:
                   "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cpath d='M64 0H0V64' fill='none' stroke='%23FFFFFF' stroke-width='1'/%3E%3C/svg%3E\")",
               }}
             />
+            <div className="pointer-events-none absolute -bottom-8 -right-8 h-40 w-40 rounded-full bg-secondary-accent/20 blur-3xl" />
           </div>
         </Reveal>
       </section>
