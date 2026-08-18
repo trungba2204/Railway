@@ -5,6 +5,7 @@ import type { CauHoiListDto } from '@/types/api'
 import { LoadingState, ErrorState, EmptyState, PageHeader, StatusBadge } from '@/components/ui'
 import type { BadgeTone } from '@/components/ui'
 import { MessageCircleQuestion } from 'lucide-react'
+import { Reveal } from '@/components/Reveal'
 
 const statusMeta: Record<string, { label: string; tone: BadgeTone }> = {
   MO: { label: 'Chờ trả lời', tone: 'warning' },
@@ -22,7 +23,7 @@ export function PublicPolicyQuestionsListPage() {
   })
 
   return (
-    <div className="mx-auto max-w-5xl px-8 py-8">
+    <div className="mx-auto max-w-5xl animate-fade-up px-8 py-8">
       <PageHeader title="Hỏi đáp chính sách" description="Câu hỏi và giải đáp về chính sách, quy định của đơn vị" />
 
       <div className="mb-4 flex gap-2">
@@ -50,13 +51,19 @@ export function PublicPolicyQuestionsListPage() {
       ) : !questions || questions.length === 0 ? (
         <EmptyState icon={MessageCircleQuestion} title="Chưa có câu hỏi nào" />
       ) : (
-        <div className="space-y-2">
+        <Reveal className="space-y-2">
           {questions.map((q: CauHoiListDto) => {
             const meta = statusMeta[q.trangThai] ?? { label: q.trangThai, tone: 'neutral' as BadgeTone }
             return (
-              <Link key={q.id} to={`/hoi-dap-chinh-sach/${q.id}`} className="card flex items-center justify-between gap-4 p-4 hover:border-secondary">
+              <Link
+                key={q.id}
+                to={`/hoi-dap-chinh-sach/${q.id}`}
+                className="card group flex items-center justify-between gap-4 p-4 transition-all duration-200 ease-out hover:-translate-y-0.5 hover:border-secondary hover:shadow-sm"
+              >
                 <div className="min-w-0">
-                  <p className="truncate text-body font-medium text-text-primary">{q.tieuDe}</p>
+                  <p className="truncate text-body font-medium text-text-primary transition-colors group-hover:text-secondary">
+                    {q.tieuDe}
+                  </p>
                   <p className="mt-1 text-caption text-text-muted">
                     {q.nguoiHoiHoTen ?? 'Ẩn danh'} · {new Date(q.createdAt).toLocaleDateString('vi-VN')} · {q.soCauTraLoi} trả lời
                   </p>
@@ -65,7 +72,7 @@ export function PublicPolicyQuestionsListPage() {
               </Link>
             )
           })}
-        </div>
+        </Reveal>
       )}
     </div>
   )

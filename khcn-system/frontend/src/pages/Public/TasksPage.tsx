@@ -6,6 +6,7 @@ import type { NhiemVuListDto } from '@/types/api'
 import { LoadingState, ErrorState, EmptyState, StatusBadge } from '@/components/ui'
 import type { BadgeTone } from '@/components/ui'
 import { FileBadge } from 'lucide-react'
+import { Reveal } from '@/components/Reveal'
 
 // Real, publicly-visible statuses only — DE_XUAT is authenticated-only and
 // is never returned to anonymous callers by the API, so it is intentionally
@@ -36,7 +37,7 @@ export function TasksPage() {
   })
 
   return (
-    <div>
+    <Reveal>
       <div className="border-b border-border bg-surface">
         <div className="mx-auto max-w-7xl px-6 py-10 sm:px-8">
           <nav className="flex items-center gap-2 text-body-sm text-text-muted">
@@ -85,7 +86,7 @@ export function TasksPage() {
                   <Link
                     key={nv.id}
                     to={`/khoa-hoc-cong-nghe/${nv.id}`}
-                    className="flex flex-col rounded-md border border-border bg-surface p-6 transition-colors hover:border-secondary"
+                    className="group flex flex-col rounded-md border border-border bg-surface p-6 transition-all duration-200 ease-out hover:-translate-y-1 hover:border-secondary hover:shadow-sm"
                   >
                     <div className="flex items-center justify-between gap-2">
                       <span className="text-caption font-medium uppercase tracking-wide text-text-muted">
@@ -126,6 +127,6 @@ export function TasksPage() {
           )}
         </div>
       </div>
-    </div>
+    </Reveal>
   )
 }

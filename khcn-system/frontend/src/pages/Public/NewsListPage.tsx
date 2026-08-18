@@ -2,6 +2,7 @@ import { Link, useSearchParams } from 'react-router-dom'
 import { useQuery } from '@tanstack/react-query'
 import { baiVietService } from '@/services/api'
 import { LoadingState, ErrorState, EmptyState } from '@/components/ui'
+import { Reveal } from '@/components/Reveal'
 import { Newspaper } from 'lucide-react'
 
 export function PublicNewsListPage() {
@@ -22,7 +23,7 @@ export function PublicNewsListPage() {
 
   return (
     <div>
-      <div className="border-b border-border bg-surface">
+      <div className="animate-fade-up border-b border-border bg-surface">
         <div className="mx-auto max-w-7xl px-6 py-10 sm:px-8">
           <nav className="flex items-center gap-2 text-body-sm text-text-muted">
             <Link to="/" className="hover:text-secondary">
@@ -73,17 +74,17 @@ export function PublicNewsListPage() {
               ) : !articles || articles.length === 0 ? (
                 <EmptyState icon={Newspaper} title="Chưa có tin tức nào" />
               ) : (
-                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <Reveal className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   {articles.map((a) => (
                     <Link
                       key={a.id}
                       to={`/tin-tuc/${a.id}`}
-                      className="rounded-md border border-border bg-surface p-4 transition-colors hover:border-secondary"
+                      className="group rounded-md border border-border bg-surface p-4 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-secondary hover:shadow-md"
                     >
                       <p className="text-caption font-medium uppercase tracking-wide text-secondary">
                         {a.danhMucTen ?? 'Tin tức'}
                       </p>
-                      <h3 className="mt-1 text-h3 text-text-primary">{a.tieuDe}</h3>
+                      <h3 className="mt-1 text-h3 text-text-primary transition-colors duration-200 group-hover:text-secondary">{a.tieuDe}</h3>
                       <p className="mt-2 line-clamp-2 text-body-sm text-text-secondary">{a.tomTat}</p>
                       {a.ngayDang && (
                         <p className="mt-2 text-caption text-text-muted">
@@ -92,7 +93,7 @@ export function PublicNewsListPage() {
                       )}
                     </Link>
                   ))}
-                </div>
+                </Reveal>
               )}
             </div>
           </div>

@@ -43,8 +43,11 @@ export function PublicDocumentsDetailPage() {
     )
 
   return (
-    <div className="mx-auto max-w-3xl px-8 py-8">
-      <Link to="/van-ban" className="mb-4 inline-block text-body-sm font-medium text-secondary hover:underline">
+    <div className="mx-auto max-w-3xl animate-fade-up px-8 py-8">
+      <Link
+        to="/van-ban"
+        className="mb-4 inline-block text-body-sm font-medium text-secondary transition-transform duration-150 hover:-translate-y-px hover:underline active:translate-y-0"
+      >
         ← Danh sách văn bản
       </Link>
 
@@ -72,7 +75,7 @@ export function PublicDocumentsDetailPage() {
                 <a
                   key={a.id}
                   href={vanBanAttachmentUrl(doc.id, a.id)}
-                  className="flex items-center justify-between rounded border border-border px-4 py-3 hover:bg-background"
+                  className="flex items-center justify-between rounded border border-border px-4 py-3 transition-all duration-150 hover:-translate-y-0.5 hover:border-secondary hover:bg-background hover:shadow-sm"
                 >
                   <div className="flex min-w-0 items-center gap-3">
                     <Paperclip size={18} strokeWidth={1.75} className="flex-shrink-0 text-text-muted" />

@@ -1,12 +1,11 @@
 import { Link, useNavigate } from 'react-router-dom'
 import { useState } from 'react'
-import type { ReactNode } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { baiVietService, vanBanService, nhiemVuService } from '@/services/api'
 import { LoadingState, ErrorState, EmptyState, StatusBadge } from '@/components/ui'
 import type { BadgeTone } from '@/components/ui'
 import type { NhiemVuListDto } from '@/types/api'
-import { useInView } from '@/hooks/useInView'
+import { Reveal } from '@/components/Reveal'
 import {
   Newspaper,
   FileText,
@@ -18,23 +17,6 @@ import {
   Check,
   FileBadge,
 } from 'lucide-react'
-
-// Reusable "reveal on first view" wrapper. Content is visible by default
-// (opacity-100) and only gets a translate/opacity head-start once JS has
-// attached the observer and the section hasn't yet entered the viewport —
-// so if IntersectionObserver never fires (unsupported browser, JS error),
-// the section is simply shown, never permanently hidden.
-function Reveal({ children, className = '' }: { children: ReactNode; className?: string }) {
-  const { ref, inView } = useInView<HTMLDivElement>(0.15)
-  return (
-    <div
-      ref={ref}
-      className={`${inView ? 'animate-fade-up' : 'opacity-0 translate-y-6'} ${className}`}
-    >
-      {children}
-    </div>
-  )
-}
 
 // Same status label/tone mapping used on the internal and public task
 // pages — DE_XUAT omitted since anonymous callers never receive it.

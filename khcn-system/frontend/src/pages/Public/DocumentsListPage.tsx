@@ -3,6 +3,7 @@ import { useQuery } from '@tanstack/react-query'
 import { vanBanService } from '@/services/api'
 import type { VanBanListDto } from '@/types/api'
 import { LoadingState, ErrorState, EmptyState } from '@/components/ui'
+import { Reveal } from '@/components/Reveal'
 import { FileText } from 'lucide-react'
 
 export function PublicDocumentsListPage() {
@@ -17,8 +18,8 @@ export function PublicDocumentsListPage() {
   })
 
   return (
-    <div>
-      <div className="border-b border-border bg-surface">
+    <Reveal>
+      <div className="animate-fade-up border-b border-border bg-surface">
         <div className="mx-auto max-w-7xl px-6 py-10 sm:px-8">
           <nav className="flex items-center gap-2 text-body-sm text-text-muted">
             <Link to="/" className="hover:text-secondary">
@@ -54,7 +55,7 @@ export function PublicDocumentsListPage() {
           ) : !documents || documents.length === 0 ? (
             <EmptyState icon={FileText} title="Chưa có văn bản nào" description="Không tìm thấy văn bản phù hợp với năm đã chọn." />
           ) : (
-            <>
+            <Reveal>
               {/* Desktop table */}
               <div className="hidden overflow-x-auto rounded-md border border-border bg-surface sm:block">
                 <table className="w-full text-left text-body-sm">
@@ -68,7 +69,7 @@ export function PublicDocumentsListPage() {
                   </thead>
                   <tbody className="divide-y divide-border">
                     {documents.map((d: VanBanListDto) => (
-                      <tr key={d.id} className="hover:bg-background">
+                      <tr key={d.id} className="transition-colors duration-150 hover:bg-background">
                         <td className="px-4 py-3">
                           <Link to={`/van-ban/${d.id}`} className="font-medium text-secondary hover:underline">
                             {d.soHieuVanBan}
@@ -91,7 +92,7 @@ export function PublicDocumentsListPage() {
                   <Link
                     key={d.id}
                     to={`/van-ban/${d.id}`}
-                    className="block rounded-md border border-border bg-surface p-4 hover:border-secondary"
+                    className="block rounded-md border border-border bg-surface p-4 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-secondary hover:shadow-md"
                   >
                     <p className="text-body-sm font-medium text-secondary">{d.soHieuVanBan}</p>
                     <p className="mt-1 text-body-sm text-text-primary">{d.trichYeuVanBan}</p>
@@ -101,10 +102,10 @@ export function PublicDocumentsListPage() {
                   </Link>
                 ))}
               </div>
-            </>
+            </Reveal>
           )}
         </div>
       </div>
-    </div>
+    </Reveal>
   )
 }

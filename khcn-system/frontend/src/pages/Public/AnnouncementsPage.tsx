@@ -3,6 +3,7 @@ import { useQuery } from '@tanstack/react-query'
 import { baiVietService } from '@/services/api'
 import { LoadingState, ErrorState, EmptyState } from '@/components/ui'
 import { Megaphone } from 'lucide-react'
+import { Reveal } from '@/components/Reveal'
 
 // Same honest-reuse pattern as HomePage's "Thông báo mới" section: the
 // system has no distinct "Thông báo" content entity, so this page reuses
@@ -15,7 +16,7 @@ export function AnnouncementsPage() {
   })
 
   return (
-    <div>
+    <Reveal>
       <div className="border-b border-border bg-surface">
         <div className="mx-auto max-w-7xl px-6 py-10 sm:px-8">
           <nav className="flex items-center gap-2 text-body-sm text-text-muted">
@@ -48,7 +49,7 @@ export function AnnouncementsPage() {
                 <Link
                   key={a.id}
                   to={`/tin-tuc/${a.id}`}
-                  className="flex flex-col rounded-md border border-border bg-surface p-6 transition-colors hover:border-secondary"
+                  className="group flex flex-col rounded-md border border-border bg-surface p-6 transition-all duration-200 ease-out hover:-translate-y-1 hover:border-secondary hover:shadow-sm"
                 >
                   <span className="inline-block w-fit rounded bg-secondary-light px-2 py-0.5 text-caption font-medium uppercase tracking-wide text-secondary">
                     {a.danhMucTen ?? 'Tin tức'}
@@ -66,6 +67,6 @@ export function AnnouncementsPage() {
           )}
         </div>
       </div>
-    </div>
+    </Reveal>
   )
 }

@@ -2,6 +2,7 @@ import { useQuery } from '@tanstack/react-query'
 import { suKienService } from '@/services/api'
 import type { SuKienDto } from '@/types/api'
 import { LoadingState, ErrorState, EmptyState, PageHeader } from '@/components/ui'
+import { Reveal } from '@/components/Reveal'
 import { CalendarDays, MapPin } from 'lucide-react'
 
 function groupByMonth(events: SuKienDto[]): [string, SuKienDto[]][] {
@@ -27,7 +28,7 @@ export function PublicCalendarPage() {
   })
 
   return (
-    <div className="mx-auto max-w-3xl px-8 py-8">
+    <div className="mx-auto max-w-3xl animate-fade-up px-8 py-8">
       <PageHeader title="Lịch công tác" description="Sự kiện, lịch họp và hoạt động của đơn vị trong 3 tháng tới" />
 
       {isLoading ? (
@@ -37,13 +38,16 @@ export function PublicCalendarPage() {
       ) : !events || events.length === 0 ? (
         <EmptyState icon={CalendarDays} title="Không có sự kiện nào sắp tới" />
       ) : (
-        <div className="space-y-8">
+        <Reveal className="space-y-8">
           {groupByMonth(events).map(([month, monthEvents]) => (
             <section key={month}>
               <h2 className="mb-3 text-h3 capitalize text-text-primary">{month}</h2>
               <div className="space-y-2">
                 {monthEvents.map((ev) => (
-                  <div key={ev.id} className="card p-4">
+                  <div
+                    key={ev.id}
+                    className="card p-4 transition-all duration-200 ease-out hover:-translate-y-0.5 hover:border-secondary hover:shadow-sm"
+                  >
                     <div className="flex items-start justify-between gap-4">
                       <div className="min-w-0">
                         <p className="text-body font-medium text-text-primary">{ev.tieuDe}</p>
@@ -67,7 +71,7 @@ export function PublicCalendarPage() {
               </div>
             </section>
           ))}
-        </div>
+        </Reveal>
       )}
     </div>
   )

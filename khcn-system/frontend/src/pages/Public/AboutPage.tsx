@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
+import { Reveal } from '@/components/Reveal'
 
 // Card content mirrors the Figma reference's "Giới thiệu" page structure.
 // No backend content-management entity exists yet for About-page copy (see
@@ -27,7 +28,7 @@ const infoCards = [
 
 export function AboutPage() {
   return (
-    <div>
+    <Reveal>
       <div className="border-b border-border bg-surface">
         <div className="mx-auto max-w-7xl px-6 py-10 sm:px-8">
           <nav className="flex items-center gap-2 text-body-sm text-text-muted">
@@ -55,7 +56,7 @@ export function AboutPage() {
               <Link
                 key={card.title}
                 to={card.to}
-                className="flex flex-col rounded-md border border-border bg-surface p-6 transition-colors hover:border-secondary"
+                className="group flex flex-col rounded-md border border-border bg-surface p-6 transition-all duration-200 ease-out hover:-translate-y-1 hover:border-secondary hover:shadow-sm"
               >
                 <span className="inline-block w-fit rounded bg-secondary-light px-2 py-0.5 text-caption font-medium uppercase tracking-wide text-secondary">
                   Giới thiệu
@@ -70,6 +71,6 @@ export function AboutPage() {
           </div>
         </div>
       </div>
-    </div>
+    </Reveal>
   )
 }

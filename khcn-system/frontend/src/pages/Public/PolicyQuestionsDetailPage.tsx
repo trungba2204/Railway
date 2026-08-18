@@ -38,8 +38,11 @@ export function PublicPolicyQuestionsDetailPage() {
   const meta = statusMeta[question.trangThai] ?? { label: question.trangThai, tone: 'neutral' as BadgeTone }
 
   return (
-    <div className="mx-auto max-w-3xl px-8 py-8">
-      <Link to="/hoi-dap-chinh-sach" className="mb-4 inline-block text-body-sm font-medium text-secondary hover:underline">
+    <div className="mx-auto max-w-3xl animate-fade-up px-8 py-8">
+      <Link
+        to="/hoi-dap-chinh-sach"
+        className="mb-4 inline-block text-body-sm font-medium text-secondary transition-transform duration-150 hover:-translate-y-px hover:underline active:translate-y-0"
+      >
         ← Danh sách câu hỏi
       </Link>
 

@@ -5,6 +5,7 @@ import { Images, X, ChevronLeft, ChevronRight } from 'lucide-react'
 import { mediaService, mediaFileUrl } from '@/services/api'
 import type { MediaItemDto } from '@/types/api'
 import { LoadingState, EmptyState, ErrorState } from '@/components/ui'
+import { Reveal } from '@/components/Reveal'
 
 export function MediaGalleryPage() {
   const [selectedAlbumId, setSelectedAlbumId] = useState<number | null>(null)
@@ -30,7 +31,7 @@ export function MediaGalleryPage() {
   const selectedAlbum = albums.find((a) => a.id === selectedAlbumId)
 
   return (
-    <div>
+    <Reveal>
       <div className="border-b border-border bg-surface">
         <div className="mx-auto max-w-7xl px-6 py-10 sm:px-8">
           <nav className="flex items-center gap-2 text-body-sm text-text-muted">
@@ -60,7 +61,7 @@ export function MediaGalleryPage() {
                     <button
                       key={album.id}
                       onClick={() => setSelectedAlbumId(album.id)}
-                      className="card overflow-hidden text-left transition-colors hover:border-secondary"
+                      className="card group overflow-hidden text-left transition-all duration-200 ease-out hover:-translate-y-1 hover:border-secondary hover:shadow-sm"
                     >
                       <div className="flex aspect-video items-center justify-center bg-surface">
                         {album.coverItemId ? (
@@ -150,6 +151,6 @@ export function MediaGalleryPage() {
           )}
         </div>
       </div>
-    </div>
+    </Reveal>
   )
 }

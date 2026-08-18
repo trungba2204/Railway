@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { Mail, Phone, MapPin } from 'lucide-react'
+import { Reveal } from '@/components/Reveal'
 
 // Contact details mirror Footer.tsx's real values exactly — no new data is
 // invented here. No contact-submission backend endpoint exists, so this
@@ -13,7 +14,7 @@ const contactItems = [
 
 export function ContactPage() {
   return (
-    <div>
+    <Reveal>
       <div className="border-b border-border bg-surface">
         <div className="mx-auto max-w-7xl px-6 py-10 sm:px-8">
           <nav className="flex items-center gap-2 text-body-sm text-text-muted">
@@ -51,6 +52,6 @@ export function ContactPage() {
           </div>
         </div>
       </div>
-    </div>
+    </Reveal>
   )
 }

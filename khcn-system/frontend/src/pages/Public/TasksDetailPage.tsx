@@ -50,10 +50,10 @@ export function TasksDetailPage() {
   const meta = statusMeta[nv.trangThai] ?? { label: nv.trangThai, tone: 'neutral' as BadgeTone }
 
   return (
-    <div className="mx-auto max-w-3xl px-8 py-8">
+    <div className="mx-auto max-w-3xl animate-fade-up px-8 py-8">
       <Link
         to="/khoa-hoc-cong-nghe"
-        className="mb-4 inline-block text-body-sm font-medium text-secondary hover:underline"
+        className="mb-4 inline-block text-body-sm font-medium text-secondary transition-transform duration-150 hover:-translate-y-px hover:underline active:translate-y-0"
       >
         ← Danh sách nhiệm vụ
       </Link>
